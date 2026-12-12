@@ -2,7 +2,7 @@
 @name Instagram Ricekit
 @namespace github.com/brs98/ricekit-community/userstyles
 @homepageURL https://github.com/brs98/ricekit-community/tree/main/userstyles
-@version 2025.09.06.202608132022
+@version 2026.12.11.202612120210
 @updateURL https://raw.githubusercontent.com/brs98/ricekit-community/main/userstyles/build/dist/instagram.user.less
 @supportURL https://github.com/brs98/ricekit-community/issues
 @description Ricekit version of Catppuccin for Instagram
@@ -88,6 +88,7 @@
       --primary-button: @blue !important;
       --mwp-primary-theme-color: ~"hsl(from var(--rk-blue) h s calc(l - 10))";
       --chat-composer-button-color: ~"hsl(from var(--rk-blue) h s calc(l - 10))";
+      --ig-outgoing-message-bubble: ~"from rgb(from var(--rk-accent) r g b / 0.8) r g b";
       scrollbar-color: @accent @crust;
     }
     #splash-screen {
@@ -711,6 +712,25 @@
       background-color: @accent;
       border-radius: 10px;
     }
+
+    /* dm pop up outside of the dms page */
+    /* also applies to the dms page */
+    .x1n2onr6 {
+      --chat-incoming-message-bubble-background-color: @surface0;
+
+      /* send button */
+      .xudk9yd {
+        color: @crust !important;
+      }
+    }
+    /* messages you've sent */
+    .xyk4ms5 {
+      color: @crust !important;
+    }
+    /* your message when its replied to */
+    .xd2w7dg {
+      color: @crust !important;
+    }
   }
 }
 
@@ -725,20 +745,9 @@
   #catppuccin(@flavor) {
     #lib.palette();
 
-    .x11jlvup {
-      --chat-outgoing-message-bubble-background-color: ~"rgb(from var(--rk-blue) r g b / 0.8)";
-    }
-    .x1n2onr6 {
-      --chat-incoming-message-bubble-background-color: @surface0;
-    }
-
     /* Chat background */
     .xnz67gz {
       background-color: @base;
-    }
-    /* messages you've sent */
-    .xyk4ms5 {
-      color: @crust !important;
     }
     /* sidebar */
     .xvbhtw8 {
