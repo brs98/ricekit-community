@@ -1,13 +1,13 @@
 [metadata]
 name = "aerospace-colors"
 author = "ricekit"
-version = "2.0.0"
+version = "2.1.0"
 description = "AeroSpace tiling with a previewed starter config and theme-matched JankyBorders window borders"
 setup_instructions = """Install AeroSpace (`brew install --cask nikitabobko/tap/aerospace`), then review and apply RiceKit's setup recipe. It creates a previewed starter `~/.aerospace.toml` only when that file is missing or empty. An existing AeroSpace config is never changed automatically.
 
 The starter launches AeroSpace at login and, on startup, runs RiceKit's SketchyBar and border scripts when those configs are enabled. Open AeroSpace once from /Applications and grant Accessibility permission; macOS requires that step to be done by you.
 
-JankyBorders is optional (`brew install FelixKratz/formulae/borders`). This template live-updates a running JankyBorders instead of restarting it, so it can be enabled together with jankyborders-colors."""
+JankyBorders is optional (`brew trust --tap felixkratz/formulae 2>/dev/null; brew install FelixKratz/formulae/borders`; Homebrew 7 and newer need the trust step, older Homebrew has no `brew trust`, so its error is silenced). This template live-updates a running JankyBorders instead of restarting it, so it can be enabled together with jankyborders-colors."""
 app = "aerospace"
 category = "wm"
 type = "colors"
@@ -24,7 +24,7 @@ colors = ["ansi", "semantic"]
 
 [setup]
 id = "aerospace-colors-setup"
-version = 1
+version = 2
 platforms = ["macos"]
 manual_fallback = "Preview and apply the starter with `ricekit config setup aerospace-colors --dry-run` / `--apply`; it is only created when `~/.aerospace.toml` is missing or empty. If you already have an AeroSpace config at `~/.aerospace.toml` or `~/.config/aerospace/aerospace.toml`, keep it and add the RiceKit startup lines yourself: `after-startup-command = ['exec-and-forget /bin/bash \"$HOME/.config/aerospace/ricekit-borders.sh\"']` (and the SketchyBar line from the starter, if you use SketchyBar). Do not create a second config file: AeroSpace refuses to start when both locations exist."
 
@@ -63,13 +63,15 @@ automatically-unhide-macos-hidden-apps = false
 [key-mapping]
 preset = 'qwerty'
 
-# Room for the RiceKit SketchyBar starter (34pt bar, 8pt margin) at the top.
+# outer.top leaves room for the RiceKit SketchyBar starter: its 34pt bar sits
+# just below the macOS menu bar (AeroSpace already excludes the menu bar), plus
+# the same 10pt gap used everywhere else. Set it to 10 if you remove the bar.
 [gaps]
 inner.horizontal = 10
 inner.vertical = 10
 outer.left = 10
 outer.bottom = 10
-outer.top = 14
+outer.top = 44
 outer.right = 10
 
 [mode.main.binding]
@@ -125,6 +127,11 @@ alt-shift-j = ['join-with down', 'mode main']
 alt-shift-k = ['join-with up', 'mode main']
 alt-shift-l = ['join-with right', 'mode main']
 '''
+
+[[setup.actions]]
+type = "manual"
+id = "update-earlier-starter"
+instructions = "If an earlier RiceKit version created `~/.aerospace.toml`, setup will not overwrite it. That starter used `outer.top = 14`, sized for a bar that covered the macOS menu bar. The current SketchyBar starter sits below the menu bar, so set `outer.top = 44` under `[gaps]` (or, while the file is unchanged, run `ricekit config setup aerospace-colors --restore` and then `--apply`)."
 
 [[setup.actions]]
 type = "manual"

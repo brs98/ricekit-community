@@ -63,7 +63,7 @@ run_bounded() {
 }
 
 BORDERS_BIN="$(resolve_borders)" || {
-  echo "RiceKit: JankyBorders is not installed, so AeroSpace windows keep the default macOS look. Optional: brew install FelixKratz/formulae/borders"
+  echo "RiceKit: JankyBorders is not installed, so AeroSpace windows keep the default macOS look. Optional: brew trust --tap felixkratz/formulae 2>/dev/null; brew install FelixKratz/formulae/borders"
   exit 0
 }
 

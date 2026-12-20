@@ -8,8 +8,13 @@
 Install SketchyBar from its official Homebrew tap:
 
 ```bash
+brew trust --tap felixkratz/formulae 2>/dev/null
 brew install FelixKratz/formulae/sketchybar
 ```
+
+Homebrew 7 and newer refuse to install formulae from a third-party tap until
+you trust it. Older Homebrew has no `brew trust` command, so its error is
+silenced and the install line works on both.
 
 Review and apply the setup shown by RiceKit. On a clean Mac, RiceKit previews
 and creates a small visible starter at `~/.config/sketchybar/sketchybarrc`.
@@ -17,6 +22,12 @@ If that file already contains a shell or Lua/SbarLua configuration, RiceKit
 does not modify it. The setup view instead gives manual instructions for
 integrating the generated `~/.config/sketchybar/colors.sh` using the existing
 configuration's language.
+
+The starter keeps the bar below the macOS menu bar (`topmost=off`), so app
+menus stay reachable; with an auto-hiding menu bar, SketchyBar uses the top
+edge instead. Text on the accent-colored status pill uses `ITEM_LABEL_COLOR`
+from `colors.sh` (black or white, whichever is readable on the theme's accent).
+Use `LABEL_COLOR` only for text drawn directly on `BAR_COLOR`.
 
 On each theme apply, RiceKit resolves SketchyBar from the standard Apple
 Silicon and Intel Homebrew paths (then `PATH`), starts or reloads it, and waits

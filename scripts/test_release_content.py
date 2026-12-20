@@ -568,6 +568,105 @@ class DesktopToolTemplateTests(unittest.TestCase):
         self.assertIn('label="Theme active"', starter)
         self.assertNotIn("$(date", starter)
 
+    def test_sketchybar_status_pill_text_is_readable_on_every_theme(self) -> None:
+        root = MODULE_PATH.parent.parent
+        manifest = release_content.load_toml(
+            root / "templates/sketchybar-colors/config.toml"
+        )
+        starter = manifest["setup"]["actions"][0]["content"]
+        status_item = starter.split("--add item ricekit.status right", 1)[1]
+        status_item = status_item.split('"$SKETCHYBAR_BIN" --update', 1)[0]
+        # The pill is drawn on the accent, so its text must not use LABEL_COLOR
+        # (the foreground, meant for text on the bar background).
+        self.assertIn('background.color="$ITEM_BG_COLOR"', status_item)
+        self.assertIn('label.color="$ITEM_LABEL_COLOR"', status_item)
+
+        colors = (root / "templates/sketchybar-colors/templates/colors.sh").read_text()
+        self.assertIn('ITEM_BG_COLOR=$(hex "{{accent}}")', colors)
+        self.assertIn('ITEM_LABEL_COLOR=$(hex "{{contrast(accent)}}")', colors)
+
+        def luminance(hex_color: str) -> float:
+            channels = [int(hex_color[i : i + 2], 16) / 255 for i in (1, 3, 5)]
+            linear = [
+                c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+                for c in channels
+            ]
+            return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
+
+        def ratio(a: float, b: float) -> float:
+            lighter, darker = max(a, b), min(a, b)
+            return (lighter + 0.05) / (darker + 0.05)
+
+        theme_files = sorted((root / "themes").glob("*/theme.toml"))
+        self.assertGreater(len(theme_files), 0)
+        for theme_file in theme_files:
+            theme = release_content.load_toml(theme_file)
+            # RiceKit derives a missing accent from the ANSI colors; every
+            # shipped theme pins it so this check sees the rendered value.
+            accent = theme["colors"]["semantic"]["accent"]
+            # Mirrors ricekit_color::contrast(): black above luminance 0.179,
+            # otherwise white.
+            accent_luminance = luminance(accent)
+            text_luminance = 0.0 if accent_luminance > 0.179 else 1.0
+            with self.subTest(theme=theme_file.parent.name, accent=accent):
+                self.assertGreaterEqual(ratio(accent_luminance, text_luminance), 4.5)
+
+    def test_sketchybar_starter_leaves_the_menu_bar_reachable(self) -> None:
+        import re
+        import tomllib
+
+        root = MODULE_PATH.parent.parent
+        manifest = release_content.load_toml(
+            root / "templates/sketchybar-colors/config.toml"
+        )
+        starter = manifest["setup"]["actions"][0]["content"]
+        # topmost=on raises the bar above the visible macOS menu bar and hides
+        # app menus; topmost=off makes SketchyBar place it below the menu bar.
+        self.assertIn("  topmost=off", starter)
+        self.assertNotIn("topmost=on", starter)
+        self.assertNotIn("topmost=window", starter)
+        self.assertIn("  position=top", starter)
+        self.assertNotIn("y_offset", starter)
+        (height,) = re.findall(r"^  height=(\d+) \\$", starter, re.MULTILINE)
+
+        aerospace = release_content.load_toml(
+            root / "templates/aerospace-colors/config.toml"
+        )
+        (aerospace_starter,) = [
+            action["content"]
+            for action in aerospace["setup"]["actions"]
+            if action["type"] == "create_missing_default_config"
+        ]
+        gaps = tomllib.loads(aerospace_starter)["gaps"]
+        # AeroSpace already excludes the menu bar, so the top gap is the bar
+        # height plus the same gap used between windows.
+        self.assertEqual(gaps["outer"]["top"], int(height) + gaps["inner"]["vertical"])
+
+    def test_felixkratz_install_hints_trust_the_tap_first(self) -> None:
+        import re
+
+        root = MODULE_PATH.parent.parent
+        install = re.compile(r"brew install FelixKratz/formulae/(sketchybar|borders)")
+        checked = 0
+        for path in sorted((root / "templates").glob("*/**/*")):
+            if not path.is_file() or path.suffix not in {".toml", ".sh", ".md"}:
+                continue
+            lines = path.read_text().splitlines()
+            for index, line in enumerate(lines):
+                for match in install.finditer(line):
+                    checked += 1
+                    before = line[: match.start()]
+                    previous = lines[index - 1] if index else ""
+                    with self.subTest(path=str(path.relative_to(root)), line=index + 1):
+                        # Homebrew 7 refuses untrusted taps; older Homebrew
+                        # has no `brew trust`, so its error is silenced.
+                        trust = "brew trust --tap felixkratz/formulae 2>/dev/null"
+                        self.assertTrue(
+                            trust in before or previous.strip() == trust,
+                            line,
+                        )
+        self.assertGreaterEqual(checked, 8)
+
     def test_sketchybar_starts_then_verifies_and_reloads(self) -> None:
         fake = self.bin_dir / "sketchybar"
         self._write_executable(
