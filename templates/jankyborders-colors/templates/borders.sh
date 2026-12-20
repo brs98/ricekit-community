@@ -56,7 +56,7 @@ run_bounded() {
 }
 
 BORDERS_BIN="$(resolve_borders)" || {
-  echo "RiceKit: JankyBorders is unavailable. Install it with: brew trust --tap felixkratz/formulae 2>/dev/null; brew install FelixKratz/formulae/borders" >&2
+  echo "RiceKit: JankyBorders is unavailable. Install it with: brew trust --formula felixkratz/formulae/borders 2>/dev/null; brew install FelixKratz/formulae/borders" >&2
   exit 127
 }
 

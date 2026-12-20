@@ -8,12 +8,12 @@
 Install SketchyBar from its official Homebrew tap:
 
 ```bash
-brew trust --tap felixkratz/formulae 2>/dev/null
+brew trust --formula felixkratz/formulae/sketchybar 2>/dev/null
 brew install FelixKratz/formulae/sketchybar
 ```
 
 Homebrew 7 and newer refuse to install formulae from a third-party tap until
-you trust it. Older Homebrew has no `brew trust` command, so its error is
+you trust them. RiceKit trusts only the one reviewed formula, not the whole tap. Older Homebrew has no `brew trust` command, so its error is
 silenced and the install line works on both.
 
 Review and apply the setup shown by RiceKit. On a clean Mac, RiceKit previews

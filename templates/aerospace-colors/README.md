@@ -45,7 +45,7 @@ that step.
 
 AeroSpace draws no borders. With
 [JankyBorders](https://github.com/FelixKratz/JankyBorders) installed
-(`brew trust --tap felixkratz/formulae 2>/dev/null; brew install FelixKratz/formulae/borders`;
+(`brew trust --formula felixkratz/formulae/borders 2>/dev/null; brew install FelixKratz/formulae/borders`;
 the trust step is required by Homebrew 7 and newer and silently skipped on older
 Homebrew), every theme apply starts it or
 live-updates the running instance with the theme's accent and border colors.

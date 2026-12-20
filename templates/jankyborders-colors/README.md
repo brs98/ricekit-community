@@ -8,12 +8,12 @@
 JankyBorders must be installed:
 
 ```bash
-brew trust --tap felixkratz/formulae 2>/dev/null
+brew trust --formula felixkratz/formulae/borders 2>/dev/null
 brew install FelixKratz/formulae/borders
 ```
 
 Homebrew 7 and newer refuse to install formulae from a third-party tap until
-you trust it. Older Homebrew has no `brew trust` command, so its error is
+you trust them. RiceKit trusts only the one reviewed formula, not the whole tap. Older Homebrew has no `brew trust` command, so its error is
 silenced and the install line works on both.
 
 On each theme apply, `borders.sh` resolves the binary from the standard Apple

@@ -642,7 +642,7 @@ class DesktopToolTemplateTests(unittest.TestCase):
         # height plus the same gap used between windows.
         self.assertEqual(gaps["outer"]["top"], int(height) + gaps["inner"]["vertical"])
 
-    def test_felixkratz_install_hints_trust_the_tap_first(self) -> None:
+    def test_felixkratz_install_hints_trust_the_formula_first(self) -> None:
         import re
 
         root = MODULE_PATH.parent.parent
@@ -658,9 +658,9 @@ class DesktopToolTemplateTests(unittest.TestCase):
                     before = line[: match.start()]
                     previous = lines[index - 1] if index else ""
                     with self.subTest(path=str(path.relative_to(root)), line=index + 1):
-                        # Homebrew 7 refuses untrusted taps; older Homebrew
+                        # Homebrew 7 refuses untrusted formulae; older Homebrew
                         # has no `brew trust`, so its error is silenced.
-                        trust = "brew trust --tap felixkratz/formulae 2>/dev/null"
+                        trust = f"brew trust --formula felixkratz/formulae/{match.group(1)} 2>/dev/null"
                         self.assertTrue(
                             trust in before or previous.strip() == trust,
                             line,

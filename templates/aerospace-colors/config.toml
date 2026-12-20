@@ -7,7 +7,7 @@ setup_instructions = """Install AeroSpace (`brew install --cask nikitabobko/tap/
 
 The starter launches AeroSpace at login and, on startup, runs RiceKit's SketchyBar and border scripts when those configs are enabled. Open AeroSpace once from /Applications and grant Accessibility permission; macOS requires that step to be done by you.
 
-JankyBorders is optional (`brew trust --tap felixkratz/formulae 2>/dev/null; brew install FelixKratz/formulae/borders`; Homebrew 7 and newer need the trust step, older Homebrew has no `brew trust`, so its error is silenced). This template live-updates a running JankyBorders instead of restarting it, so it can be enabled together with jankyborders-colors."""
+JankyBorders is optional (`brew trust --formula felixkratz/formulae/borders 2>/dev/null; brew install FelixKratz/formulae/borders`; Homebrew 7 and newer need the trust step, older Homebrew has no `brew trust`, so its error is silenced). This template live-updates a running JankyBorders instead of restarting it, so it can be enabled together with jankyborders-colors."""
 app = "aerospace"
 category = "wm"
 type = "colors"
