@@ -11,4 +11,4 @@ They are distributed under this repository's MIT License (`themes/LICENSE`).
 - `wallpapers/3-ricekit-contours.jpg`: contours composition, 2880x1800 JPEG; rendered from this theme's `theme.toml` palette with seed `rose-pine-dawn-contours`.
   SHA256: `3f58b6c80e58436690db6be4f48276799fc7792bde67b6dcd0282fb0f9d6d4d0`
 
-Images marked with a seed were rendered with the listed composition forced and the seed as the generator's slug input. The upstream generator does not expose that override yet; it will land as a small RiceKit PR. Until then, the style and seed recorded here are the reproduction inputs.
+Images marked with a seed were rendered with the listed composition forced and the seed as the generator's slug input. To reproduce one, run `cargo run --release -p ricekit-core --example generate_bundled_wallpapers -- --theme <this theme.toml> --seed <seed> --style <composition> --out <file>` from the RiceKit repository (single-wallpaper mode added in RiceKit PR #586).

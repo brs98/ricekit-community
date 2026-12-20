@@ -11,4 +11,4 @@ They are distributed under this repository's MIT License (`themes/LICENSE`).
 - `wallpapers/3-ristretto.jpg`: aurora composition, 2880x1800 JPEG; rendered from this theme's `theme.toml` palette with seed `ristretto-aurora`.
   SHA256: `01b566ac4cbe4ae3e3e3adac460180ef26b3b93d6fbbb73fc11c20fc135f9edc`
 
-Images marked with a seed were rendered with the listed composition forced and the seed as the generator's slug input. The upstream generator does not expose that override yet; it will land as a small RiceKit PR. Until then, the style and seed recorded here are the reproduction inputs.
+Images marked with a seed were rendered with the listed composition forced and the seed as the generator's slug input. To reproduce one, run `cargo run --release -p ricekit-core --example generate_bundled_wallpapers -- --theme <this theme.toml> --seed <seed> --style <composition> --out <file>` from the RiceKit repository (single-wallpaper mode added in RiceKit PR #586).
