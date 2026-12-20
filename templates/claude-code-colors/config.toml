@@ -1,0 +1,39 @@
+[metadata]
+name = "claude-code-colors"
+author = "ricekit"
+version = "1.0.0"
+description = "Claude Code custom theme generated from the active RiceKit palette"
+setup_instructions = """Enable this template and apply a RiceKit theme. RiceKit writes `~/.claude/themes/ricekit.json`, a Claude Code custom theme that overrides every documented color token.
+
+Select it once in Claude Code: run `/theme` (or open the theme picker in `/config`) and choose **RiceKit**. Claude Code stores `custom:ricekit` as your theme preference. It watches `~/.claude/themes/` and reloads the theme on later applies without a restart. If RiceKit does not show up in `/theme` the first time, restart Claude Code once.
+
+The theme always uses Claude Code's `dark` preset as its base, because templates cannot read the theme variant. Every documented token is overridden from the palette, so light RiceKit themes still get palette colors."""
+app = "claude-code"
+category = "terminal"
+type = "colors"
+
+[target.macos]
+path = "~/.claude/themes/ricekit.json"
+strategy = "symlink"
+
+[target.linux]
+path = "~/.claude/themes/ricekit.json"
+strategy = "symlink"
+
+[requires]
+colors = ["ansi", "semantic"]
+
+[setup]
+id = "claude-code-colors-setup"
+version = 1
+platforms = ["macos", "linux"]
+manual_fallback = "In Claude Code, run `/theme` and choose RiceKit. Claude Code saves `custom:ricekit` as the theme preference."
+
+[[setup.actions]]
+type = "manual"
+id = "select-theme"
+instructions = "Run `/theme` in Claude Code (or open the theme picker in `/config`) and choose RiceKit. RiceKit does not edit `~/.claude/settings.json`; Claude Code saves the selection itself."
+
+[[setup.visibility_hints]]
+kind = "reload_config"
+message = "Claude Code reloads `~/.claude/themes/` on change. If RiceKit is missing from `/theme`, restart Claude Code once."
