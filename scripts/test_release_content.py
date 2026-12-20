@@ -327,7 +327,81 @@ class ReleaseContentTests(unittest.TestCase):
         release_content.require_publication_ready(self.root)
 
 
+# First-party Rices whose acceptance evidence (screenshot, clean-account run)
+# is still pending. Each one must be named in the publication blocker so the
+# main-branch release workflow refuses to ship it early.
+PROVISIONAL_RICES = ("rose-pine-tiling",)
+
+
 class ProductionRiceTests(unittest.TestCase):
+    def test_full_desktop_rice_contract(self) -> None:
+        root = MODULE_PATH.parent.parent
+        rice = release_content.load_toml(root / "rices/rose-pine-tiling/rice.toml")
+
+        self.assertEqual(rice["slug"], "rose-pine-tiling")
+        self.assertEqual(rice["theme"], "rose-pine")
+        self.assertEqual(
+            rice["configs"],
+            [
+                "macos-appearance",
+                "terminal-profile",
+                "aerospace-colors",
+                "sketchybar-colors",
+                "jankyborders-colors",
+            ],
+        )
+        # Every desktop tool must offer previewed, non-clobbering setup or be
+        # covered by first-party guided installation plus a starter recipe.
+        for slug, starter_path in (
+            ("aerospace-colors", ".aerospace.toml"),
+            ("sketchybar-colors", ".config/sketchybar/sketchybarrc"),
+        ):
+            config = release_content.load_toml(root / "templates" / slug / "config.toml")
+            automatic = [
+                action
+                for action in config["setup"]["actions"]
+                if action["type"] != "manual"
+            ]
+            self.assertEqual(len(automatic), 1, slug)
+            self.assertEqual(automatic[0]["type"], "create_missing_default_config")
+            self.assertEqual(automatic[0]["path"], starter_path)
+
+        if not rice.get("screenshots"):
+            blocker = (root / release_content.PUBLICATION_BLOCKER).read_text()
+            self.assertIn("rices/rose-pine-tiling", blocker)
+
+    def test_aerospace_starter_is_valid_toml_that_starts_ricekit_tools(self) -> None:
+        import tomllib
+
+        config = release_content.load_toml(
+            MODULE_PATH.parent.parent / "templates/aerospace-colors/config.toml"
+        )
+        self.assertEqual(config["metadata"]["app"], "aerospace")
+        self.assertNotIn("conflicts", config["metadata"]["setup_instructions"])
+        (starter_action,) = [
+            action
+            for action in config["setup"]["actions"]
+            if action["type"] == "create_missing_default_config"
+        ]
+        starter = tomllib.loads(starter_action["content"])
+
+        self.assertIs(starter["start-at-login"], True)
+        commands = starter["after-startup-command"]
+        self.assertEqual(len(commands), 2)
+        for command, script in zip(
+            commands,
+            (
+                "$HOME/.config/sketchybar/ricekit-start.sh",
+                "$HOME/.config/aerospace/ricekit-borders.sh",
+            ),
+        ):
+            # Guarded so a disabled RiceKit config is skipped, not an error.
+            self.assertEqual(
+                command,
+                f'exec-and-forget [ -f "{script}" ] && /bin/bash "{script}"',
+            )
+        self.assertEqual(starter["mode"]["main"]["binding"]["alt-1"], "workspace 1")
+
     def test_first_party_launch_set_contract(self) -> None:
         root = MODULE_PATH.parent.parent
         errors = release_content.validate_content(root)
@@ -420,7 +494,7 @@ class ProductionRiceTests(unittest.TestCase):
         manifest = release_content.manifest_data(
             root, "2.19700101.1", 2, "1970-01-01T00:00:00Z"
         )
-        self.assertEqual(manifest["rices"], sorted(expected))
+        self.assertEqual(manifest["rices"], sorted([*expected, *PROVISIONAL_RICES]))
         self.assertIn("macos-appearance", manifest["configs"])
         self.assertIn("terminal-profile", manifest["configs"])
 
@@ -779,6 +853,45 @@ exec sleep 30
 
         self.assertEqual(result.returncode, 127)
         self.assertIn("JankyBorders is unavailable", result.stderr)
+
+    def test_aerospace_borders_starts_then_updates_without_killing(self) -> None:
+        fake = self.bin_dir / "borders"
+        self._write_executable(
+            fake,
+            """#!/bin/sh
+if [ ! -f "$FAKE_TOOL_STATE/ready" ]; then
+  touch "$FAKE_TOOL_STATE/ready"
+  touch "$FAKE_TOOL_STATE/service"
+  printf '%s\n' "$$" > "$FAKE_TOOL_STATE/daemon-pid"
+  exec sleep 30
+fi
+touch "$FAKE_TOOL_STATE/invoked"
+""",
+        )
+        script = MODULE_PATH.parent.parent / "templates/aerospace-colors/templates/ricekit-borders.sh"
+        environment = self._environment("RICEKIT_BORDERS_BIN", fake)
+
+        started = self._run(script, environment)
+        self.assertEqual(started.returncode, 0, started.stderr)
+        self.assertTrue((self.state_dir / "ready").is_file())
+
+        # A second run (or jankyborders-colors in the same Rice) live-updates
+        # the running instance rather than restarting it.
+        updated = self._run(script, environment)
+        self.assertEqual(updated.returncode, 0, updated.stderr)
+        self.assertTrue((self.state_dir / "invoked").is_file())
+        self.assertNotIn("pkill", script.read_text())
+
+    def test_aerospace_borders_are_optional(self) -> None:
+        script = MODULE_PATH.parent.parent / "templates/aerospace-colors/templates/ricekit-borders.sh"
+        environment = self._environment(
+            "RICEKIT_BORDERS_BIN", self.bin_dir / "missing-borders"
+        )
+
+        result = self._run(script, environment)
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("JankyBorders is not installed", result.stdout)
 
 
 if __name__ == "__main__":

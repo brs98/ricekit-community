@@ -1,17 +1,13 @@
 [metadata]
 name = "aerospace-colors"
 author = "ricekit"
-version = "1.0.0"
-description = "AeroSpace themed window borders via JankyBorders"
-setup_instructions = """JankyBorders must be installed: brew install FelixKratz/formulae/borders
+version = "2.0.0"
+description = "AeroSpace tiling with a previewed starter config and theme-matched JankyBorders window borders"
+setup_instructions = """Install AeroSpace (`brew install --cask nikitabobko/tap/aerospace`), then review and apply RiceKit's setup recipe. It creates a previewed starter `~/.aerospace.toml` only when that file is missing or empty. An existing AeroSpace config is never changed automatically.
 
-Add to your .aerospace.toml:
+The starter launches AeroSpace at login and, on startup, runs RiceKit's SketchyBar and border scripts when those configs are enabled. Open AeroSpace once from /Applications and grant Accessibility permission; macOS requires that step to be done by you.
 
-after-startup-command = [
-  'exec-and-forget source ~/.config/aerospace/ricekit-borders.sh'
-]
-
-NOTE: This template conflicts with jankyborders-colors — enable one or the other, not both."""
+JankyBorders is optional (`brew install FelixKratz/formulae/borders`). This template live-updates a running JankyBorders instead of restarting it, so it can be enabled together with jankyborders-colors."""
 app = "aerospace"
 category = "wm"
 type = "colors"
@@ -25,3 +21,116 @@ command = "bash ~/.config/aerospace/ricekit-borders.sh"
 
 [requires]
 colors = ["ansi", "semantic"]
+
+[setup]
+id = "aerospace-colors-setup"
+version = 1
+platforms = ["macos"]
+manual_fallback = "Preview and apply the starter with `ricekit config setup aerospace-colors --dry-run` / `--apply`; it is only created when `~/.aerospace.toml` is missing or empty. If you already have an AeroSpace config at `~/.aerospace.toml` or `~/.config/aerospace/aerospace.toml`, keep it and add the RiceKit startup lines yourself: `after-startup-command = ['exec-and-forget /bin/bash \"$HOME/.config/aerospace/ricekit-borders.sh\"']` (and the SketchyBar line from the starter, if you use SketchyBar). Do not create a second config file: AeroSpace refuses to start when both locations exist."
+
+[[setup.actions]]
+type = "manual"
+id = "check-xdg-config"
+instructions = "Before applying the automatic step, check whether `~/.config/aerospace/aerospace.toml` exists. If it does, do not apply automatic setup: creating `~/.aerospace.toml` next to it makes AeroSpace report an ambiguous config and refuse to load either. Integrate the startup lines into your existing file instead."
+
+[[setup.actions]]
+type = "create_missing_default_config"
+id = "create-tiling-starter"
+path = ".aerospace.toml"
+content = '''# AeroSpace starter created by RiceKit (only because no config existed).
+# This file is yours: edit it freely. RiceKit never rewrites it, and
+# `ricekit config setup aerospace-colors --restore` removes it only while it
+# is still byte-for-byte unchanged.
+# Reference: https://nikitabobko.github.io/AeroSpace/guide
+
+start-at-login = true
+
+# Start the RiceKit-themed bar and borders whenever AeroSpace starts. Each line
+# is skipped when that RiceKit config is not enabled.
+after-startup-command = [
+  'exec-and-forget [ -f "$HOME/.config/sketchybar/ricekit-start.sh" ] && /bin/bash "$HOME/.config/sketchybar/ricekit-start.sh"',
+  'exec-and-forget [ -f "$HOME/.config/aerospace/ricekit-borders.sh" ] && /bin/bash "$HOME/.config/aerospace/ricekit-borders.sh"',
+]
+
+enable-normalization-flatten-containers = true
+enable-normalization-opposite-orientation-for-nested-containers = true
+accordion-padding = 30
+default-root-container-layout = 'tiles'
+default-root-container-orientation = 'auto'
+on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
+automatically-unhide-macos-hidden-apps = false
+
+[key-mapping]
+preset = 'qwerty'
+
+# Room for the RiceKit SketchyBar starter (34pt bar, 8pt margin) at the top.
+[gaps]
+inner.horizontal = 10
+inner.vertical = 10
+outer.left = 10
+outer.bottom = 10
+outer.top = 14
+outer.right = 10
+
+[mode.main.binding]
+alt-slash = 'layout tiles horizontal vertical'
+alt-comma = 'layout accordion horizontal vertical'
+
+alt-h = 'focus left'
+alt-j = 'focus down'
+alt-k = 'focus up'
+alt-l = 'focus right'
+
+alt-shift-h = 'move left'
+alt-shift-j = 'move down'
+alt-shift-k = 'move up'
+alt-shift-l = 'move right'
+
+alt-minus = 'resize smart -50'
+alt-equal = 'resize smart +50'
+
+alt-1 = 'workspace 1'
+alt-2 = 'workspace 2'
+alt-3 = 'workspace 3'
+alt-4 = 'workspace 4'
+alt-5 = 'workspace 5'
+alt-6 = 'workspace 6'
+alt-7 = 'workspace 7'
+alt-8 = 'workspace 8'
+alt-9 = 'workspace 9'
+
+alt-shift-1 = 'move-node-to-workspace 1'
+alt-shift-2 = 'move-node-to-workspace 2'
+alt-shift-3 = 'move-node-to-workspace 3'
+alt-shift-4 = 'move-node-to-workspace 4'
+alt-shift-5 = 'move-node-to-workspace 5'
+alt-shift-6 = 'move-node-to-workspace 6'
+alt-shift-7 = 'move-node-to-workspace 7'
+alt-shift-8 = 'move-node-to-workspace 8'
+alt-shift-9 = 'move-node-to-workspace 9'
+
+alt-tab = 'workspace-back-and-forth'
+alt-shift-tab = 'move-workspace-to-monitor --wrap-around next'
+
+alt-shift-semicolon = 'mode service'
+
+[mode.service.binding]
+esc = ['reload-config', 'mode main']
+r = ['flatten-workspace-tree', 'mode main']
+f = ['layout floating tiling', 'mode main']
+backspace = ['close-all-windows-but-current', 'mode main']
+
+alt-shift-h = ['join-with left', 'mode main']
+alt-shift-j = ['join-with down', 'mode main']
+alt-shift-k = ['join-with up', 'mode main']
+alt-shift-l = ['join-with right', 'mode main']
+'''
+
+[[setup.actions]]
+type = "manual"
+id = "grant-accessibility"
+instructions = "Open AeroSpace from /Applications once and allow it under System Settings > Privacy & Security > Accessibility. macOS only lets you grant this permission; RiceKit cannot. With the starter config, AeroSpace then starts at every login."
+
+[[setup.visibility_hints]]
+kind = "restart_app"
+message = "Setup writes `~/.aerospace.toml` but does not start AeroSpace. Open AeroSpace (or run `aerospace reload-config` if it is already running) to load the starter; it then starts the RiceKit bar and borders itself."

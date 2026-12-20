@@ -1,0 +1,5 @@
+slug = "rose-pine-tiling"
+name = "Rosé Pine Tiling"
+description = "A complete tiling desktop in Rosé Pine: AeroSpace window management, a SketchyBar status bar, and JankyBorders outlines, themed with macOS and Terminal. Missing SketchyBar and JankyBorders get guided installation, and each tool's starter config is previewed and only created when you have none"
+theme = "rose-pine"
+configs = ["macos-appearance", "terminal-profile", "aerospace-colors", "sketchybar-colors", "jankyborders-colors"]

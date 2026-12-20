@@ -1,0 +1,7 @@
+Rosé Pine Tiling (rices/rose-pine-tiling) is not publication-ready. It still
+needs a clean-account macOS acceptance run (guided SketchyBar and JankyBorders
+install, AeroSpace installed by hand, all three setup recipes applied, Rice
+reapplied) and the resulting unedited desktop capture added as
+screenshots/desktop.png with an ATTRIBUTION.md entry. It also depends on a
+RiceKit build that detects AeroSpace (feat/full-desktop-setup); older clients
+always report aerospace-colors as app-missing.

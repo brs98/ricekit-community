@@ -5,18 +5,49 @@
 
 ### Usage
 
-JankyBorders must be installed:
+Install AeroSpace:
 
 ```bash
-brew install FelixKratz/formulae/borders
+brew install --cask nikitabobko/tap/aerospace
 ```
 
-Add to your `.aerospace.toml`:
+Enable the config, then preview and apply its one-time setup:
+
+```bash
+ricekit config enable aerospace-colors
+ricekit config setup aerospace-colors --dry-run
+ricekit config setup aerospace-colors --apply
+```
+
+Setup creates a starter `~/.aerospace.toml` **only** when that file is missing
+or empty. The starter uses AeroSpace's default `alt` bindings, leaves room for
+the RiceKit SketchyBar starter, starts AeroSpace at login, and on startup runs
+RiceKit's SketchyBar and border scripts when those configs are enabled.
+`--restore` removes the starter while it is still unchanged.
+
+If you already have an AeroSpace config, RiceKit leaves it alone. Add this to
+your existing file instead:
 
 ```toml
 after-startup-command = [
-  'exec-and-forget source ~/.config/aerospace/ricekit-borders.sh'
+  'exec-and-forget /bin/bash "$HOME/.config/aerospace/ricekit-borders.sh"'
 ]
 ```
 
-> NOTE: This template conflicts with `jankyborders-colors` — enable one or the other, not both.
+> AeroSpace refuses to start when both `~/.aerospace.toml` and
+> `~/.config/aerospace/aerospace.toml` exist. If you keep your config at the
+> XDG path, skip the automatic setup step.
+
+Open AeroSpace once and grant it Accessibility permission. Only you can do
+that step.
+
+### Window borders
+
+AeroSpace draws no borders. With
+[JankyBorders](https://github.com/FelixKratz/JankyBorders) installed
+(`brew install FelixKratz/formulae/borders`), every theme apply starts it or
+live-updates the running instance with the theme's accent and border colors.
+Without JankyBorders the script exits quietly.
+
+Version 2.0.0 no longer kills and restarts `borders`, so this template can be
+enabled together with `jankyborders-colors`. Both send the same palette.
