@@ -1,9 +1,11 @@
 [metadata]
 name = "sketchybar-colors"
 author = "ricekit"
-version = "1.1.0"
+version = "1.2.2"
 description = "SketchyBar palette with a safe first-visible starter configuration"
-setup_instructions = """Install SketchyBar with Homebrew, then review and apply RiceKit's setup recipe. It creates a previewed starter only when `~/.config/sketchybar/sketchybarrc` is missing or empty. Existing shell and Lua configurations are never changed automatically.
+setup_instructions = """Install SketchyBar with Homebrew (`brew trust --formula felixkratz/formulae/sketchybar 2>/dev/null; brew install FelixKratz/formulae/sketchybar`; Homebrew 7 and newer refuse formulae from a tap until you trust it, and older Homebrew has no `brew trust`, so its error is silenced), then review and apply RiceKit's setup recipe. It creates a previewed starter only when `~/.config/sketchybar/sketchybarrc` is missing or empty. Existing shell and Lua configurations are never changed automatically.
+
+The starter sits below the macOS menu bar (`topmost=off`), so app menus stay reachable. When the menu bar is set to hide automatically, SketchyBar moves the bar to the top edge on its own and the menu bar slides in over it on hover. The Rosé Pine Tiling Rice can turn on that auto-hide for you (with "Show menu bar background", so the revealed menu bar covers the bar cleanly); `ricekit rice restore-menu-bar` undoes it.
 
 The starter does not use menu bar aliases and needs no Screen Recording permission. Screen Recording is only needed if you later add SketchyBar alias components."""
 app = "sketchybar"
@@ -22,7 +24,7 @@ colors = ["ansi", "semantic"]
 
 [setup]
 id = "sketchybar-colors-setup"
-version = 1
+version = 3
 platforms = ["macos"]
 manual_fallback = "If `~/.config/sketchybar/sketchybarrc` already exists, integrate `~/.config/sketchybar/colors.sh` using the configuration's own language. RiceKit will not append shell syntax to an existing shell or Lua configuration."
 
@@ -44,10 +46,12 @@ if [ -z "$SKETCHYBAR_BIN" ] && command -v sketchybar >/dev/null 2>&1; then
   SKETCHYBAR_BIN="$(command -v sketchybar)"
 fi
 if [ -z "$SKETCHYBAR_BIN" ]; then
-  echo "RiceKit: SketchyBar is not installed. Run: brew install FelixKratz/formulae/sketchybar" >&2
+  echo "RiceKit: SketchyBar is not installed. Run: brew trust --formula felixkratz/formulae/sketchybar 2>/dev/null; brew install FelixKratz/formulae/sketchybar" >&2
   exit 127
 fi
 
+# topmost=off keeps the bar below a visible macOS menu bar so app menus stay
+# reachable. With an auto-hiding menu bar, SketchyBar uses the top edge.
 "$SKETCHYBAR_BIN" --bar \
   drawing=on \
   position=top \
@@ -57,7 +61,7 @@ fi
   border_color="$BAR_BORDER_COLOR" \
   margin=8 \
   corner_radius=9 \
-  topmost=on
+  topmost=off
 
 "$SKETCHYBAR_BIN" --default \
   icon.drawing=off \
@@ -70,12 +74,20 @@ fi
   --set ricekit.brand label="RiceKit"
 "$SKETCHYBAR_BIN" --add item ricekit.status right \
   --set ricekit.status label="Theme active" \
+    label.color="$ITEM_LABEL_COLOR" \
+    label.padding_left=8 \
+    label.padding_right=8 \
     background.drawing=on \
     background.color="$ITEM_BG_COLOR" \
     background.corner_radius=6 \
     background.height=24
 "$SKETCHYBAR_BIN" --update
 '''
+
+[[setup.actions]]
+type = "manual"
+id = "update-earlier-starter"
+instructions = "If an earlier RiceKit version created your starter (it contains `--add item ricekit.brand left`), setup will not overwrite it. While it is still unchanged, run `ricekit config setup sketchybar-colors --restore` and then `--apply` to get the current starter. If you edited it, make two changes by hand: replace `topmost=on` with `topmost=off` so the bar no longer covers the macOS menu bar, and add `label.color=\"$ITEM_LABEL_COLOR\"` to the `ricekit.status` item so its text is readable on the accent pill."
 
 [[setup.actions]]
 type = "manual"

@@ -1,0 +1,6 @@
+Rosé Pine Tiling (rices/rose-pine-tiling) requires a RiceKit release containing
+AeroSpace detection (brs98/ricekit#572) and menu-bar auto-hide
+(brs98/ricekit#583). Older clients report aerospace-colors as app-missing and
+ignore the Rice's `[macos] menu_bar = "auto_hide"` table, leaving SketchyBar
+below a visible menu bar. Remove this marker in the change that follows that
+release.

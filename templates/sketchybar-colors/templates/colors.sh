@@ -19,10 +19,13 @@ BAR_BORDER_COLOR=$(hex "{{border}}")
 export BAR_COLOR BAR_BORDER_COLOR
 
 # Item colors
+# LABEL_COLOR is for text drawn on BAR_COLOR. Text drawn on ITEM_BG_COLOR must
+# use ITEM_LABEL_COLOR: black or white, whichever is readable on the accent.
 ITEM_BG_COLOR=$(hex "{{accent}}")
+ITEM_LABEL_COLOR=$(hex "{{contrast(accent)}}")
 ICON_COLOR=$(hex "{{accent}}")
 LABEL_COLOR=$(hex "{{foreground}}")
-export ITEM_BG_COLOR ICON_COLOR LABEL_COLOR
+export ITEM_BG_COLOR ITEM_LABEL_COLOR ICON_COLOR LABEL_COLOR
 
 # ANSI colors
 COLOR_BLACK=$(hex "{{black}}")

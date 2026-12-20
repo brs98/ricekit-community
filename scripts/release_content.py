@@ -222,7 +222,35 @@ def validate_rice(root: Path, rice_dir: Path) -> dict[str, Any]:
     for screenshot in screenshots:
         _asset_path(rice_dir, screenshot, manifest_path, "screenshot")
 
+    _validate_rice_macos(manifest, manifest_path)
+
     return manifest
+
+
+# Values RiceKit core accepts for `[macos] menu_bar` (see ADR-0017 in the
+# RiceKit repo). Clients ignore an unknown key in the table but reject an
+# unknown value of a known key, so only these may ship.
+RICE_MACOS_MENU_BAR_VALUES = ("auto_hide",)
+
+
+def _validate_rice_macos(manifest: dict[str, Any], manifest_path: Path) -> None:
+    macos = manifest.get("macos")
+    if macos is None:
+        return
+    if not isinstance(macos, dict):
+        raise ContentError(manifest_path, "'macos' must be a table when set")
+    unknown = sorted(set(macos) - {"menu_bar"})
+    if unknown:
+        raise ContentError(
+            manifest_path,
+            f"unknown [macos] keys: {', '.join(unknown)} (supported: menu_bar)",
+        )
+    menu_bar = macos.get("menu_bar")
+    if menu_bar is not None and menu_bar not in RICE_MACOS_MENU_BAR_VALUES:
+        raise ContentError(
+            manifest_path,
+            f"[macos] menu_bar must be one of {', '.join(RICE_MACOS_MENU_BAR_VALUES)}; got {menu_bar!r}",
+        )
 
 
 def validate_content(root: Path) -> list[ContentError]:

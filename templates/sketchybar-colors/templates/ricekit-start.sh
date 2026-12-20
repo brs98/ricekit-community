@@ -58,7 +58,7 @@ trap 'exit 130' INT
 trap 'exit 143' TERM
 
 SKETCHYBAR_BIN="$(resolve_sketchybar)" || {
-  echo "RiceKit: SketchyBar is unavailable. Install it with: brew install FelixKratz/formulae/sketchybar" >&2
+  echo "RiceKit: SketchyBar is unavailable. Install it with: brew trust --formula felixkratz/formulae/sketchybar 2>/dev/null; brew install FelixKratz/formulae/sketchybar" >&2
   exit 127
 }
 
