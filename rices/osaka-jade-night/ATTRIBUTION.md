@@ -5,11 +5,9 @@ generator from the Osaka Jade palette. It is a byte-for-byte copy of
 `themes/osaka-jade/wallpapers/1-osaka-jade-bg.jpg`; its generator, seed and
 digest are recorded in `themes/osaka-jade/ATTRIBUTION.md`.
 
-`screenshots/desktop.png` is the unedited clean-account macOS 26.5 acceptance
-capture produced for RiceKit on July 16, 2026. It shows the complete applied
-Rice, including the wallpaper and reopened Terminal palette. Its SHA256 is
-`9ead2b5c56008e47264bf429aab68f89d46a82645b85d7ce1802210666168796`.
-
-The screenshot predates the switch to the generated wallpaper and still
-shows the previous Omarchy "glowing city" wallpaper. It is pending a retake
-with the current wallpaper.
+`screenshots/desktop.png` is an original capture made for RiceKit on
+December 20, 2026 in a Tart macOS 26.6.2 VM (1600×1200 display, scaled to
+2048×1536) after this Rice was applied. It shows the generated
+`wallpapers/desktop.jpg` and a Terminal window using the RiceKit Osaka Jade
+profile; no third-party artwork appears in the frame. Its SHA256 is
+`192214f30fd4d37a2c062bc2466b7f3722a398bd4890a05f0f5899b786e6c2a5`.

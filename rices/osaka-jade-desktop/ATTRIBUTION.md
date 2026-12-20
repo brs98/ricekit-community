@@ -5,10 +5,11 @@ generator from the Osaka Jade palette. It is a byte-for-byte copy of
 `themes/osaka-jade/wallpapers/1-osaka-jade-bg.jpg`; its generator, seed and
 digest are recorded in `themes/osaka-jade/ATTRIBUTION.md`.
 
-`screenshots/desktop.jpg` was captured from the clean Tart VM acceptance run
-after RiceKit installed and applied this Rice. The frame shows the RiceKit
-SketchyBar starter and the active JankyBorders outline around the RiceKit app.
-
-The screenshot predates the switch to the generated wallpaper and still
-shows the previous Omarchy "glowing city" wallpaper. It is pending a retake
-with the current wallpaper.
+`screenshots/desktop.jpg` is an original capture made for RiceKit on
+December 20, 2026 in a Tart macOS 26.6.2 VM (1680×1050 HiDPI display, scaled
+to 1568×964) after this Rice was applied. It shows the RiceKit SketchyBar
+starter, the JankyBorders outline around the focused Terminal window, the
+RiceKit Themes page, and the generated `wallpapers/desktop.jpg`; the only
+other images in the frame are the generated theme wallpapers on the RiceKit
+theme cards. Its SHA256 is
+`541a89aa98ca956bfed9f8183b8ac40c156f74d92a4733f282be7e9f39d42ece`.
