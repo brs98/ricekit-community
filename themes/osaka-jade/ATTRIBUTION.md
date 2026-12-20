@@ -11,4 +11,4 @@ They are distributed under this repository's MIT License (`themes/LICENSE`).
 - `wallpapers/3-osaka-jade-bg.jpg`: dunes composition, 2880x1800 JPEG; rendered from this theme's `theme.toml` palette with seed `osaka-jade-dunes`.
   SHA256: `25bdb0c376edc6009cd4b485913cfafd9373433e2c63b42ea847aa837763227e`
 
-Images marked with a seed were rendered with the listed composition forced and the seed as the generator's slug input. The upstream generator does not expose that override yet; it will land as a small RiceKit PR. Until then, the style and seed recorded here are the reproduction inputs.
+Images marked with a seed were rendered with the listed composition forced and the seed as the generator's slug input. To reproduce one, run `cargo run --release -p ricekit-core --example generate_bundled_wallpapers -- --theme <this theme.toml> --seed <seed> --style <composition> --out <file>` from the RiceKit repository (single-wallpaper mode added in RiceKit PR #586).
