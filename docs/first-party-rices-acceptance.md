@@ -108,7 +108,7 @@ For each Rice, restore the pristine snapshot and then:
 | --- | --- | --- | --- | --- |
 | Flexoki Paper | warm orb | light, blue accent | Flexoki Light palette | card 2/2; apply 2 |
 | Kanagawa Wave | Hokusai wave | dark, blue accent | Kanagawa palette | card 2/3; apply 2, Ghostty skipped |
-| Osaka Jade Night | glowing city | dark, jade accent | Osaka Jade palette | card 2/2; apply 2 |
+| Osaka Jade Night | jade ribbons (generated) | dark, jade accent | Osaka Jade palette | card 2/2; apply 2 |
 
 ## Evidence bundle
 
