@@ -41,6 +41,17 @@ after-startup-command = [
 Open AeroSpace once and grant it Accessibility permission. Only you can do
 that step.
 
+### Menu bar auto-hide
+
+AeroSpace measures its gaps from the screen area that excludes a visible macOS
+menu bar, but it reads that area only when it launches. When the menu bar
+starts or stops hiding automatically (the Rosé Pine Tiling Rice can opt into
+that, and `ricekit rice restore-menu-bar` reverses it), the next theme apply
+relaunches a running AeroSpace once and moves every window back to its
+workspace. The starter's `outer.top = 44` fits both states: 34pt for the bar
+plus the usual 10pt gap, measured from the menu bar when it is visible and from
+the top edge when it hides.
+
 ### Window borders
 
 AeroSpace draws no borders. With

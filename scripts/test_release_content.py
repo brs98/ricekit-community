@@ -114,6 +114,29 @@ class ReleaseContentTests(unittest.TestCase):
         self.assertEqual(len(errors), 1)
         self.assertIn("config reference does not exist", errors[0].message)
 
+    def test_rice_macos_menu_bar_accepts_only_supported_values(self) -> None:
+        self._add_tracer()
+        manifest = self.root / "rices/tracer/rice.toml"
+        original = manifest.read_text()
+
+        manifest.write_text(original + "\n[macos]\nmenu_bar = 'auto_hide'\n")
+        self.assertEqual(release_content.validate_content(self.root), [])
+
+        manifest.write_text(original + "\n[macos]\nmenu_bar = 'hide_on_desktop'\n")
+        errors = release_content.validate_content(self.root)
+        self.assertEqual(len(errors), 1)
+        self.assertIn("[macos] menu_bar must be one of auto_hide", errors[0].message)
+
+        manifest.write_text(original + "\n[macos]\ndock = 'hidden'\n")
+        errors = release_content.validate_content(self.root)
+        self.assertEqual(len(errors), 1)
+        self.assertIn("unknown [macos] keys: dock", errors[0].message)
+
+        manifest.write_text(original + "\nmacos = 'auto_hide'\n")
+        errors = release_content.validate_content(self.root)
+        self.assertEqual(len(errors), 1)
+        self.assertIn("'macos' must be a table", errors[0].message)
+
     def test_traversing_asset_reference_fails_validation(self) -> None:
         self._add_tracer(screenshot="../outside.png")
         errors = release_content.validate_content(self.root)
@@ -366,6 +389,10 @@ class ProductionRiceTests(unittest.TestCase):
             self.assertEqual(automatic[0]["type"], "create_missing_default_config")
             self.assertEqual(automatic[0]["path"], starter_path)
 
+        # The tiling look puts SketchyBar at the top edge; the Rice asks to
+        # auto-hide the macOS menu bar (consented, restorable in RiceKit).
+        self.assertEqual(rice["macos"], {"menu_bar": "auto_hide"})
+
         if not rice.get("screenshots"):
             blocker = (root / release_content.PUBLICATION_BLOCKER).read_text()
             self.assertIn("rices/rose-pine-tiling", blocker)
@@ -518,9 +545,19 @@ class DesktopToolTemplateTests(unittest.TestCase):
         self.bin_dir.mkdir()
         self.state_dir.mkdir()
         self.home.mkdir()
+        # The fake pgrep answers AeroSpace lookups from a pid file and keeps the
+        # JankyBorders readiness contract for every other process name.
         self._write_executable(
             self.bin_dir / "pgrep",
-            "#!/bin/sh\ntest -f \"$FAKE_TOOL_STATE/ready\"\n",
+            """#!/bin/sh
+for last; do :; done
+if [ "$last" = AeroSpace ]; then
+  test -f "$FAKE_TOOL_STATE/aerospace-pid" || exit 1
+  cat "$FAKE_TOOL_STATE/aerospace-pid"
+  exit 0
+fi
+test -f "$FAKE_TOOL_STATE/ready"
+""",
         )
         self._write_executable(
             self.bin_dir / "launchctl",
@@ -555,6 +592,10 @@ class DesktopToolTemplateTests(unittest.TestCase):
             "HOME": str(self.home),
             "PATH": f"{self.bin_dir}:/usr/bin:/bin",
             "FAKE_TOOL_STATE": str(self.state_dir),
+            "XDG_STATE_HOME": str(self.home / ".local/state"),
+            # Never reach a real AeroSpace from tests; menu bar sync tests
+            # override this with a fake.
+            "RICEKIT_AEROSPACE_BIN": str(self.bin_dir / "missing-aerospace"),
             override: str(binary),
         }
 
@@ -1004,6 +1045,123 @@ touch "$FAKE_TOOL_STATE/invoked"
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("JankyBorders is not installed", result.stdout)
 
+    def _fake_menu_bar_desktop(self, *, hidden: bool, aerospace_pid: str | None) -> dict[str, str]:
+        """Fakes AeroSpace, its CLI, and the macOS tools the menu bar sync uses."""
+        if hidden:
+            (self.state_dir / "hide-menu-bar").write_text("1\n")
+        if aerospace_pid is not None:
+            (self.state_dir / "aerospace-pid").write_text(f"{aerospace_pid}\n")
+        self._write_executable(
+            self.bin_dir / "defaults",
+            """#!/bin/sh
+[ "$1 $2 $3" = "read -g _HIHideMenuBar" ] || exit 1
+test -f "$FAKE_TOOL_STATE/hide-menu-bar" || exit 1
+cat "$FAKE_TOOL_STATE/hide-menu-bar"
+""",
+        )
+        self._write_executable(
+            self.bin_dir / "osascript",
+            """#!/bin/sh
+printf 'osascript %s\\n' "$*" >> "$FAKE_TOOL_STATE/log"
+rm -f "$FAKE_TOOL_STATE/aerospace-pid"
+""",
+        )
+        self._write_executable(
+            self.bin_dir / "open",
+            """#!/bin/sh
+printf 'open %s\\n' "$*" >> "$FAKE_TOOL_STATE/log"
+echo 2222 > "$FAKE_TOOL_STATE/aerospace-pid"
+""",
+        )
+        aerospace = self.bin_dir / "aerospace"
+        self._write_executable(
+            aerospace,
+            """#!/bin/sh
+case "$1" in
+  list-windows) printf '101 1\\n202 2\\n303 2\\n' ;;
+  list-workspaces) echo 2 ;;
+  *) printf 'aerospace %s\\n' "$*" >> "$FAKE_TOOL_STATE/log" ;;
+esac
+""",
+        )
+        environment = self._environment(
+            "RICEKIT_BORDERS_BIN", self.bin_dir / "missing-borders"
+        )
+        environment["RICEKIT_AEROSPACE_BIN"] = str(aerospace)
+        return environment
+
+    def _menu_bar_stamp(self) -> Path:
+        return self.home / ".local/state/ricekit/aerospace-menu-bar"
+
+    def _tool_log(self) -> str:
+        log = self.state_dir / "log"
+        return log.read_text() if log.is_file() else ""
+
+    def test_menu_bar_sync_relaunches_aerospace_and_keeps_workspaces(self) -> None:
+        script = MODULE_PATH.parent.parent / "templates/aerospace-colors/templates/ricekit-borders.sh"
+        environment = self._fake_menu_bar_desktop(hidden=True, aerospace_pid="1111")
+        stamp = self._menu_bar_stamp()
+        stamp.parent.mkdir(parents=True)
+        # AeroSpace 1111 launched while the menu bar was visible.
+        stamp.write_text("1111 visible\n")
+
+        result = self._run(script, environment)
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+        log = self._tool_log()
+        self.assertIn('osascript -e quit app "AeroSpace"', log)
+        self.assertIn("open -g -a AeroSpace", log)
+        self.assertIn("aerospace move-node-to-workspace --window-id 101 1", log)
+        self.assertIn("aerospace move-node-to-workspace --window-id 202 2", log)
+        self.assertIn("aerospace move-node-to-workspace --window-id 303 2", log)
+        self.assertTrue(log.rstrip().endswith("aerospace workspace 2"), log)
+        self.assertEqual(stamp.read_text(), "2222 hidden\n")
+
+    def test_menu_bar_sync_is_a_no_op_when_aerospace_matches(self) -> None:
+        script = MODULE_PATH.parent.parent / "templates/aerospace-colors/templates/ricekit-borders.sh"
+        environment = self._fake_menu_bar_desktop(hidden=True, aerospace_pid="1111")
+        stamp = self._menu_bar_stamp()
+        stamp.parent.mkdir(parents=True)
+        stamp.write_text("1111 hidden\n")
+
+        result = self._run(script, environment)
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self._tool_log(), "")
+        self.assertEqual(stamp.read_text(), "1111 hidden\n")
+
+    def test_menu_bar_sync_relaunches_when_the_menu_bar_returns(self) -> None:
+        script = MODULE_PATH.parent.parent / "templates/aerospace-colors/templates/ricekit-borders.sh"
+        environment = self._fake_menu_bar_desktop(hidden=False, aerospace_pid="1111")
+        stamp = self._menu_bar_stamp()
+        stamp.parent.mkdir(parents=True)
+        stamp.write_text("1111 hidden\n")
+
+        result = self._run(script, environment)
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("open -g -a AeroSpace", self._tool_log())
+        self.assertEqual(stamp.read_text(), "2222 visible\n")
+
+    def test_menu_bar_sync_records_an_unknown_aerospace_with_a_visible_menu_bar(self) -> None:
+        script = MODULE_PATH.parent.parent / "templates/aerospace-colors/templates/ricekit-borders.sh"
+        environment = self._fake_menu_bar_desktop(hidden=False, aerospace_pid="1111")
+
+        result = self._run(script, environment)
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self._tool_log(), "")
+        self.assertEqual(self._menu_bar_stamp().read_text(), "1111 visible\n")
+
+    def test_menu_bar_sync_skips_when_aerospace_is_not_running(self) -> None:
+        script = MODULE_PATH.parent.parent / "templates/aerospace-colors/templates/ricekit-borders.sh"
+        environment = self._fake_menu_bar_desktop(hidden=True, aerospace_pid=None)
+
+        result = self._run(script, environment)
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self._tool_log(), "")
+        self.assertFalse(self._menu_bar_stamp().exists())
 
 if __name__ == "__main__":
     unittest.main()

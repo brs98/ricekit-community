@@ -1,11 +1,11 @@
 [metadata]
 name = "sketchybar-colors"
 author = "ricekit"
-version = "1.2.1"
+version = "1.2.2"
 description = "SketchyBar palette with a safe first-visible starter configuration"
 setup_instructions = """Install SketchyBar with Homebrew (`brew trust --formula felixkratz/formulae/sketchybar 2>/dev/null; brew install FelixKratz/formulae/sketchybar`; Homebrew 7 and newer refuse formulae from a tap until you trust it, and older Homebrew has no `brew trust`, so its error is silenced), then review and apply RiceKit's setup recipe. It creates a previewed starter only when `~/.config/sketchybar/sketchybarrc` is missing or empty. Existing shell and Lua configurations are never changed automatically.
 
-The starter sits below the macOS menu bar (`topmost=off`), so app menus stay reachable. When the menu bar is set to hide automatically, SketchyBar moves the bar to the top edge on its own.
+The starter sits below the macOS menu bar (`topmost=off`), so app menus stay reachable. When the menu bar is set to hide automatically, SketchyBar moves the bar to the top edge on its own and the menu bar slides in over it on hover. The Rosé Pine Tiling Rice can turn on that auto-hide for you (with "Show menu bar background", so the revealed menu bar covers the bar cleanly); `ricekit rice restore-menu-bar` undoes it.
 
 The starter does not use menu bar aliases and needs no Screen Recording permission. Screen Recording is only needed if you later add SketchyBar alias components."""
 app = "sketchybar"
