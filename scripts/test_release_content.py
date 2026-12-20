@@ -589,6 +589,9 @@ class DesktopToolTemplateTests(unittest.TestCase):
         # (the foreground, meant for text on the bar background).
         self.assertIn('background.color="$ITEM_BG_COLOR"', status_item)
         self.assertIn('label.color="$ITEM_LABEL_COLOR"', status_item)
+        # Without label padding the text touches the pill's rounded edges.
+        self.assertIn("label.padding_left=", status_item)
+        self.assertIn("label.padding_right=", status_item)
 
         colors = (root / "templates/sketchybar-colors/templates/colors.sh").read_text()
         self.assertIn('ITEM_BG_COLOR=$(hex "{{accent}}")', colors)
