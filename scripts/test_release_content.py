@@ -386,6 +386,15 @@ class ProductionRiceTests(unittest.TestCase):
         starter = tomllib.loads(starter_action["content"])
 
         self.assertIs(starter["start-at-login"], True)
+        # AeroSpace warns on any config-version below the current maximum (2);
+        # version 2 needs the bound workspaces listed explicitly.
+        self.assertEqual(starter["config-version"], 2)
+        bound = sorted(
+            value.split()[1]
+            for value in starter["mode"]["main"]["binding"].values()
+            if isinstance(value, str) and value.startswith("workspace ")
+        )
+        self.assertEqual(sorted(starter["persistent-workspaces"]), bound)
         commands = starter["after-startup-command"]
         self.assertEqual(len(commands), 2)
         for command, script in zip(

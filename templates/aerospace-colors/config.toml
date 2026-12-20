@@ -1,7 +1,7 @@
 [metadata]
 name = "aerospace-colors"
 author = "ricekit"
-version = "2.1.0"
+version = "2.2.0"
 description = "AeroSpace tiling with a previewed starter config and theme-matched JankyBorders window borders"
 setup_instructions = """Install AeroSpace (`brew install --cask nikitabobko/tap/aerospace`), then review and apply RiceKit's setup recipe. It creates a previewed starter `~/.aerospace.toml` only when that file is missing or empty. An existing AeroSpace config is never changed automatically.
 
@@ -24,7 +24,7 @@ colors = ["ansi", "semantic"]
 
 [setup]
 id = "aerospace-colors-setup"
-version = 2
+version = 3
 platforms = ["macos"]
 manual_fallback = "Preview and apply the starter with `ricekit config setup aerospace-colors --dry-run` / `--apply`; it is only created when `~/.aerospace.toml` is missing or empty. If you already have an AeroSpace config at `~/.aerospace.toml` or `~/.config/aerospace/aerospace.toml`, keep it and add the RiceKit startup lines yourself: `after-startup-command = ['exec-and-forget /bin/bash \"$HOME/.config/aerospace/ricekit-borders.sh\"']` (and the SketchyBar line from the starter, if you use SketchyBar). Do not create a second config file: AeroSpace refuses to start when both locations exist."
 
@@ -42,6 +42,12 @@ content = '''# AeroSpace starter created by RiceKit (only because no config exis
 # `ricekit config setup aerospace-colors --restore` removes it only while it
 # is still byte-for-byte unchanged.
 # Reference: https://nikitabobko.github.io/AeroSpace/guide
+
+# Requires AeroSpace 0.20 or newer. Version 2 silences the "config-version is
+# outdated" warning; it makes persistent-workspaces explicit instead of
+# inferring it from the keybindings, so list the bound workspaces here.
+config-version = 2
+persistent-workspaces = ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
 
 start-at-login = true
 
@@ -131,7 +137,7 @@ alt-shift-l = ['join-with right', 'mode main']
 [[setup.actions]]
 type = "manual"
 id = "update-earlier-starter"
-instructions = "If an earlier RiceKit version created `~/.aerospace.toml`, setup will not overwrite it. That starter used `outer.top = 14`, sized for a bar that covered the macOS menu bar. The current SketchyBar starter sits below the menu bar, so set `outer.top = 44` under `[gaps]` (or, while the file is unchanged, run `ricekit config setup aerospace-colors --restore` and then `--apply`)."
+instructions = "If an earlier RiceKit version created `~/.aerospace.toml`, setup will not overwrite it. That starter used `outer.top = 14`, sized for a bar that covered the macOS menu bar. The current SketchyBar starter sits below the menu bar, so set `outer.top = 44` under `[gaps]` and add `config-version = 2` plus `persistent-workspaces = [\"1\", \"2\", \"3\", \"4\", \"5\", \"6\", \"7\", \"8\", \"9\"]` at the top (or, while the file is unchanged, run `ricekit config setup aerospace-colors --restore` and then `--apply`)."
 
 [[setup.actions]]
 type = "manual"
