@@ -10,3 +10,5 @@ They are distributed under this repository's MIT License (`themes/LICENSE`).
   SHA256: `3241ab336127a5607269a223c34e1f458043dd06f6b46eeac8a29609053eb469`
 - `wallpapers/3-ricekit-orbs.jpg`: orbs composition, 2880x1800 JPEG; rendered from this theme's `theme.toml` palette with seed `rose-pine-orbs`.
   SHA256: `f5fd7219b05f92e5f1d532f45ff9341458b86efaa27c5892917a68791982e9d2`
+
+Images marked with a seed were rendered with the listed composition forced and the seed as the generator's slug input. The upstream generator does not expose that override yet; it will land as a small RiceKit PR. Until then, the style and seed recorded here are the reproduction inputs.

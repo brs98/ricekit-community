@@ -12,3 +12,5 @@ They are distributed under this repository's MIT License (`themes/LICENSE`).
   SHA256: `5e0526d2eff732705b13655878084274db83e9a2a1a1314a91bee651c95babf6`
 - `wallpapers/4-ricekit-contours.jpg`: contours composition, 2880x1800 JPEG; rendered from this theme's `theme.toml` palette with seed `dracula-contours`.
   SHA256: `af5106521199478a080837f48a131380f597b589d76eaa98103c8650988f5bdb`
+
+Images marked with a seed were rendered with the listed composition forced and the seed as the generator's slug input. The upstream generator does not expose that override yet; it will land as a small RiceKit PR. Until then, the style and seed recorded here are the reproduction inputs.

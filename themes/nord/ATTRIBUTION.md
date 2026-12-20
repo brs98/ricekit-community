@@ -8,3 +8,5 @@ They are distributed under this repository's MIT License (`themes/LICENSE`).
   SHA256: `d7e7e90ffae813a8ead811f8eb21911a7841c526e997239b5caf4ab7384b8b66`
 - `wallpapers/2-nord.jpg`: aurora composition, 2880x1800 JPEG; rendered from this theme's `theme.toml` palette with seed `nord-aurora`.
   SHA256: `7d92d0b0a5a3ff99942066466e70613189b022f36f887feecae269581e42e418`
+
+Images marked with a seed were rendered with the listed composition forced and the seed as the generator's slug input. The upstream generator does not expose that override yet; it will land as a small RiceKit PR. Until then, the style and seed recorded here are the reproduction inputs.

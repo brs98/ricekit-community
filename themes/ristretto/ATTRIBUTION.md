@@ -10,3 +10,5 @@ They are distributed under this repository's MIT License (`themes/LICENSE`).
   SHA256: `a93178c7d1ce0537c3f8e38f4ea7281245ce949b898bef9b79a8c2ffc71f7b5f`
 - `wallpapers/3-ristretto.jpg`: aurora composition, 2880x1800 JPEG; rendered from this theme's `theme.toml` palette with seed `ristretto-aurora`.
   SHA256: `01b566ac4cbe4ae3e3e3adac460180ef26b3b93d6fbbb73fc11c20fc135f9edc`
+
+Images marked with a seed were rendered with the listed composition forced and the seed as the generator's slug input. The upstream generator does not expose that override yet; it will land as a small RiceKit PR. Until then, the style and seed recorded here are the reproduction inputs.

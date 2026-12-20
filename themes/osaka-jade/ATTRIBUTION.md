@@ -10,3 +10,5 @@ They are distributed under this repository's MIT License (`themes/LICENSE`).
   SHA256: `8879346fd3db1b4baa677865f848331d707815af8c4c76f3e659d9f722c165d4`
 - `wallpapers/3-osaka-jade-bg.jpg`: dunes composition, 2880x1800 JPEG; rendered from this theme's `theme.toml` palette with seed `osaka-jade-dunes`.
   SHA256: `25bdb0c376edc6009cd4b485913cfafd9373433e2c63b42ea847aa837763227e`
+
+Images marked with a seed were rendered with the listed composition forced and the seed as the generator's slug input. The upstream generator does not expose that override yet; it will land as a small RiceKit PR. Until then, the style and seed recorded here are the reproduction inputs.
