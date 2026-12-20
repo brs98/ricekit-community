@@ -1,0 +1,22 @@
+[metadata]
+name = "palette-json"
+author = "ricekit"
+version = "1.0.0"
+description = "Export the resolved RiceKit palette as JSON for scripts and other tools"
+setup_instructions = """Enable this template and apply a RiceKit theme. RiceKit writes the fully resolved palette to `~/.config/ricekit/exports/palette.json` on every apply.
+
+Read it from any script or tool, for example `jq -r '.colors.accent' ~/.config/ricekit/exports/palette.json`. `colors` holds every palette variable by name; `ansi` holds the 16 terminal colors in index order (0-15). No app setup is needed."""
+app = "palette-json"
+category = "system"
+type = "colors"
+
+[target.macos]
+path = "~/.config/ricekit/exports/palette.json"
+strategy = "direct"
+
+[target.linux]
+path = "~/.config/ricekit/exports/palette.json"
+strategy = "direct"
+
+[requires]
+colors = ["ansi", "semantic"]

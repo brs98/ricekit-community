@@ -1,0 +1,48 @@
+[metadata]
+name = "codex-colors"
+author = "ricekit"
+version = "1.0.0"
+description = "OpenAI Codex CLI syntax theme (.tmTheme) generated from the active RiceKit palette"
+setup_instructions = """Enable this template and apply a RiceKit theme. RiceKit writes `~/.codex/themes/ricekit.tmTheme`.
+
+Select it in Codex with `/theme` and choose `ricekit`, or set it in `~/.codex/config.toml`:
+
+[tui]
+theme = "ricekit"
+
+Codex reads the theme at startup. After RiceKit applies a new palette, restart Codex or re-select `ricekit` in `/theme` to see the new colors. If you set `CODEX_HOME`, move or link the file into `$CODEX_HOME/themes/` instead."""
+app = "codex"
+category = "terminal"
+type = "colors"
+
+[target.macos]
+path = "~/.codex/themes/ricekit.tmTheme"
+strategy = "symlink"
+
+[target.linux]
+path = "~/.codex/themes/ricekit.tmTheme"
+strategy = "symlink"
+
+[requires]
+colors = ["ansi", "semantic"]
+
+[setup]
+id = "codex-colors-setup"
+version = 1
+platforms = ["macos", "linux"]
+manual_fallback = "Run `/theme` in Codex and choose `ricekit`, or add `theme = \"ricekit\"` under `[tui]` in `~/.codex/config.toml`, then restart Codex."
+
+[[setup.actions]]
+type = "create_missing_default_config"
+id = "create-default"
+path = ".codex/config.toml"
+content = "[tui]\ntheme = \"ricekit\"\n"
+
+[[setup.actions]]
+type = "manual"
+id = "existing-config"
+instructions = "If `~/.codex/config.toml` already exists, run `/theme` in Codex and choose `ricekit` (Codex writes the setting itself), or add `theme = \"ricekit\"` under `[tui]` manually. RiceKit will not guess where to patch an existing TOML section."
+
+[[setup.visibility_hints]]
+kind = "restart_app"
+message = "Restart Codex, or re-select `ricekit` in `/theme`, to load the RiceKit colors."
