@@ -32,7 +32,32 @@ your existing file instead:
 after-startup-command = [
   'exec-and-forget /bin/bash "$HOME/.config/aerospace/ricekit-borders.sh"'
 ]
+
+# Lets the RiceKit SketchyBar bar highlight the focused workspace at once.
+exec-on-workspace-change = [
+  '/bin/bash', '-c',
+  'for bin in /opt/homebrew/bin/sketchybar /usr/local/bin/sketchybar; do [ -x "$bin" ] && exec "$bin" --trigger aerospace_workspace_change FOCUSED_WORKSPACE="$AEROSPACE_FOCUSED_WORKSPACE"; done; exit 0',
+]
 ```
+
+TOML allows each key once. If your config already has
+`exec-on-workspace-change` or `after-startup-command`, add the commands to the
+existing entry instead of adding a second one; AeroSpace refuses a config with a
+duplicate key.
+
+### Updating from an earlier starter
+
+Setup never overwrites an existing `~/.aerospace.toml`. While a starter from an
+earlier version is unchanged, replace it with the current one:
+
+```bash
+ricekit config setup aerospace-colors --restore
+ricekit config setup aerospace-colors --apply
+aerospace reload-config
+```
+
+If you edited it, make the changes by hand: set `outer.top = 36` under
+`[gaps]`, and add the `exec-on-workspace-change` entry above.
 
 > AeroSpace refuses to start when both `~/.aerospace.toml` and
 > `~/.config/aerospace/aerospace.toml` exist. If you keep your config at the
@@ -48,7 +73,7 @@ menu bar, but it reads that area only when it launches. When the menu bar
 starts or stops hiding automatically (the Rosé Pine Tiling Rice can opt into
 that, and `ricekit rice restore-menu-bar` reverses it), the next theme apply
 relaunches a running AeroSpace once and moves every window back to its
-workspace. The starter's `outer.top = 44` fits both states: 34pt for the bar
+workspace. The starter's `outer.top = 36` fits both states: 26pt for the bar
 plus the usual 10pt gap, measured from the menu bar when it is visible and from
 the top edge when it hides.
 

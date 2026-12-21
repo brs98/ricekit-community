@@ -3,9 +3,9 @@
 return {
   foreground = "{{foreground}}",
   background = "{{background}}",
-  cursor_bg = "{{accent}}",
+  cursor_bg = "{{bright_white}}",
   cursor_fg = "{{background}}",
-  cursor_border = "{{accent}}",
+  cursor_border = "{{bright_white}}",
   selection_bg = "{{blue}}",
   selection_fg = "{{foreground}}",
   scrollbar_thumb = "{{muted}}",

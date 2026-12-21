@@ -437,6 +437,12 @@ class ProductionRiceTests(unittest.TestCase):
                 f'exec-and-forget [ -f "{script}" ] && /bin/bash "{script}"',
             )
         self.assertEqual(starter["mode"]["main"]["binding"]["alt-1"], "workspace 1")
+        # The SketchyBar bar highlights the focused workspace from this hook.
+        hook = starter["exec-on-workspace-change"]
+        self.assertEqual(hook[:2], ["/bin/bash", "-c"])
+        self.assertIn("--trigger aerospace_workspace_change", hook[2])
+        self.assertIn('FOCUSED_WORKSPACE="$AEROSPACE_FOCUSED_WORKSPACE"', hook[2])
+        self.assertTrue(hook[2].endswith("exit 0"))
 
     def test_first_party_launch_set_contract(self) -> None:
         root = MODULE_PATH.parent.parent
@@ -609,31 +615,29 @@ test -f "$FAKE_TOOL_STATE/ready"
             check=False,
         )
 
-    def test_sketchybar_starter_uses_an_honest_static_status_label(self) -> None:
+    def test_sketchybar_starter_only_sources_ricekit_files(self) -> None:
         manifest = release_content.load_toml(
             MODULE_PATH.parent.parent / "templates/sketchybar-colors/config.toml"
         )
         starter = manifest["setup"]["actions"][0]["content"]
-
-        self.assertIn('label="Theme active"', starter)
-        self.assertNotIn("$(date", starter)
-
-    def test_sketchybar_status_pill_text_is_readable_on_every_theme(self) -> None:
-        root = MODULE_PATH.parent.parent
-        manifest = release_content.load_toml(
-            root / "templates/sketchybar-colors/config.toml"
+        commands = [
+            line
+            for line in starter.splitlines()
+            if line.strip() and not line.lstrip().startswith("#")
+        ]
+        # The bar lives in ricekit-bar.sh, which RiceKit rewrites on every
+        # apply, so bar updates reach users without another setup step.
+        self.assertEqual(
+            commands,
+            [
+                'CONFIG_DIR="${CONFIG_DIR:-$HOME/.config/sketchybar}"',
+                '. "$CONFIG_DIR/colors.sh"',
+                '. "$CONFIG_DIR/ricekit-bar.sh"',
+            ],
         )
-        starter = manifest["setup"]["actions"][0]["content"]
-        status_item = starter.split("--add item ricekit.status right", 1)[1]
-        status_item = status_item.split('"$SKETCHYBAR_BIN" --update', 1)[0]
-        # The pill is drawn on the accent, so its text must not use LABEL_COLOR
-        # (the foreground, meant for text on the bar background).
-        self.assertIn('background.color="$ITEM_BG_COLOR"', status_item)
-        self.assertIn('label.color="$ITEM_LABEL_COLOR"', status_item)
-        # Without label padding the text touches the pill's rounded edges.
-        self.assertIn("label.padding_left=", status_item)
-        self.assertIn("label.padding_right=", status_item)
 
+    def test_sketchybar_item_label_color_is_readable_on_every_theme(self) -> None:
+        root = MODULE_PATH.parent.parent
         colors = (root / "templates/sketchybar-colors/templates/colors.sh").read_text()
         self.assertIn('ITEM_BG_COLOR=$(hex "{{accent}}")', colors)
         self.assertIn('ITEM_LABEL_COLOR=$(hex "{{contrast(accent)}}")', colors)
@@ -664,23 +668,26 @@ test -f "$FAKE_TOOL_STATE/ready"
             with self.subTest(theme=theme_file.parent.name, accent=accent):
                 self.assertGreaterEqual(ratio(accent_luminance, text_luminance), 4.5)
 
-    def test_sketchybar_starter_leaves_the_menu_bar_reachable(self) -> None:
+    def test_sketchybar_bar_leaves_the_menu_bar_reachable(self) -> None:
         import re
         import tomllib
 
         root = MODULE_PATH.parent.parent
-        manifest = release_content.load_toml(
-            root / "templates/sketchybar-colors/config.toml"
-        )
-        starter = manifest["setup"]["actions"][0]["content"]
+        starter = (root / "templates/sketchybar-colors/templates/ricekit-bar.sh").read_text()
+        bar = starter.split("sb --bar \\\n", 1)[1].split("\n\n", 1)[0]
         # topmost=on raises the bar above the visible macOS menu bar and hides
         # app menus; topmost=off makes SketchyBar place it below the menu bar.
-        self.assertIn("  topmost=off", starter)
+        self.assertIn("  topmost=off", bar)
         self.assertNotIn("topmost=on", starter)
         self.assertNotIn("topmost=window", starter)
-        self.assertIn("  position=top", starter)
+        self.assertIn("  position=top", bar)
         self.assertNotIn("y_offset", starter)
-        (height,) = re.findall(r"^  height=(\d+) \\$", starter, re.MULTILINE)
+        # Omarchy's bar: transparent, 26pt, 8pt side padding.
+        self.assertIn("  color=0x00000000", bar)
+        self.assertIn("  padding_left=8", bar)
+        self.assertIn("  padding_right=8", bar)
+        (height,) = re.findall(r"^  height=(\d+) \\$", bar, re.MULTILINE)
+        self.assertEqual(height, "26")
 
         aerospace = release_content.load_toml(
             root / "templates/aerospace-colors/config.toml"
@@ -694,6 +701,201 @@ test -f "$FAKE_TOOL_STATE/ready"
         # AeroSpace already excludes the menu bar, so the top gap is the bar
         # height plus the same gap used between windows.
         self.assertEqual(gaps["outer"]["top"], int(height) + gaps["inner"]["vertical"])
+
+    BAR_PLACEHOLDERS = {
+        "{{foreground}}": "#e0def4",
+        "{{background}}": "#191724",
+        "{{argb(background, 0.9)}}": "0xe6191724",
+        "{{argb(background, 0.7)}}": "0xb3191724",
+        "{{argb(foreground, 0.5)}}": "0x80e0def4",
+        "{{argb(foreground, 1.0)}}": "0xffe0def4",
+    }
+
+    def _render_bar_templates(self) -> Path:
+        """Render the bar templates the way RiceKit does, into a config dir."""
+        import re
+
+        source = MODULE_PATH.parent.parent / "templates/sketchybar-colors/templates"
+        config_dir = self.home / ".config/sketchybar"
+        config_dir.mkdir(parents=True, exist_ok=True)
+        for path in sorted(source.glob("ricekit-bar*")):
+            text = path.read_text()
+            for placeholder, value in self.BAR_PLACEHOLDERS.items():
+                text = text.replace(placeholder, value)
+            self.assertNotIn("{{", text, path.name)
+            self.assertIsNone(re.search(r"\{\{|\}\}", text), path.name)
+            (config_dir / path.name).write_text(text)
+        return config_dir
+
+    def test_sketchybar_bar_templates_use_only_palette_expressions(self) -> None:
+        import re
+
+        source = MODULE_PATH.parent.parent / "templates/sketchybar-colors/templates"
+        names = sorted(path.name for path in source.glob("ricekit-bar*"))
+        self.assertEqual(
+            names,
+            [
+                "ricekit-bar-backdrop.js",
+                "ricekit-bar-icons.js",
+                "ricekit-bar-plugin.sh",
+                "ricekit-bar.sh",
+            ],
+        )
+        for name in names:
+            text = (source / name).read_text()
+            with self.subTest(template=name):
+                # RiceKit renders every {{...}}; anything else would fail the
+                # apply. The JavaScript helpers take colors as arguments.
+                expressions = set(re.findall(r"\{\{[^}]*\}\}", text))
+                self.assertLessEqual(expressions, set(self.BAR_PLACEHOLDERS))
+                if name.endswith(".js"):
+                    self.assertEqual(expressions, set())
+        self._render_bar_templates()
+
+    def _fake_bar_tools(self, focused: str, occupied: list[str], layout: str) -> dict[str, str]:
+        log = self.state_dir / "sketchybar.log"
+        sketchybar = self.bin_dir / "fake-sketchybar"
+        self._write_executable(
+            sketchybar,
+            '#!/bin/sh\nprintf \'%s\\n\' "$*" >> "$FAKE_TOOL_STATE/sketchybar.log"\n',
+        )
+        aerospace = self.bin_dir / "fake-aerospace"
+        self._write_executable(
+            aerospace,
+            f"""#!/bin/sh
+case "$*" in
+  "list-workspaces --focused") echo {focused} ;;
+  "list-workspaces --monitor all --empty no") printf '%s\\n' {" ".join(occupied)} ;;
+  list-windows*) echo {layout} ;;
+  *) printf '%s\\n' "$*" >> "$FAKE_TOOL_STATE/aerospace.log" ;;
+esac
+""",
+        )
+        log.touch()
+        return {
+            **os.environ,
+            "HOME": str(self.home),
+            "PATH": f"{self.bin_dir}:/usr/bin:/bin",
+            "FAKE_TOOL_STATE": str(self.state_dir),
+            "XDG_STATE_HOME": str(self.home / ".local/state"),
+            "XDG_CACHE_HOME": str(self.home / ".cache"),
+            "RICEKIT_SKETCHYBAR_BIN": str(sketchybar),
+            "RICEKIT_AEROSPACE_BIN": str(aerospace),
+        }
+
+    def _run_plugin(self, environment: dict[str, str], **event: str) -> None:
+        config_dir = self._render_bar_templates()
+        result = subprocess.run(
+            ["/bin/bash", str(config_dir / "ricekit-bar-plugin.sh")],
+            env={**environment, "CONFIG_DIR": str(config_dir), **event},
+            capture_output=True,
+            text=True,
+            timeout=10,
+            check=False,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_sketchybar_workspaces_follow_omarchy_rules(self) -> None:
+        environment = self._fake_bar_tools("3", ["1", "3", "7"], "h_accordion")
+
+        self._run_plugin(environment, NAME="ricekit.spaces", SENDER="aerospace_workspace_change")
+
+        sets = (self.state_dir / "sketchybar.log").read_text().split("--set ")
+        styles = {part.split()[0]: part for part in sets[1:]}
+        # The focused workspace shows its layout glyph instead of its number.
+        self.assertIn("label.drawing=off", styles["ricekit.space.3"])
+        self.assertIn("layout-accordion.png", styles["ricekit.space.3"])
+        # Occupied ones at full opacity, empty 1-5 at half, empty 6-9 hidden.
+        self.assertIn("label.color=0xffe0def4", styles["ricekit.space.1"])
+        self.assertIn("label.color=0x80e0def4", styles["ricekit.space.2"])
+        self.assertIn("drawing=on", styles["ricekit.space.5"])
+        self.assertIn("drawing=off", styles["ricekit.space.6"])
+        self.assertIn("label.color=0xffe0def4", styles["ricekit.space.7"])
+        self.assertIn("drawing=off", styles["ricekit.space.9"])
+
+    def test_sketchybar_workspace_scroll_moves_along_the_shown_row(self) -> None:
+        cases = [
+            ("3", "-1", "workspace 4"),
+            ("5", "-3", "workspace 7"),  # 6 is empty and hidden
+            ("7", "2", "workspace 5"),
+            ("7", "-1", None),  # stops at the end
+            ("1", "1", None),  # stops at the start
+        ]
+        for focused, delta, expected in cases:
+            with self.subTest(focused=focused, delta=delta):
+                stamp = self.home / ".local/state/ricekit/sketchybar-space-scroll"
+                stamp.unlink(missing_ok=True)
+                aerospace_log = self.state_dir / "aerospace.log"
+                aerospace_log.unlink(missing_ok=True)
+                environment = self._fake_bar_tools(focused, ["1", focused, "7"], "h_tiles")
+                self._run_plugin(
+                    environment,
+                    NAME="ricekit.space.2",
+                    SENDER="mouse.scrolled",
+                    SCROLL_DELTA=delta,
+                )
+                moved = aerospace_log.read_text().strip() if aerospace_log.exists() else None
+                self.assertEqual(moved, expected)
+
+    def test_sketchybar_workspace_click_focuses_or_cycles_layout(self) -> None:
+        environment = self._fake_bar_tools("3", ["3"], "h_tiles")
+        self._run_plugin(environment, NAME="ricekit.space.2", SENDER="mouse.clicked", BUTTON="left")
+        self._run_plugin(environment, NAME="ricekit.space.3", SENDER="mouse.clicked", BUTTON="left")
+        self.assertEqual(
+            (self.state_dir / "aerospace.log").read_text().splitlines(),
+            ["workspace 2", "layout tiles accordion"],
+        )
+
+    def test_sketchybar_clock_right_click_toggles_the_alternate_format(self) -> None:
+        import re
+
+        environment = self._fake_bar_tools("1", ["1"], "h_tiles")
+        log = self.state_dir / "sketchybar.log"
+
+        self._run_plugin(environment, NAME="ricekit.clock", SENDER="routine")
+        self._run_plugin(environment, NAME="ricekit.clock", SENDER="mouse.clicked", BUTTON="right")
+        self._run_plugin(environment, NAME="ricekit.clock", SENDER="mouse.clicked", BUTTON="right")
+
+        labels = re.findall(r"label=(.*)", log.read_text())
+        # "Sunday 14:05", then "20 December W51 2026", then back.
+        self.assertRegex(labels[0], r"^[A-Z][a-z]+day \d\d:\d\d$")
+        self.assertRegex(labels[1], r"^\d{1,2} [A-Z][a-z]+ W\d\d \d{4}$")
+        self.assertEqual(re.sub(r"\d", "0", labels[2]), re.sub(r"\d", "0", labels[0]))
+
+    def test_sketchybar_bar_starter_requires_its_menu_item(self) -> None:
+        fake = self.bin_dir / "sketchybar"
+        self._write_executable(
+            fake,
+            """#!/bin/sh
+case "${1:-}" in
+  --query)
+    printf '%s\n' "${2:-bar}" >> "$FAKE_TOOL_STATE/queries"
+    test -f "$FAKE_TOOL_STATE/ready" || exit 1
+    test "${2:-}" = "bar" || exit 1
+    printf '{"name":"bar"}\n'
+    ;;
+  *)
+    touch "$FAKE_TOOL_STATE/ready"
+    printf '%s\n' "$$" > "$FAKE_TOOL_STATE/daemon-pid"
+    exec sleep 30
+    ;;
+esac
+""",
+        )
+        manifest = release_content.load_toml(
+            MODULE_PATH.parent.parent / "templates/sketchybar-colors/config.toml"
+        )
+        config_dir = self.home / ".config/sketchybar"
+        config_dir.mkdir(parents=True)
+        (config_dir / "sketchybarrc").write_text(manifest["setup"]["actions"][0]["content"])
+        script = MODULE_PATH.parent.parent / "templates/sketchybar-colors/templates/ricekit-start.sh"
+        environment = self._environment("RICEKIT_SKETCHYBAR_BIN", fake)
+
+        result = self._run(script, environment)
+
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("did not become queryable", result.stderr)
+        self.assertIn("ricekit.menu", (self.state_dir / "queries").read_text())
 
     def test_felixkratz_install_hints_trust_the_formula_first(self) -> None:
         import re

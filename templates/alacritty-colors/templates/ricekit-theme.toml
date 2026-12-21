@@ -8,11 +8,11 @@ foreground = "{{foreground}}"
 
 [colors.cursor]
 text = "{{background}}"
-cursor = "{{accent}}"
+cursor = "{{bright_white}}"
 
 [colors.vi_mode_cursor]
 text = "{{background}}"
-cursor = "{{accent}}"
+cursor = "{{bright_white}}"
 
 [colors.selection]
 text = "CellForeground"
