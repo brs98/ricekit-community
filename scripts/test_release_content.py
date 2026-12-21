@@ -745,6 +745,8 @@ test -f "$FAKE_TOOL_STATE/ready"
                 "ricekit-bar-backdrop.js",
                 "ricekit-bar-icons.js",
                 "ricekit-bar-plugin.sh",
+                "ricekit-bar-recolor.sh",
+                "ricekit-bar-theme.sh",
                 "ricekit-bar.sh",
             ],
         )
@@ -756,6 +758,10 @@ test -f "$FAKE_TOOL_STATE/ready"
                 expressions = set(re.findall(r"\{\{[^}]*\}\}", text))
                 self.assertLessEqual(expressions, set(self.BAR_PLACEHOLDERS))
                 if name.endswith(".js"):
+                    self.assertEqual(expressions, set())
+                # Only the theme file may change with the theme: the layout's
+                # checksum decides whether a theme switch can recolor in place.
+                if name != "ricekit-bar-theme.sh":
                     self.assertEqual(expressions, set())
         self._render_bar_templates()
 
@@ -1112,6 +1118,101 @@ fi
 
         self.assertEqual(result.returncode, 127)
         self.assertIn("SketchyBar is unavailable", result.stderr)
+
+    RECOLOR_FAKE_SKETCHYBAR = """#!/bin/sh
+printf '%s\\n' "$*" >> "$FAKE_TOOL_STATE/sketchybar.log"
+case "${1:-}" in
+  --query)
+    if [ "${2:-}" = ricekit.layout ]; then
+      test -f "$FAKE_TOOL_STATE/layout" || exit 1
+      printf '{"name":"ricekit.layout","label":{"value":"%s"}}\\n' "$(cat "$FAKE_TOOL_STATE/layout")"
+    else
+      printf '{"name":"%s"}\\n' "${2:-bar}"
+    fi
+    ;;
+  --reload) touch "$FAKE_TOOL_STATE/reloaded" ;;
+  *) test -f "$FAKE_TOOL_STATE/fail-set" && exit 1; exit 0 ;;
+esac
+"""
+
+    def _running_ricekit_bar(self, starter_extra: str = "") -> dict[str, str]:
+        """A running bar built from the rendered ricekit-bar.sh by the starter."""
+        fake = self.bin_dir / "sketchybar"
+        self._write_executable(fake, self.RECOLOR_FAKE_SKETCHYBAR)
+        (self.state_dir / "ready").touch()
+        config_dir = self._render_bar_templates()
+        manifest = release_content.load_toml(
+            MODULE_PATH.parent.parent / "templates/sketchybar-colors/config.toml"
+        )
+        (config_dir / "sketchybarrc").write_text(
+            manifest["setup"]["actions"][0]["content"] + starter_extra
+        )
+        crc, size = subprocess.run(
+            ["cksum"],
+            stdin=(config_dir / "ricekit-bar.sh").open("rb"),
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout.split()
+        (self.state_dir / "layout").write_text(f"ricekit-layout-{crc}-{size}")
+        # Icons for these colors are already cached, so no osascript runs.
+        icons = self.home / ".cache/ricekit/sketchybar-icons/v1-e0def4191724"
+        icons.mkdir(parents=True)
+        (icons / ".complete").touch()
+        return self._environment("RICEKIT_SKETCHYBAR_BIN", fake)
+
+    def _run_start(self, environment: dict[str, str]) -> subprocess.CompletedProcess[str]:
+        script = MODULE_PATH.parent.parent / "templates/sketchybar-colors/templates/ricekit-start.sh"
+        return self._run(script, environment)
+
+    def test_sketchybar_theme_switch_recolors_the_running_bar_in_place(self) -> None:
+        environment = self._running_ricekit_bar()
+
+        result = self._run_start(environment)
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertFalse((self.state_dir / "reloaded").exists())
+        (recolor,) = [
+            line
+            for line in (self.state_dir / "sketchybar.log").read_text().splitlines()
+            if line.startswith("--default")
+        ]
+        self.assertIn("--set ricekit.menu label.color=0xffe0def4 label.shadow.color=0xe6191724", recolor)
+        self.assertIn("--set ricekit.space.9 label.shadow.color=0xe6191724", recolor)
+        self.assertIn("--set ricekit.right.backdrop background.color=0xb3191724", recolor)
+        # The plugin redraws icons and workspace highlighting with the theme.
+        self.assertTrue(recolor.endswith(" --update"), recolor)
+
+    def test_sketchybar_reloads_a_bar_built_from_another_layout(self) -> None:
+        environment = self._running_ricekit_bar()
+        (self.state_dir / "layout").write_text("ricekit-layout-1-2")
+
+        result = self._run_start(environment)
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue((self.state_dir / "reloaded").is_file())
+        self.assertNotIn("--default", (self.state_dir / "sketchybar.log").read_text())
+
+    def test_sketchybar_reloads_a_starter_with_items_of_its_own(self) -> None:
+        # Items of the user's own may use colors.sh: only a reload recolors them.
+        environment = self._running_ricekit_bar(
+            '"$SKETCHYBAR_BIN" --add item mine right --set mine label.color="$LABEL_COLOR"\n'
+        )
+
+        result = self._run_start(environment)
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue((self.state_dir / "reloaded").is_file())
+
+    def test_sketchybar_reloads_when_the_recolor_fails(self) -> None:
+        environment = self._running_ricekit_bar()
+        (self.state_dir / "fail-set").touch()
+
+        result = self._run_start(environment)
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("--default", (self.state_dir / "sketchybar.log").read_text())
+        self.assertTrue((self.state_dir / "reloaded").is_file())
 
     def test_jankyborders_starts_then_updates_without_killing(self) -> None:
         fake = self.bin_dir / "borders"

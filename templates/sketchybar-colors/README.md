@@ -85,9 +85,18 @@ bar, and `ITEM_LABEL_COLOR` for text drawn on `ITEM_BG_COLOR` (black or white,
 whichever is readable on the theme's accent).
 
 On each theme apply, RiceKit resolves SketchyBar from the standard Apple
-Silicon and Intel Homebrew paths (then `PATH`), starts or reloads it, and waits
-for a bounded `sketchybar --query bar` check. Missing binaries, failed reloads,
-and an unresponsive bar are reported as apply errors rather than success.
+Silicon and Intel Homebrew paths (then `PATH`). When SketchyBar is already
+running the RiceKit bar from the unchanged starter, RiceKit recolors it in
+place (`ricekit-bar-recolor.sh`): it renders the new theme's icons if they are
+not cached yet, recolors every RiceKit item in one SketchyBar call, and reruns
+the item scripts. That takes a fraction of a second, against about a second
+for a full reload. All theme colors live in `ricekit-bar-theme.sh`, which both
+the full build and the recolor use. In every other case (SketchyBar not
+running, a starter with items of your own, a config of your own, a bar built
+from an older `ricekit-bar.sh`, or a failed recolor) RiceKit starts or reloads
+SketchyBar and waits for a bounded `sketchybar --query bar` check. Missing
+binaries, failed reloads, and an unresponsive bar are reported as apply errors
+rather than success.
 
 The RiceKit bar uses ordinary items and requires no Screen Recording
 permission. SketchyBar's optional `alias` component mirrors items from the

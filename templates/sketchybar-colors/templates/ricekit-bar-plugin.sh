@@ -4,10 +4,13 @@
 # SENDER, BUTTON and INFO set; it is not meant to be run by hand.
 
 CONFIG_DIR="${CONFIG_DIR:-$HOME/.config/sketchybar}"
-ICON_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/ricekit/sketchybar-icons/v1-$(printf '%s%s' "{{foreground}}" "{{background}}" | tr -d '#')"
+# Theme colors and the icon directory. Read on every run, so a theme switch
+# that recolors the bar in place redraws icons and workspace labels too.
+. "$CONFIG_DIR/ricekit-bar-theme.sh" || exit 0
+ICON_DIR="$RICEKIT_BAR_ICON_DIR"
 STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/ricekit"
-DIM_LABEL_COLOR="{{argb(foreground, 0.5)}}"
-LABEL_COLOR="{{argb(foreground, 1.0)}}"
+DIM_LABEL_COLOR="$RICEKIT_BAR_DIM_LABEL_COLOR"
+LABEL_COLOR="$RICEKIT_BAR_LABEL_COLOR"
 
 SKETCHYBAR_BIN="${RICEKIT_SKETCHYBAR_BIN:-}"
 if [ -z "$SKETCHYBAR_BIN" ]; then
@@ -309,7 +312,7 @@ battery_event() {
 # --- Backdrop -----------------------------------------------------------------
 
 update_backdrop() {
-  verdicts="$(osascript -l JavaScript "$CONFIG_DIR/ricekit-bar-backdrop.js" "{{foreground}}" 26 2>/dev/null)"
+  verdicts="$(osascript -l JavaScript "$CONFIG_DIR/ricekit-bar-backdrop.js" "$RICEKIT_BAR_FOREGROUND_HEX" 26 2>/dev/null)"
   [ -n "$verdicts" ] || verdicts="mist mist mist"
   set -- $verdicts
   args=()
@@ -325,8 +328,8 @@ update_backdrop() {
 backdrop_event() {
   update_backdrop
   if [ "$SENDER" = "forced" ]; then
-    # A theme apply sets the new wallpaper after the bar reloads: look again
-    # once it has landed.
+    # A theme apply sets the new wallpaper after the bar reloads or recolors:
+    # look again once it has landed.
     (sleep 4 && update_backdrop) >/dev/null 2>&1 &
   fi
 }
