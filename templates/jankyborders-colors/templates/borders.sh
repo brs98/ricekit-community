@@ -3,6 +3,14 @@
 
 set -u
 
+# RiceKit Shell draws the window borders natively when its Window borders
+# switch is on (RiceKit ADR-0029); JankyBorders then stays off.
+ricekit_prefs="${RICEKIT_DATA_DIR:-$HOME/.config/ricekit}/preferences.toml"
+if [ -r "$ricekit_prefs" ] && grep -Eq '^borders_enabled[[:space:]]*=[[:space:]]*true' "$ricekit_prefs"; then
+  echo "RiceKit: RiceKit Shell draws the window borders, so JankyBorders is not started."
+  exit 0
+fi
+
 # Convert #RRGGBB to 0xffRRGGBB (ARGB format).
 hex() { printf '0xff%s\n' "$(printf '%s' "$1" | cut -c 2-)"; }
 
