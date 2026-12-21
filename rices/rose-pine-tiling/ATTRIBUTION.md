@@ -9,9 +9,9 @@ generator. Their generator, seeds and digests are recorded in
 December 21, 2026 in a Tart macOS 26.6.2 VM (1680×1050 display, scaled to
 2048×1280). It shows this Rice applied with the macOS menu bar auto-hidden:
 the RiceKit SketchyBar bar at the top edge (RiceKit mark, workspaces, clock,
-volume and network), AeroSpace tiling RiceKit and two Terminal windows, and
-the JankyBorders focus outline. The bar's icons are SF Symbols drawn by macOS.
+volume and network), AeroSpace tiling RiceKit (its Configs page) and two
+Terminal windows, and the JankyBorders focus outline. The bar's icons are SF Symbols drawn by macOS.
 The only wallpaper visible is the generated
 `themes/rose-pine/wallpapers/1-rose-pine.jpg`; no third-party artwork appears
 in the frame. Its SHA256 is
-`47801a280b2ea4078e093fb5507161e5ee69c0e0663749cf5220fee72501e505`.
+`2eae77c1b86c374e5d50951b63cf8ebe4535c10bda73a744ed416e5add26b61b`.
