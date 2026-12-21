@@ -1,9 +1,15 @@
 # Kanagawa Wave assets
 
-`screenshots/desktop.png` is the unedited clean-account macOS 26.5 acceptance
-capture produced for RiceKit on July 16, 2026. It shows the complete applied
-Rice, including the wallpaper and reopened Terminal palette. Its SHA256 is
-`87dfb35a30244f89c73085dbd36d860e5d49e4773f9561cfa4e41589595e3b40`.
+`screenshots/desktop.jpg` is an original capture made for RiceKit on
+December 21, 2026 in a Tart macOS 26.6.2 VM (1680×1050 HiDPI display,
+3360×2100 capture scaled to 2560×1600 JPEG) after this Rice was applied. It
+shows the public-domain `wallpapers/desktop.jpg` described below, a Terminal
+window using the RiceKit Kanagawa profile, and a Ghostty window colored by
+the `ghostty-colors` config. Terminal shows a short `fetch`-style summary
+script and an `ls` of the RiceKit data directory; Ghostty shows a small Rust
+file in Vim. No personal data appears. The gray window buttons come from the
+Graphite accent this Rice sets. Its SHA256 is
+`f9c296ee72c25264fec4f9f309dc4949bbf7c635d09dd7574d5154e8a1d4c050`.
 
 `wallpapers/desktop.jpg` is The Metropolitan Museum of Art's Open Access
 image of Katsushika Hokusai's *Under the Wave off Kanagawa*, ca. 1830-32

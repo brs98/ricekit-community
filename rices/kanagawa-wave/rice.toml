@@ -4,4 +4,4 @@ description = "Hokusai-inspired blues across the macOS desktop and Terminal, wit
 theme = "kanagawa"
 wallpaper = "wallpapers/desktop.jpg"
 configs = ["macos-appearance", "terminal-profile", "ghostty-colors"]
-screenshots = ["screenshots/desktop.png"]
+screenshots = ["screenshots/desktop.jpg"]
