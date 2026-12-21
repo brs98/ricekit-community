@@ -8,6 +8,18 @@
 
 set -u
 
+# AeroSpace's starter runs this script at startup with --aerospace-startup.
+# Then it does nothing unless RiceKit's sketchybar-colors config is enabled, so a look
+# that was turned off does not come back when AeroSpace opens at login or by
+# hand. RiceKit's own reload hooks run it without the flag. A missing or
+# unreadable state file keeps the old behaviour.
+if [ "${1:-}" = "--aerospace-startup" ]; then
+  ricekit_state="${RICEKIT_DATA_DIR:-$HOME/.config/ricekit}/state.toml"
+  if [ -r "$ricekit_state" ] && ! grep -Eq '^name = "sketchybar-colors"$' "$ricekit_state"; then
+    exit 0
+  fi
+fi
+
 resolve_sketchybar() {
   if [ -n "${RICEKIT_SKETCHYBAR_BIN:-}" ]; then
     if [ -x "$RICEKIT_SKETCHYBAR_BIN" ]; then

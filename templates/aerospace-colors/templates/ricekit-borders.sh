@@ -14,6 +14,18 @@
 
 set -u
 
+# AeroSpace's starter runs this script at startup with --aerospace-startup.
+# Then it does nothing unless RiceKit's aerospace-colors config is enabled, so a look
+# that was turned off does not come back when AeroSpace opens at login or by
+# hand. RiceKit's own reload hooks run it without the flag. A missing or
+# unreadable state file keeps the old behaviour.
+if [ "${1:-}" = "--aerospace-startup" ]; then
+  ricekit_state="${RICEKIT_DATA_DIR:-$HOME/.config/ricekit}/state.toml"
+  if [ -r "$ricekit_state" ] && ! grep -Eq '^name = "aerospace-colors"$' "$ricekit_state"; then
+    exit 0
+  fi
+fi
+
 # Convert #RRGGBB to 0xffRRGGBB (ARGB format).
 hex() { printf '0xff%s\n' "$(printf '%s' "$1" | cut -c 2-)"; }
 

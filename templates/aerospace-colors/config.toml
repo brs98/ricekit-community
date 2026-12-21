@@ -1,11 +1,11 @@
 [metadata]
 name = "aerospace-colors"
 author = "ricekit"
-version = "2.5.1"
+version = "2.6.0"
 description = "AeroSpace tiling with a previewed starter config and theme-matched JankyBorders window borders"
 setup_instructions = """Install AeroSpace (`brew install --cask nikitabobko/tap/aerospace`), then review and apply RiceKit's setup recipe. It creates a previewed starter `~/.aerospace.toml` only when that file is missing or empty. An existing AeroSpace config is never changed automatically.
 
-The starter launches AeroSpace at login and, on startup, runs RiceKit's SketchyBar and border scripts when those configs are enabled. Open AeroSpace once from /Applications and grant Accessibility permission; macOS requires that step to be done by you.
+The starter launches AeroSpace at login and, on startup, runs RiceKit's SketchyBar and border scripts when those configs are enabled. Turning the look off in RiceKit removes the unchanged starter, which also takes AeroSpace out of Login Items; a starter you keep or edit still opens AeroSpace at login until you set `start-at-login = false`. Open AeroSpace once from /Applications and grant Accessibility permission; macOS requires that step to be done by you.
 
 When the macOS menu bar starts or stops hiding automatically (a Rice can opt into that), each theme apply relaunches a running AeroSpace once so it tiles against the new screen area, and puts every window back on its workspace.
 
@@ -31,7 +31,7 @@ colors = ["ansi", "semantic"]
 
 [setup]
 id = "aerospace-colors-setup"
-version = 4
+version = 5
 platforms = ["macos"]
 manual_fallback = "Preview and apply the starter with `ricekit config setup aerospace-colors --dry-run` / `--apply`; it is only created when `~/.aerospace.toml` is missing or empty. If you already have an AeroSpace config at `~/.aerospace.toml` or `~/.config/aerospace/aerospace.toml`, keep it and add the RiceKit startup lines yourself: `after-startup-command = ['exec-and-forget /bin/bash \"$HOME/.config/aerospace/ricekit-borders.sh\"']` (and the SketchyBar line from the starter, if you use SketchyBar). Do not create a second config file: AeroSpace refuses to start when both locations exist."
 
@@ -58,11 +58,12 @@ persistent-workspaces = ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
 
 start-at-login = true
 
-# Start the RiceKit-themed bar and borders whenever AeroSpace starts. Each line
-# is skipped when that RiceKit config is not enabled.
+# Start the RiceKit-themed bar and borders whenever AeroSpace starts. With
+# --aerospace-startup each script does nothing unless its RiceKit config is
+# enabled, so a look you turned off stays off when AeroSpace opens later.
 after-startup-command = [
-  'exec-and-forget [ -f "$HOME/.config/sketchybar/ricekit-start.sh" ] && /bin/bash "$HOME/.config/sketchybar/ricekit-start.sh"',
-  'exec-and-forget [ -f "$HOME/.config/aerospace/ricekit-borders.sh" ] && /bin/bash "$HOME/.config/aerospace/ricekit-borders.sh"',
+  'exec-and-forget [ -f "$HOME/.config/sketchybar/ricekit-start.sh" ] && /bin/bash "$HOME/.config/sketchybar/ricekit-start.sh" --aerospace-startup',
+  'exec-and-forget [ -f "$HOME/.config/aerospace/ricekit-borders.sh" ] && /bin/bash "$HOME/.config/aerospace/ricekit-borders.sh" --aerospace-startup',
 ]
 
 # Tell the RiceKit SketchyBar bar which workspace is focused, so its workspace
