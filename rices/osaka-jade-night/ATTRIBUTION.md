@@ -5,9 +5,13 @@ generator from the Osaka Jade palette. It is a byte-for-byte copy of
 `themes/osaka-jade/wallpapers/1-osaka-jade-bg.jpg`; its generator, seed and
 digest are recorded in `themes/osaka-jade/ATTRIBUTION.md`.
 
-`screenshots/desktop.png` is an original capture made for RiceKit on
-December 20, 2026 in a Tart macOS 26.6.2 VM (1600×1200 display, scaled to
-2048×1536) after this Rice was applied. It shows the generated
-`wallpapers/desktop.jpg` and a Terminal window using the RiceKit Osaka Jade
-profile; no third-party artwork appears in the frame. Its SHA256 is
-`192214f30fd4d37a2c062bc2466b7f3722a398bd4890a05f0f5899b786e6c2a5`.
+`screenshots/desktop.jpg` is an original capture made for RiceKit on
+December 21, 2026 in a Tart macOS 26.6.2 VM (1680×1050 HiDPI display,
+3360×2100 capture scaled to 2560×1600 JPEG) after this Rice was applied. It
+shows the generated `wallpapers/desktop.jpg` and two Terminal windows using
+the RiceKit Osaka Jade profile. The Terminal windows show a short
+`fetch`-style summary script, an `ls` of the RiceKit data directory, a small
+Rust file in Vim, and/or [btop](https://github.com/aristocratu0/btop) with
+its `TTY` theme, all drawn in the Rice's Terminal palette; no personal data
+appears. No other images appear in the frame. Its SHA256 is
+`3d68f9d533f64691603bd340fc05b8737d66c701a7bdc442d8a6b044cfb16787`.

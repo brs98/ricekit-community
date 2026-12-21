@@ -12,7 +12,14 @@ byte-identical.
 - Git blob: `a564a176ec0984b9d3997f358582c2d067f55a0b`
 - SHA256: `5fec32ec9b7270c4afe5f36ac2885a8f37bff1a5a8ae4edb3b01b7d262628456`
 
-`screenshots/desktop.png` is the unedited clean-account macOS 26.5 acceptance
-capture produced for RiceKit on July 16, 2026. It shows the complete applied
-Rice, including the wallpaper and reopened Terminal palette. Its SHA256 is
-`813cabea89c3b0bdd1fe677abcbae10c2669a4ba8d57adf214b04c4fa1cd1b3c`.
+`screenshots/desktop.jpg` is an original capture made for RiceKit on
+December 21, 2026 in a Tart macOS 26.6.2 VM (1680×1050 HiDPI display,
+3360×2100 capture scaled to 2560×1600 JPEG) after this Rice was applied. It
+shows the MIT-licensed orb `wallpapers/desktop.png` described above and two
+Terminal windows using the RiceKit Flexoki Light profile. The Terminal
+windows show a short `fetch`-style summary script, an `ls` of the RiceKit
+data directory, a small Rust file in Vim, and/or
+[btop](https://github.com/aristocratu0/btop) with its `TTY` theme, all drawn
+in the Rice's Terminal palette; no personal data appears. No other images
+appear in the frame. Its SHA256 is
+`aa61618581725b247ca74483fb75711f372f11a136c98701f47b60cae0e74814`.

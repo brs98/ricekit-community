@@ -6,10 +6,14 @@ generator from the Osaka Jade palette. It is a byte-for-byte copy of
 digest are recorded in `themes/osaka-jade/ATTRIBUTION.md`.
 
 `screenshots/desktop.jpg` is an original capture made for RiceKit on
-December 20, 2026 in a Tart macOS 26.6.2 VM (1680×1050 HiDPI display, scaled
-to 1568×964) after this Rice was applied. It shows the RiceKit SketchyBar
-starter, the JankyBorders outline around the focused Terminal window, the
-RiceKit Themes page, and the generated `wallpapers/desktop.jpg`; the only
-other images in the frame are the generated theme wallpapers on the RiceKit
-theme cards. Its SHA256 is
-`541a89aa98ca956bfed9f8183b8ac40c156f74d92a4733f282be7e9f39d42ece`.
+December 21, 2026 in a Tart macOS 26.6.2 VM (1680×1050 HiDPI display,
+3360×2100 capture scaled to 2560×1600 JPEG) after this Rice was applied. It
+shows the visible macOS menu bar with the RiceKit SketchyBar bar below it,
+the JankyBorders outline around the focused Terminal, a second Terminal
+behind it, and the generated `wallpapers/desktop.jpg`. The Terminal windows
+show a short `fetch`-style summary script, an `ls` of the RiceKit data
+directory, a small Rust file in Vim, and/or
+[btop](https://github.com/aristocratu0/btop) with its `TTY` theme, all drawn
+in the Rice's Terminal palette; no personal data appears. No other images
+appear in the frame. Its SHA256 is
+`4fbecc96ab556564024e3d1bc3cbda0ed71b3ba4c7df81ea9fe4d20ec0705e8e`.
