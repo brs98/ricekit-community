@@ -689,10 +689,11 @@ test -f "$FAKE_TOOL_STATE/ready"
         self.assertNotIn("topmost=window", starter)
         self.assertIn("  position=top", bar)
         self.assertNotIn("y_offset", starter)
-        # Omarchy's bar: transparent, 26pt, 8pt side padding.
+        # Omarchy's bar: transparent and 26pt, with no bar padding: the end
+        # items carry the 7.5pt edge margins, as Omarchy's icon slots do.
         self.assertIn("  color=0x00000000", bar)
-        self.assertIn("  padding_left=8", bar)
-        self.assertIn("  padding_right=8", bar)
+        self.assertIn("  padding_left=0", bar)
+        self.assertIn("  padding_right=0", bar)
         (height,) = re.findall(r"^  height=(\d+) \\$", bar, re.MULTILINE)
         self.assertEqual(height, "26")
 
@@ -1156,7 +1157,7 @@ esac
         ).stdout.split()
         (self.state_dir / "layout").write_text(f"ricekit-layout-{crc}-{size}")
         # Icons for these colors are already cached, so no osascript runs.
-        icons = self.home / ".cache/ricekit/sketchybar-icons/v1-e0def4191724"
+        icons = self.home / ".cache/ricekit/sketchybar-icons/v2-e0def4191724"
         icons.mkdir(parents=True)
         (icons / ".complete").touch()
         return self._environment("RICEKIT_SKETCHYBAR_BIN", fake)

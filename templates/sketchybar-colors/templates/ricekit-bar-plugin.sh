@@ -201,7 +201,7 @@ update_volume() {
       fi
       ;;
   esac
-  sb --set ricekit.volume background.image="$ICON_DIR/$icon.png"
+  sb --set ricekit.volume icon.background.image="$ICON_DIR/$icon.png"
 }
 
 volume_event() {
@@ -244,7 +244,7 @@ update_network() {
   elif networksetup -listallhardwareports 2>/dev/null | grep -q '^Hardware Port: Wi-Fi'; then
     icon="wifi-off"
   fi
-  sb --set ricekit.network background.image="$ICON_DIR/$icon.png"
+  sb --set ricekit.network icon.background.image="$ICON_DIR/$icon.png"
 }
 
 network_event() {
@@ -284,13 +284,9 @@ update_battery() {
     icon="battery-0"
   fi
   label_drawing=off
-  width=21
-  if [ -f "$STATE_DIR/sketchybar-battery-percent" ]; then
-    label_drawing=on
-    width=dynamic
-  fi
-  sb --set ricekit.battery drawing=on width="$width" label="$percent%" \
-    label.drawing="$label_drawing" background.image="$ICON_DIR/$icon.png"
+  [ -f "$STATE_DIR/sketchybar-battery-percent" ] && label_drawing=on
+  sb --set ricekit.battery drawing=on label="$percent%" \
+    label.drawing="$label_drawing" icon.background.image="$ICON_DIR/$icon.png"
 }
 
 battery_event() {

@@ -39,7 +39,12 @@ your bar without another setup step.
 | Network (right) | Wi-Fi, Ethernet or offline | Left: Wi-Fi or Network settings |
 | Battery (right) | Level, or charging; hidden on Macs without a battery | Left: Battery settings. Right: toggle the percentage |
 
-The bar is transparent and 26pt tall, with 8pt side padding. Text and icons use
+The bar is transparent and 26pt tall. Its spacing follows Omarchy's bar and is
+measured between visible glyphs rather than item boxes: neighbouring
+workspaces and status icons sit about 15pt apart, and both ends of the bar
+keep 7.5pt. Status icons are sized from their own glyph, so the gaps stay even
+when the volume, network or battery icon changes shape, and icons are
+centered on the same line as the text. Text and icons use
 the theme foreground with a soft shadow. Like Omarchy, the bar samples the
 wallpaper under each group of items: where the foreground would be hard to
 read, that group gets a soft backdrop in the theme background, and elsewhere
