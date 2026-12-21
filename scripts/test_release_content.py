@@ -463,10 +463,11 @@ class ProductionRiceTests(unittest.TestCase):
                 "$HOME/.config/aerospace/ricekit-borders.sh",
             ),
         ):
-            # Guarded so a disabled RiceKit config is skipped, not an error.
+            # Guarded so a disabled RiceKit config is skipped, not an error;
+            # --aerospace-startup keeps a turned-off Rice off (#52).
             self.assertEqual(
                 command,
-                f'exec-and-forget [ -f "{script}" ] && /bin/bash "{script}"',
+                f'exec-and-forget [ -f "{script}" ] && /bin/bash "{script}" --aerospace-startup',
             )
         self.assertEqual(starter["mode"]["main"]["binding"]["alt-1"], "workspace 1")
         # The SketchyBar bar highlights the focused workspace from this hook.
