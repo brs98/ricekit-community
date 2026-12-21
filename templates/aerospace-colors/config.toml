@@ -1,7 +1,7 @@
 [metadata]
 name = "aerospace-colors"
 author = "ricekit"
-version = "2.4.1"
+version = "2.5.0"
 description = "AeroSpace tiling with a previewed starter config and theme-matched JankyBorders window borders"
 setup_instructions = """Install AeroSpace (`brew install --cask nikitabobko/tap/aerospace`), then review and apply RiceKit's setup recipe. It creates a previewed starter `~/.aerospace.toml` only when that file is missing or empty. An existing AeroSpace config is never changed automatically.
 
@@ -167,3 +167,81 @@ instructions = "Open AeroSpace from /Applications once and allow it under System
 [[setup.visibility_hints]]
 kind = "restart_app"
 message = "Setup writes `~/.aerospace.toml` but does not start AeroSpace. Open AeroSpace (or run `aerospace reload-config` if it is already running) to load the starter; it then starts the RiceKit bar and borders itself."
+
+# Keyboard shortcuts the starter `~/.aerospace.toml` binds, for RiceKit's
+# cheat sheet. Display only; keep in step with the starter's bindings above.
+# RiceKit versions without shortcut support ignore this table.
+[[shortcuts]]
+keys = "alt-h alt-j alt-k alt-l"
+action = "Focus the window to the left, below, above or right"
+group = "Windows"
+
+[[shortcuts]]
+keys = "alt-shift-h alt-shift-j alt-shift-k alt-shift-l"
+action = "Move the focused window left, down, up or right"
+group = "Windows"
+
+[[shortcuts]]
+keys = "alt-minus alt-equal"
+action = "Shrink or grow the focused window"
+group = "Windows"
+
+[[shortcuts]]
+keys = "alt-slash"
+action = "Tile windows side by side or stacked"
+group = "Layout"
+
+[[shortcuts]]
+keys = "alt-comma"
+action = "Stack windows like an accordion"
+group = "Layout"
+
+[[shortcuts]]
+keys = "alt-1..9"
+action = "Go to workspace 1 to 9"
+group = "Workspaces"
+
+[[shortcuts]]
+keys = "alt-shift-1..9"
+action = "Send the focused window to workspace 1 to 9"
+group = "Workspaces"
+
+[[shortcuts]]
+keys = "alt-tab"
+action = "Switch to the previous workspace"
+group = "Workspaces"
+
+[[shortcuts]]
+keys = "alt-shift-tab"
+action = "Move the workspace to the next display"
+group = "Workspaces"
+
+[[shortcuts]]
+keys = "alt-shift-semicolon"
+action = "Enter service mode (then Esc, R, F, Backspace or ⌥⇧H/J/K/L)"
+group = "Service mode"
+
+[[shortcuts]]
+keys = "esc"
+action = "Service mode: reload the config and leave"
+group = "Service mode"
+
+[[shortcuts]]
+keys = "r"
+action = "Service mode: reset the layout of the workspace"
+group = "Service mode"
+
+[[shortcuts]]
+keys = "f"
+action = "Service mode: float or tile the focused window"
+group = "Service mode"
+
+[[shortcuts]]
+keys = "backspace"
+action = "Service mode: close every window except the focused one"
+group = "Service mode"
+
+[[shortcuts]]
+keys = "alt-shift-h alt-shift-j alt-shift-k alt-shift-l"
+action = "Service mode: join the focused window with its neighbor"
+group = "Service mode"
