@@ -32,7 +32,7 @@ your bar without another setup step.
 
 | Part | What it shows | Mouse |
 |---|---|---|
-| Apple mark (left) | Stands in for Omarchy's menu | Left: open RiceKit. Right: new Terminal window |
+| `rk_` mark (left) | RiceKit's mark, in place of Omarchy's logo | Left: open RiceKit. Right: new Terminal window |
 | Workspaces (left) | AeroSpace workspaces 1-5, plus 6-9 while they hold windows. Empty ones are dimmed; the focused one shows its layout (square = tiles, circle = accordion) | Click: focus. Click the focused one: switch tiles/accordion. Scroll: previous/next |
 | Clock (center) | `Sunday 14:05` | Left: open Calendar. Right: toggle `20 December W51 2026` |
 | Volume (right) | Speaker level, or muted | Left: Sound settings. Right: mute. Scroll: volume ±5% |

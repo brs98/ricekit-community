@@ -6,7 +6,7 @@
 # that sources this file, or stop sourcing it and keep a copy of your own.
 #
 # The layout follows Omarchy's default top bar: a transparent 26pt bar with a
-# menu mark and workspaces on the left, the clock in the center, and volume,
+# RiceKit mark and workspaces on the left, the clock in the center, and volume,
 # network and battery on the right. Icons are SF Symbols rendered to PNG files
 # by ricekit-bar-icons.js, so no font has to be installed.
 
@@ -80,13 +80,15 @@ sb --default \
   padding_right=0
 
 # --- Left: menu mark and workspaces -----------------------------------------
+# RiceKit's own mark stands in for Omarchy's logo (and does not repeat the
+# Apple menu just above it when the macOS menu bar is visible).
 sb --add item ricekit.menu left \
   --set ricekit.menu \
-    width=27 \
-    background.drawing=on \
-    background.image="$ICON_DIR/menu.png" \
+    label="rk_" \
+    label.font=".SF NS Mono:Bold:12.0" \
+    label.padding_left=2 \
+    label.padding_right=10 \
     script="$PLUGIN" \
-    padding_right=4 \
   --subscribe ricekit.menu mouse.clicked
 
 # Workspaces 1-9: 1-5 always shown, 6-9 only while they hold windows. The
@@ -177,7 +179,6 @@ sb --add item ricekit.backdrop left \
 if [ ! -f "$ICON_DIR/.complete" ]; then
   mkdir -p "$ICON_DIR"
   if osascript -l JavaScript "$CONFIG_DIR/ricekit-bar-icons.js" "$ICON_DIR" "$FOREGROUND_HEX" "$SHADOW_HEX" 0.9 \
-    menu=apple.logo@13 \
     layout-tiles=square.fill@9 \
     layout-accordion=circle.fill@9 \
     layout-floating=triangle.fill@9 \
@@ -201,5 +202,4 @@ if [ ! -f "$ICON_DIR/.complete" ]; then
     echo "RiceKit: could not render the bar icons with osascript." >&2
   fi
 fi
-sb --set ricekit.menu background.image="$ICON_DIR/menu.png"
 sb --update
