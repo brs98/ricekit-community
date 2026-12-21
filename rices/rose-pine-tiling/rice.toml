@@ -1,13 +1,29 @@
 slug = "rose-pine-tiling"
 name = "Rosé Pine Tiling"
-description = "A complete tiling desktop in Rosé Pine: AeroSpace window management, an Omarchy-style SketchyBar top bar (workspaces, clock, volume, network, battery), and JankyBorders outlines, themed with macOS and Terminal. It offers to auto-hide the macOS menu bar so the bar owns the top edge. Missing SketchyBar and JankyBorders get guided installation, and each tool's starter config is previewed and only created when you have none"
+description = "A complete tiling desktop in Rosé Pine: AeroSpace window management, an Omarchy-style top bar (workspaces, clock, volume, network, battery) drawn by the RiceKit Bar, or by SketchyBar on RiceKit versions and Macs without it, and JankyBorders outlines, themed with macOS and Terminal. It offers to auto-hide the macOS menu bar so the bar owns the top edge. Missing AeroSpace, JankyBorders and (without the RiceKit Bar) SketchyBar get guided installation, and each tool's starter config is previewed and only created when you have none"
 theme = "rose-pine"
 configs = ["macos-appearance", "terminal-profile", "aerospace-colors", "sketchybar-colors", "jankyborders-colors"]
 screenshots = ["screenshots/desktop.jpg", "screenshots/desktop-2.jpg"]
 
-# Opt into auto-hiding the macOS menu bar so SketchyBar owns the top edge; the
+# Opt into auto-hiding the macOS menu bar so the bar owns the top edge; the
 # menu bar slides in over it on hover. RiceKit asks first, records the previous
 # setting, and `ricekit rice restore-menu-bar` puts it back. Older RiceKit
 # versions ignore this table and keep the bar below the visible menu bar.
 [macos]
 menu_bar = "auto_hide"
+
+# The RiceKit Bar (RiceKit's native bar, macOS 14+) draws this Rice's top bar
+# where it is available: RiceKit then skips sketchybar-colors and the
+# SketchyBar install, and the bar recolors instantly on every theme change.
+# RiceKit versions without the bar ignore this table and use SketchyBar, so
+# the Rice stays complete everywhere (RiceKit ADR-0027). The layout matches
+# sketchybar-colors: the RiceKit mark and AeroSpace workspaces on the left,
+# the clock centered, volume, network and battery on the right.
+[shell]
+replaces = ["sketchybar-colors"]
+
+[shell.bar]
+height = 26
+left = [{ widget = "logo" }, { widget = "workspaces" }]
+center = [{ widget = "clock", format = "%A %H:%M" }]
+right = [{ widget = "volume" }, { widget = "network" }, { widget = "battery" }]

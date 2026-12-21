@@ -223,6 +223,7 @@ def validate_rice(root: Path, rice_dir: Path) -> dict[str, Any]:
         _asset_path(rice_dir, screenshot, manifest_path, "screenshot")
 
     _validate_rice_macos(manifest, manifest_path)
+    _validate_rice_shell(manifest, configs, manifest_path)
 
     return manifest
 
@@ -250,6 +251,46 @@ def _validate_rice_macos(manifest: dict[str, Any], manifest_path: Path) -> None:
         raise ContentError(
             manifest_path,
             f"[macos] menu_bar must be one of {', '.join(RICE_MACOS_MENU_BAR_VALUES)}; got {menu_bar!r}",
+        )
+
+
+def _validate_rice_shell(
+    manifest: dict[str, Any], configs: list[str], manifest_path: Path
+) -> None:
+    """`[shell]`: the native RiceKit Bar (RiceKit ADR-0024, ADR-0027).
+
+    In content schema major 2 a Rice may describe a `[shell.bar]` only with a
+    complete fallback: the status-bar configs it replaces stay in `configs`
+    and are named in `[shell] replaces`. Clients without the bar (older
+    RiceKit releases, Macs before macOS 14) ignore `[shell]` and apply the
+    fallback. `ricekit validate` checks the bar table itself.
+    """
+    shell = manifest.get("shell")
+    if shell is None:
+        return
+    if not isinstance(shell, dict):
+        raise ContentError(manifest_path, "'shell' must be a table when set")
+    bar = shell.get("bar")
+    if bar is not None and not isinstance(bar, dict):
+        raise ContentError(manifest_path, "[shell] bar must be a table when set")
+    replaces = shell.get("replaces", [])
+    if not isinstance(replaces, list) or not all(
+        isinstance(item, str) and item for item in replaces
+    ):
+        raise ContentError(manifest_path, "[shell] replaces must be a list of config slugs")
+    for item in replaces:
+        if item not in configs:
+            raise ContentError(
+                manifest_path,
+                f"[shell] replaces {item!r}, which is not in the Rice's configs",
+            )
+    if replaces and bar is None:
+        raise ContentError(manifest_path, "[shell] replaces needs a [shell.bar]")
+    if bar is not None and not replaces:
+        raise ContentError(
+            manifest_path,
+            "[shell.bar] without [shell] replaces needs content schema major 3: "
+            "keep the Rice's fallback status bar in configs and list it in replaces",
         )
 
 
