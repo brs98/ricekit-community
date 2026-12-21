@@ -1,7 +1,7 @@
 [metadata]
 name = "ghostty-colors"
 author = "ricekit"
-version = "1.1.0"
+version = "1.2.0"
 description = "Ghostty terminal theme colors"
 setup_instructions = "Add `config-file = ?~/.config/ghostty/ricekit-theme.conf` to `~/.config/ghostty/config`, then open a new Ghostty window or tab."
 app = "ghostty"

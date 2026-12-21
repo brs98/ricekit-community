@@ -1,7 +1,7 @@
 [metadata]
 name = "alacritty-colors"
 author = "ricekit"
-version = "1.1.0"
+version = "1.2.0"
 description = "Alacritty v0.13+ theme colors (TOML format)"
 setup_instructions = "Add `import = [\"~/.config/alacritty/ricekit-theme.toml\"]` under `[general]` in `~/.config/alacritty/alacritty.toml`, then reopen Alacritty."
 app = "alacritty"

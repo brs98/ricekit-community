@@ -6,8 +6,8 @@ return {
   cursor_bg = "{{bright_white}}",
   cursor_fg = "{{background}}",
   cursor_border = "{{bright_white}}",
-  selection_bg = "{{blue}}",
-  selection_fg = "{{foreground}}",
+  selection_bg = "{{selection}}",
+  selection_fg = "{{bright_white}}",
   scrollbar_thumb = "{{muted}}",
   split = "{{border}}",
 

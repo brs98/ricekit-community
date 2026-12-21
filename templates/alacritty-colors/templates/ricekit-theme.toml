@@ -15,8 +15,8 @@ text = "{{background}}"
 cursor = "{{bright_white}}"
 
 [colors.selection]
-text = "CellForeground"
-background = "{{blend(background, blue, 30%)}}"
+text = "{{bright_white}}"
+background = "{{selection}}"
 
 [colors.search.matches]
 foreground = "{{background}}"
