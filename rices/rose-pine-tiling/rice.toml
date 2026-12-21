@@ -1,6 +1,6 @@
 slug = "rose-pine-tiling"
 name = "Rosé Pine Tiling"
-description = "A complete tiling desktop in Rosé Pine: AeroSpace window management, a SketchyBar status bar, and JankyBorders outlines, themed with macOS and Terminal. It offers to auto-hide the macOS menu bar so the bar owns the top edge. Missing SketchyBar and JankyBorders get guided installation, and each tool's starter config is previewed and only created when you have none"
+description = "A complete tiling desktop in Rosé Pine: AeroSpace window management, an Omarchy-style SketchyBar top bar (workspaces, clock, volume, network, battery), and JankyBorders outlines, themed with macOS and Terminal. It offers to auto-hide the macOS menu bar so the bar owns the top edge. Missing SketchyBar and JankyBorders get guided installation, and each tool's starter config is previewed and only created when you have none"
 theme = "rose-pine"
 configs = ["macos-appearance", "terminal-profile", "aerospace-colors", "sketchybar-colors", "jankyborders-colors"]
 screenshots = ["screenshots/desktop.png"]

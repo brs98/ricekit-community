@@ -77,21 +77,33 @@ query_responds() {
   LC_ALL=C grep -Eq '^[[:space:]]*\{' "$response_file"
 }
 
-ricekit_starter_installed() {
+# Which RiceKit bar the default sketchybarrc builds, if any: "bar" for the
+# current starter (it sources ricekit-bar.sh), "legacy" for the starter from
+# sketchybar-colors 1.2 and earlier, or nothing for a config of the user's own.
+ricekit_starter_kind() {
   starter_path="$HOME/.config/sketchybar/sketchybarrc"
-  [ -f "$starter_path" ] && grep -Fq -- '--add item ricekit.brand left' "$starter_path"
+  [ -f "$starter_path" ] || return 1
+  if grep -Fq -- 'ricekit-bar.sh' "$starter_path"; then
+    echo bar
+  elif grep -Fq -- '--add item ricekit.brand left' "$starter_path"; then
+    echo legacy
+  else
+    return 1
+  fi
 }
 
 runtime_responds() {
   query_responds bar || return 1
-  if ricekit_starter_installed; then
-    query_responds ricekit.brand
-  fi
+  case "$(ricekit_starter_kind)" in
+    bar) query_responds ricekit.menu ;;
+    legacy) query_responds ricekit.brand ;;
+    *) return 0 ;;
+  esac
 }
 
 reload_config() {
   default_config="$HOME/.config/sketchybar/sketchybarrc"
-  if ricekit_starter_installed; then
+  if ricekit_starter_kind >/dev/null; then
     run_bounded "$SKETCHYBAR_BIN" --reload "$default_config"
   else
     run_bounded "$SKETCHYBAR_BIN" --reload
@@ -126,7 +138,8 @@ while [ "$attempt" -lt 5 ]; do
     exit 1
   fi
   attempt=$((attempt + 1))
-  sleep 0.1
+  # The bar's config adds its items a moment after the daemon answers.
+  sleep 0.3
 done
 
 if [ -n "$started_pid" ]; then
