@@ -1,11 +1,11 @@
 [metadata]
 name = "aerospace-colors"
 author = "ricekit"
-version = "2.6.0"
+version = "2.6.1"
 description = "AeroSpace tiling with a previewed starter config and theme-matched JankyBorders window borders"
 setup_instructions = """Install AeroSpace (`brew install --cask nikitabobko/tap/aerospace`), then review and apply RiceKit's setup recipe. It creates a previewed starter `~/.aerospace.toml` only when that file is missing or empty. An existing AeroSpace config is never changed automatically.
 
-The starter launches AeroSpace at login and, on startup, runs RiceKit's SketchyBar and border scripts when those configs are enabled. Turning the look off in RiceKit removes the unchanged starter, which also takes AeroSpace out of Login Items; a starter you keep or edit still opens AeroSpace at login until you set `start-at-login = false`. Open AeroSpace once from /Applications and grant Accessibility permission; macOS requires that step to be done by you.
+The starter launches AeroSpace at login and, on startup, runs RiceKit's SketchyBar and border scripts when those configs are enabled. Turning the Rice off in RiceKit (Turn off Rice) removes the unchanged starter, which also takes AeroSpace out of Login Items; a starter you keep or edit still opens AeroSpace at login until you set `start-at-login = false`. Open AeroSpace once from /Applications and grant Accessibility permission; macOS requires that step to be done by you.
 
 When the macOS menu bar starts or stops hiding automatically (a Rice can opt into that), each theme apply relaunches a running AeroSpace once so it tiles against the new screen area, and puts every window back on its workspace.
 

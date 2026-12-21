@@ -26,8 +26,8 @@ RiceKit's SketchyBar and border scripts when those configs are enabled.
 `--restore` removes the starter while it is still unchanged.
 
 With `--aerospace-startup`, the bar and border scripts do nothing at AeroSpace
-startup unless their RiceKit config is enabled, so a look you turned off in
-RiceKit does not come back when AeroSpace opens. RiceKit's Turn off look also
+startup unless their RiceKit config is enabled, so a Rice you turned off in
+RiceKit does not come back when AeroSpace opens. RiceKit's Turn off Rice also
 removes the unchanged starter before AeroSpace quits; AeroSpace then reloads a
 config without `start-at-login` and takes itself out of Login Items.
 
