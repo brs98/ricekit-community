@@ -91,6 +91,50 @@ python3 scripts/release_content.py validate --root .
 python3 scripts/test_release_content.py
 ```
 
+### Sharing a Rice as a `.rice` file
+
+A Rice does not have to go through this repository to reach someone: RiceKit
+packs any Rice directory into a single `.rice` file that installs with a
+double-click (RiceKit ADR-0028). This is also the easiest way to test a Rice
+on another Mac before opening a PR.
+
+```bash
+ricekit rice pack rices/<slug>          # writes ./<slug>.rice
+ricekit rice inspect <slug>.rice        # what it holds, changes and needs
+ricekit validate <slug>.rice            # the same checks as a Rice directory
+ricekit rice export <installed-slug>    # share a Rice you already have
+```
+
+In the desktop app, open a Rice's details and choose **Share as file…**;
+opening a `.rice` file (Finder, the Dock, `open x.rice`, a drop on the window,
+or File › Install Rice from File…) shows **Install this Rice?** before
+anything changes.
+
+What a `.rice` file is:
+
+- A zip with the Rice directory at its root: `rice.toml`, plus
+  `rice-package.toml` (`format_version`, `content_schema_major`), written by
+  `pack`. A Finder-compressed Rice folder (one top-level folder holding
+  `rice.toml`) also opens.
+- Optionally `theme/theme.toml`: pack embeds the Rice's theme when the
+  recipient can't get it elsewhere (a custom theme, not one bundled with
+  RiceKit or in this catalog).
+- Notes (`*.md`, `*.txt`, `LICENSE`…) and PNG, JPEG, WebP or HEIC images.
+  Keep `ATTRIBUTION.md` and license files: they travel with the Rice.
+- **Nothing executable.** Config templates, scripts and other files are
+  refused. Configs are referenced by slug and installed from this catalog (or
+  reused from the recipient's Mac), so a shared Rice can only use configs
+  that are published here.
+- Limits: 128 MiB per file, 128 files, 32 MiB per image, 1 MiB per text
+  file, 96 MiB in total. Packing is deterministic, so the same Rice always
+  packs to the same bytes.
+- Files are unsigned; RiceKit tells people to install only Rices from people
+  they trust. A file made by a newer RiceKit (newer format or content schema
+  major) is refused with "needs a newer version of RiceKit".
+
+An optional `author = "Your Name"` in `rice.toml` is shown when someone opens
+the file; older RiceKit versions ignore it.
+
 ### Release contract
 
 Content tags and manifest versions must contain exactly three numeric segments because RiceKit clients select releases with `content-vX.Y.Z`. Native Rice config backends require schema major 2, so current releases use `2.YYYYMMDD.GITHUB_RUN_NUMBER`. Schema-major-1 clients remain pinned to the last compatible v1 release and never download native Rice packages they cannot install safely. A four-part calendar version is not compatible. `scripts/release_content.py build-release` is the only release packager: it validates references, emits the sorted manifest, packs the optional `rices/` root with the existing content roots, writes the checksum, and verifies the resulting archive. Repositories without `rices/` still produce a manifest with `"rices": []`.
