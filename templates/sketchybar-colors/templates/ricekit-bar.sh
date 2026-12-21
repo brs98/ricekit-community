@@ -42,6 +42,13 @@ PLUGIN="bash $CONFIG_DIR/ricekit-bar-plugin.sh"
 LABEL_FONT=".SF NS Mono:Medium:12.0"
 ICON_DIR="$RICEKIT_BAR_ICON_DIR"
 
+# Spacing follows Omarchy's bar (shell/Commons/Style.qml): its 27pt icon slots
+# around 12pt icons and its 20pt workspace slots 1pt apart both leave about
+# 15pt between neighbouring glyphs, and half of that at the screen edges.
+# Here every gap is measured between visible ink: workspace slots are 21pt
+# with glyphs about 6pt wide, status icons are drawn 15pt wider than their
+# ink (ricekit-bar-icons.js), and both bar ends keep 7.5pt.
+
 # AeroSpace sends this event from its exec-on-workspace-change callback.
 sb --add event aerospace_workspace_change
 
@@ -55,8 +62,8 @@ sb --bar \
   border_width=0 \
   corner_radius=0 \
   margin=0 \
-  padding_left=8 \
-  padding_right=8 \
+  padding_left=0 \
+  padding_right=0 \
   shadow=off \
   sticky=on \
   topmost=off
@@ -84,19 +91,21 @@ sb --add item ricekit.menu left \
   --set ricekit.menu \
     label="rk_" \
     label.font=".SF NS Mono:Bold:12.0" \
-    label.padding_left=2 \
-    label.padding_right=10 \
+    label.padding_left=7 \
+    label.padding_right=7 \
     script="$PLUGIN" \
   --subscribe ricekit.menu mouse.clicked
 
 # Workspaces 1-9: 1-5 always shown, 6-9 only while they hold windows. The
 # hidden ricekit.spaces item listens for workspace changes and restyles them.
+# The focused one's layout glyph is drawn on a canvas as wide as the slot,
+# with its ink centered like the digits'.
 for workspace in 1 2 3 4 5 6 7 8 9; do
   sb --add item "ricekit.space.$workspace" left \
     --set "ricekit.space.$workspace" \
-      width=20 \
+      width=21 \
       label="$workspace" \
-      label.width=20 \
+      label.width=21 \
       label.align=center \
       background.image="$ICON_DIR/layout-tiles.png" \
       script="$PLUGIN" \
@@ -120,31 +129,38 @@ sb --add item ricekit.clock center \
   --subscribe ricekit.clock mouse.clicked system_woke
 
 # --- Right (added right to left): battery, network, volume -------------------
-sb --add item ricekit.battery right \
-  --set ricekit.battery \
+# Each icon is the icon's background image, with no fixed width: SketchyBar
+# sizes the item from the image, which is the glyph's ink plus a 15pt gap, so
+# the gaps stay even when the plugin swaps a narrow glyph for a wide one. The
+# battery percentage, when shown, follows the image as the label.
+status_icon() {
+  sb --add item "$1" right \
+    --set "$1" \
+      icon.drawing=on \
+      icon="" \
+      icon.padding_left=0 \
+      icon.padding_right=0 \
+      icon.background.drawing=on \
+      icon.background.color=0x00000000 \
+      icon.background.image.scale=0.5 \
+      label.drawing=off \
+      script="$PLUGIN"
+}
+
+status_icon ricekit.battery
+sb --set ricekit.battery \
     drawing=off \
-    width=21 \
-    label.drawing=off \
-    label.padding_left=24 \
-    background.drawing=on \
+    label.padding_left=-1 \
+    label.padding_right=7 \
     update_freq=120 \
-    script="$PLUGIN" \
   --subscribe ricekit.battery mouse.clicked power_source_change system_woke
 
-sb --add item ricekit.network right \
-  --set ricekit.network \
-    width=27 \
-    background.drawing=on \
-    update_freq=30 \
-    script="$PLUGIN" \
+status_icon ricekit.network
+sb --set ricekit.network update_freq=30 \
   --subscribe ricekit.network mouse.clicked wifi_change system_woke
 
-sb --add item ricekit.volume right \
-  --set ricekit.volume \
-    width=27 \
-    background.drawing=on \
-    script="$PLUGIN" \
-  --subscribe ricekit.volume mouse.clicked volume_change mouse.scrolled
+status_icon ricekit.volume
+sb --subscribe ricekit.volume mouse.clicked volume_change mouse.scrolled
 
 # Readability: like Omarchy, sample the wallpaper under each group. Where the
 # theme foreground would be hard to read, that group gets a soft backdrop

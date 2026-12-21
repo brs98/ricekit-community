@@ -1,7 +1,7 @@
 [metadata]
 name = "sketchybar-colors"
 author = "ricekit"
-version = "1.4.0"
+version = "1.5.0"
 description = "An Omarchy-style SketchyBar top bar (workspaces, clock, volume, network, battery) in your theme's colors, with a previewed starter configuration"
 setup_instructions = """Install SketchyBar with Homebrew (`brew trust --formula felixkratz/formulae/sketchybar 2>/dev/null; brew install FelixKratz/formulae/sketchybar`; Homebrew 7 and newer refuse formulae from a tap until you trust it, and older Homebrew has no `brew trust`, so its error is silenced), then review and apply RiceKit's setup recipe. It creates a previewed starter only when `~/.config/sketchybar/sketchybarrc` is missing or empty. Existing shell and Lua configurations are never changed automatically.
 

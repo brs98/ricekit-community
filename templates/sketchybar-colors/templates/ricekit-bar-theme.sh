@@ -18,34 +18,42 @@ RICEKIT_BAR_SHADOW_COLOR="{{argb(background, 0.9)}}"
 # The soft backdrop a group gets where the wallpaper would hide its text.
 RICEKIT_BAR_BACKDROP_COLOR="{{argb(background, 0.7)}}"
 
-# Icons: one directory per color pair, rendered once and then reused.
-RICEKIT_BAR_ICON_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/ricekit/sketchybar-icons/v1-$(printf '%s%s' "$RICEKIT_BAR_FOREGROUND_HEX" "$RICEKIT_BAR_SHADOW_HEX" | tr -d '#')"
+# Icons: one directory per color pair, rendered once and then reused. The
+# version prefix changes whenever the icon artwork or its geometry does.
+RICEKIT_BAR_ICON_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/ricekit/sketchybar-icons/v2-$(printf '%s%s' "$RICEKIT_BAR_FOREGROUND_HEX" "$RICEKIT_BAR_SHADOW_HEX" | tr -d '#')"
 export RICEKIT_BAR_ICON_DIR
 
-# Render this theme's icons unless they are already cached.
+# Render this theme's icons unless they are already cached. Every icon sits on
+# a 22pt-tall canvas with its ink centered, 1pt low to sit on the labels' line
+# (see ricekit-bar-icons.js):
+# - Workspace layout glyphs fill a 21pt workspace slot, sized so their ink is
+#   as wide as a workspace digit (about 5.5pt), so the row keeps an even gap.
+# - Status icons are their ink plus 15pt, so neighbours show the same 15pt
+#   gap whichever variant is showing, as Omarchy's 27pt icon slots do around
+#   its 12pt icons.
 ricekit_bar_render_icons() {
   [ -f "$RICEKIT_BAR_ICON_DIR/.complete" ] && return 0
   mkdir -p "$RICEKIT_BAR_ICON_DIR" || return 1
   if osascript -l JavaScript "$CONFIG_DIR/ricekit-bar-icons.js" "$RICEKIT_BAR_ICON_DIR" \
-    "$RICEKIT_BAR_FOREGROUND_HEX" "$RICEKIT_BAR_SHADOW_HEX" 0.9 \
-    layout-tiles=square.fill@9 \
-    layout-accordion=circle.fill@9 \
-    layout-floating=triangle.fill@9 \
-    volume-0=speaker.fill@12 \
-    volume-1=speaker.wave.1.fill@12 \
-    volume-2=speaker.wave.2.fill@12 \
-    volume-3=speaker.wave.3.fill@12 \
-    volume-muted=speaker.slash.fill@12 \
-    wifi-on=wifi@12 \
-    wifi-off=wifi.slash@12 \
-    ethernet=network@12 \
-    offline=network.slash@12 \
-    battery-0=battery.0percent@13 \
-    battery-25=battery.25percent@13 \
-    battery-50=battery.50percent@13 \
-    battery-75=battery.75percent@13 \
-    battery-100=battery.100percent@13 \
-    battery-charging=battery.100percent.bolt@13 >/dev/null; then
+    "$RICEKIT_BAR_FOREGROUND_HEX" "$RICEKIT_BAR_SHADOW_HEX" 0.9 22 1 \
+    layout-tiles=square.fill@6:21 \
+    layout-accordion=circle.fill@6:21 \
+    layout-floating=triangle.fill@6:21 \
+    volume-0=speaker.fill@12:+15 \
+    volume-1=speaker.wave.1.fill@12:+15 \
+    volume-2=speaker.wave.2.fill@12:+15 \
+    volume-3=speaker.wave.3.fill@12:+15 \
+    volume-muted=speaker.slash.fill@12:+15 \
+    wifi-on=wifi@12:+15 \
+    wifi-off=wifi.slash@12:+15 \
+    ethernet=network@12:+15 \
+    offline=network.slash@12:+15 \
+    battery-0=battery.0percent@13:+15 \
+    battery-25=battery.25percent@13:+15 \
+    battery-50=battery.50percent@13:+15 \
+    battery-75=battery.75percent@13:+15 \
+    battery-100=battery.100percent@13:+15 \
+    battery-charging=battery.100percent.bolt@13:+15 >/dev/null; then
     : >"$RICEKIT_BAR_ICON_DIR/.complete"
   else
     echo "RiceKit: could not render the bar icons with osascript." >&2
