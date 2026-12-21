@@ -257,13 +257,16 @@ def _validate_rice_macos(manifest: dict[str, Any], manifest_path: Path) -> None:
 def _validate_rice_shell(
     manifest: dict[str, Any], configs: list[str], manifest_path: Path
 ) -> None:
-    """`[shell]`: the native RiceKit Bar (RiceKit ADR-0024, ADR-0027).
+    """`[shell]`: the native RiceKit Bar and window borders (RiceKit ADR-0024,
+    ADR-0027, ADR-0029).
 
     In content schema major 2 a Rice may describe a `[shell.bar]` only with a
     complete fallback: the status-bar configs it replaces stay in `configs`
     and are named in `[shell] replaces`. Clients without the bar (older
     RiceKit releases, Macs before macOS 14) ignore `[shell]` and apply the
-    fallback. `ricekit validate` checks the bar table itself.
+    fallback. `[shell.borders]` works the same way with `jankyborders-colors`
+    as its fallback; borders are cosmetic, so they may also come without one.
+    `ricekit validate` checks the bar and borders tables themselves.
     """
     shell = manifest.get("shell")
     if shell is None:
@@ -273,6 +276,9 @@ def _validate_rice_shell(
     bar = shell.get("bar")
     if bar is not None and not isinstance(bar, dict):
         raise ContentError(manifest_path, "[shell] bar must be a table when set")
+    borders = shell.get("borders")
+    if borders is not None and not isinstance(borders, dict):
+        raise ContentError(manifest_path, "[shell] borders must be a table when set")
     replaces = shell.get("replaces", [])
     if not isinstance(replaces, list) or not all(
         isinstance(item, str) and item for item in replaces
@@ -284,8 +290,10 @@ def _validate_rice_shell(
                 manifest_path,
                 f"[shell] replaces {item!r}, which is not in the Rice's configs",
             )
-    if replaces and bar is None:
-        raise ContentError(manifest_path, "[shell] replaces needs a [shell.bar]")
+    if replaces and bar is None and borders is None:
+        raise ContentError(
+            manifest_path, "[shell] replaces needs a [shell.bar] or [shell.borders]"
+        )
     if bar is not None and not replaces:
         raise ContentError(
             manifest_path,

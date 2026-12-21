@@ -162,7 +162,17 @@ class ReleaseContentTests(unittest.TestCase):
         manifest.write_text(original + "\n[shell]\nreplaces = ['terminal']\n")
         errors = release_content.validate_content(self.root)
         self.assertEqual(len(errors), 1)
-        self.assertIn("replaces needs a [shell.bar]", errors[0].message)
+        self.assertIn("replaces needs a [shell.bar] or [shell.borders]", errors[0].message)
+
+        manifest.write_text(
+            original + "\n[shell]\nreplaces = ['terminal']\n\n[shell.borders]\nwidth = 4\n"
+        )
+        self.assertEqual(release_content.validate_content(self.root), [])
+
+        manifest.write_text(original + "\n[shell]\nborders = 'round'\n")
+        errors = release_content.validate_content(self.root)
+        self.assertEqual(len(errors), 1)
+        self.assertIn("borders must be a table", errors[0].message)
 
         manifest.write_text(original + "\nshell = 'bar'\n")
         errors = release_content.validate_content(self.root)

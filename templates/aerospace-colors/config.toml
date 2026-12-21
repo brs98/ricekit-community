@@ -1,7 +1,7 @@
 [metadata]
 name = "aerospace-colors"
 author = "ricekit"
-version = "2.6.1"
+version = "2.6.2"
 description = "AeroSpace tiling with a previewed starter config and theme-matched JankyBorders window borders"
 setup_instructions = """Install AeroSpace (`brew install --cask nikitabobko/tap/aerospace`), then review and apply RiceKit's setup recipe. It creates a previewed starter `~/.aerospace.toml` only when that file is missing or empty. An existing AeroSpace config is never changed automatically.
 

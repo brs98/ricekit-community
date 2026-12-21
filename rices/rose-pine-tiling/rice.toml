@@ -1,6 +1,6 @@
 slug = "rose-pine-tiling"
 name = "Rosé Pine Tiling"
-description = "A complete tiling desktop in Rosé Pine: AeroSpace window management, an Omarchy-style top bar (workspaces, clock, volume, network, battery) drawn by the RiceKit Bar, or by SketchyBar on RiceKit versions and Macs without it, and JankyBorders outlines, themed with macOS and Terminal. It offers to auto-hide the macOS menu bar so the bar owns the top edge. Missing AeroSpace, JankyBorders and (without the RiceKit Bar) SketchyBar get guided installation, and each tool's starter config is previewed and only created when you have none"
+description = "A complete tiling desktop in Rosé Pine: AeroSpace window management, an Omarchy-style top bar (workspaces, clock, volume, network, battery) drawn by the RiceKit Bar, or by SketchyBar on RiceKit versions and Macs without it, and window outlines drawn by RiceKit Shell (or JankyBorders without it), themed with macOS and Terminal. It offers to auto-hide the macOS menu bar so the bar owns the top edge. Missing AeroSpace and (without RiceKit Shell) SketchyBar and JankyBorders get guided installation, and each tool's starter config is previewed and only created when you have none"
 theme = "rose-pine"
 configs = ["macos-appearance", "terminal-profile", "aerospace-colors", "sketchybar-colors", "jankyborders-colors"]
 screenshots = ["screenshots/desktop.jpg", "screenshots/desktop-2.jpg"]
@@ -19,8 +19,21 @@ menu_bar = "auto_hide"
 # the Rice stays complete everywhere (RiceKit ADR-0027). The layout matches
 # sketchybar-colors: the RiceKit mark and AeroSpace workspaces on the left,
 # the clock centered, volume, network and battery on the right.
+#
+# RiceKit Shell also draws the window borders where it runs (RiceKit
+# ADR-0029): RiceKit then skips jankyborders-colors and the JankyBorders
+# install, and the borders follow windows and recolor with the theme. Older
+# RiceKit versions ignore [shell.borders] and keep JankyBorders. The look
+# matches jankyborders-colors: 5pt round outlines, the active window in the
+# accent color and the others in the border color.
 [shell]
-replaces = ["sketchybar-colors"]
+replaces = ["sketchybar-colors", "jankyborders-colors"]
+
+[shell.borders]
+width = 5.0
+style = "round"
+active_color = "accent"
+inactive_color = "border"
 
 [shell.bar]
 height = 26

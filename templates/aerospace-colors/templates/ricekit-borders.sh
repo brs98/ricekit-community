@@ -203,6 +203,14 @@ sync_aerospace_with_menu_bar() {
 
 sync_aerospace_with_menu_bar
 
+# RiceKit Shell draws the window borders natively when its Window borders
+# switch is on (RiceKit ADR-0029); JankyBorders then stays off.
+ricekit_prefs="${RICEKIT_DATA_DIR:-$HOME/.config/ricekit}/preferences.toml"
+if [ -r "$ricekit_prefs" ] && grep -Eq '^borders_enabled[[:space:]]*=[[:space:]]*true' "$ricekit_prefs"; then
+  echo "RiceKit: RiceKit Shell draws the window borders, so JankyBorders is not started."
+  exit 0
+fi
+
 BORDERS_BIN="$(resolve_borders)" || {
   echo "RiceKit: JankyBorders is not installed, so AeroSpace windows keep the default macOS look. Optional: brew trust --formula felixkratz/formulae/borders 2>/dev/null; brew install FelixKratz/formulae/borders"
   exit 0
