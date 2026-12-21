@@ -48,7 +48,7 @@ The image ships in the release tarball alongside `config.toml` — no special wo
 
 ## Authoring a Rice
 
-Rices are maintainer-curated complete looks. Community Rice submissions are not open yet; this contract documents the layout used for first-party curation.
+A Rice is a maintainer-curated, complete desktop setup (the name comes from "ricing", customizing your desktop). Community Rice submissions are not open yet; this contract documents the layout used for first-party curation.
 
 Create one directory per Rice at `rices/<slug>/`:
 
