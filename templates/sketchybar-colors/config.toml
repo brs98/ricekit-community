@@ -1,11 +1,13 @@
 [metadata]
 name = "sketchybar-colors"
 author = "ricekit"
-version = "1.2.2"
-description = "SketchyBar palette with a safe first-visible starter configuration"
+version = "1.3.0"
+description = "An Omarchy-style SketchyBar top bar (workspaces, clock, volume, network, battery) in your theme's colors, with a previewed starter configuration"
 setup_instructions = """Install SketchyBar with Homebrew (`brew trust --formula felixkratz/formulae/sketchybar 2>/dev/null; brew install FelixKratz/formulae/sketchybar`; Homebrew 7 and newer refuse formulae from a tap until you trust it, and older Homebrew has no `brew trust`, so its error is silenced), then review and apply RiceKit's setup recipe. It creates a previewed starter only when `~/.config/sketchybar/sketchybarrc` is missing or empty. Existing shell and Lua configurations are never changed automatically.
 
-The starter sits below the macOS menu bar (`topmost=off`), so app menus stay reachable. When the menu bar is set to hide automatically, SketchyBar moves the bar to the top edge on its own and the menu bar slides in over it on hover. The Rosé Pine Tiling Rice can turn on that auto-hide for you (with "Show menu bar background", so the revealed menu bar covers the bar cleanly); `ricekit rice restore-menu-bar` undoes it.
+The starter only sources two files RiceKit regenerates on every theme apply: `colors.sh` (the palette) and `ricekit-bar.sh` (the bar). The bar follows Omarchy's default top bar: a transparent 26pt strip with a menu mark and AeroSpace workspaces on the left, the clock in the center, and volume, network and battery on the right. Updates to this template reach your bar on the next apply, with no setup step. Icons are SF Symbols drawn by macOS itself, so no font has to be installed. Workspace highlighting follows AeroSpace instantly when `~/.aerospace.toml` sends SketchyBar its workspace changes (the aerospace-colors starter does; see that template for existing configs).
+
+The bar sits below the macOS menu bar (`topmost=off`), so app menus stay reachable. When the menu bar is set to hide automatically, SketchyBar moves the bar to the top edge on its own and the menu bar slides in over it on hover. The Rosé Pine Tiling Rice can turn on that auto-hide for you (with "Show menu bar background", so the revealed menu bar covers the bar cleanly); `ricekit rice restore-menu-bar` undoes it.
 
 The starter does not use menu bar aliases and needs no Screen Recording permission. Screen Recording is only needed if you later add SketchyBar alias components."""
 app = "sketchybar"
@@ -24,7 +26,7 @@ colors = ["ansi", "semantic"]
 
 [setup]
 id = "sketchybar-colors-setup"
-version = 3
+version = 4
 platforms = ["macos"]
 manual_fallback = "If `~/.config/sketchybar/sketchybarrc` already exists, integrate `~/.config/sketchybar/colors.sh` using the configuration's own language. RiceKit will not append shell syntax to an existing shell or Lua configuration."
 
@@ -32,67 +34,25 @@ manual_fallback = "If `~/.config/sketchybar/sketchybarrc` already exists, integr
 type = "create_missing_default_config"
 id = "create-visible-starter"
 path = ".config/sketchybar/sketchybarrc"
-content = '''CONFIG_DIR="${CONFIG_DIR:-$HOME/.config/sketchybar}"
+content = '''# SketchyBar starter created by RiceKit (only because no config existed).
+# RiceKit regenerates colors.sh and ricekit-bar.sh on every theme apply, so the
+# bar picks up template updates without a setup step. Add your own items below
+# the last line. To change the bar itself, source an edited copy of
+# ricekit-bar.sh under another name instead (RiceKit rewrites the original).
+CONFIG_DIR="${CONFIG_DIR:-$HOME/.config/sketchybar}"
 . "$CONFIG_DIR/colors.sh"
-
-SKETCHYBAR_BIN=""
-for candidate in /opt/homebrew/bin/sketchybar /usr/local/bin/sketchybar; do
-  if [ -x "$candidate" ]; then
-    SKETCHYBAR_BIN="$candidate"
-    break
-  fi
-done
-if [ -z "$SKETCHYBAR_BIN" ] && command -v sketchybar >/dev/null 2>&1; then
-  SKETCHYBAR_BIN="$(command -v sketchybar)"
-fi
-if [ -z "$SKETCHYBAR_BIN" ]; then
-  echo "RiceKit: SketchyBar is not installed. Run: brew trust --formula felixkratz/formulae/sketchybar 2>/dev/null; brew install FelixKratz/formulae/sketchybar" >&2
-  exit 127
-fi
-
-# topmost=off keeps the bar below a visible macOS menu bar so app menus stay
-# reachable. With an auto-hiding menu bar, SketchyBar uses the top edge.
-"$SKETCHYBAR_BIN" --bar \
-  drawing=on \
-  position=top \
-  height=34 \
-  color="$BAR_COLOR" \
-  border_width=2 \
-  border_color="$BAR_BORDER_COLOR" \
-  margin=8 \
-  corner_radius=9 \
-  topmost=off
-
-"$SKETCHYBAR_BIN" --default \
-  icon.drawing=off \
-  label.color="$LABEL_COLOR" \
-  label.font="SF Pro:Semibold:13.0" \
-  padding_left=10 \
-  padding_right=10
-
-"$SKETCHYBAR_BIN" --add item ricekit.brand left \
-  --set ricekit.brand label="RiceKit"
-"$SKETCHYBAR_BIN" --add item ricekit.status right \
-  --set ricekit.status label="Theme active" \
-    label.color="$ITEM_LABEL_COLOR" \
-    label.padding_left=8 \
-    label.padding_right=8 \
-    background.drawing=on \
-    background.color="$ITEM_BG_COLOR" \
-    background.corner_radius=6 \
-    background.height=24
-"$SKETCHYBAR_BIN" --update
+. "$CONFIG_DIR/ricekit-bar.sh"
 '''
 
 [[setup.actions]]
 type = "manual"
 id = "update-earlier-starter"
-instructions = "If an earlier RiceKit version created your starter (it contains `--add item ricekit.brand left`), setup will not overwrite it. While it is still unchanged, run `ricekit config setup sketchybar-colors --restore` and then `--apply` to get the current starter. If you edited it, make two changes by hand: replace `topmost=on` with `topmost=off` so the bar no longer covers the macOS menu bar, and add `label.color=\"$ITEM_LABEL_COLOR\"` to the `ricekit.status` item so its text is readable on the accent pill."
+instructions = "If an earlier RiceKit version created your starter (it contains `--add item ricekit.brand left`), setup will not overwrite it, so you keep the old two-item bar. While it is still unchanged, run `ricekit config setup sketchybar-colors --restore` and then `--apply` to get the current starter. If you edited it, delete the starter's `--bar`, `--default`, `ricekit.brand` and `ricekit.status` commands and its final `--update`, then add `. \"$CONFIG_DIR/ricekit-bar.sh\"` on the line after the one that sources `colors.sh`. Items of your own can stay. Then apply a theme."
 
 [[setup.actions]]
 type = "manual"
 id = "existing-config"
-instructions = "If `~/.config/sketchybar/sketchybarrc` already exists, keep its current shell or Lua syntax and integrate `~/.config/sketchybar/colors.sh` manually. For shell configs, source the file and pass its variables to SketchyBar. For Lua/SbarLua configs, read or translate the generated color values in Lua rather than inserting shell commands."
+instructions = "If `~/.config/sketchybar/sketchybarrc` already exists, keep its current shell or Lua syntax and integrate `~/.config/sketchybar/colors.sh` manually. For shell configs, source the file and pass its variables to SketchyBar; to use RiceKit's Omarchy-style bar as well, source `~/.config/sketchybar/ricekit-bar.sh` after it. For Lua/SbarLua configs, read or translate the generated color values in Lua rather than inserting shell commands."
 
 [[setup.visibility_hints]]
 kind = "reload_config"

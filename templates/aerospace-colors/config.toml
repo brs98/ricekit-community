@@ -1,7 +1,7 @@
 [metadata]
 name = "aerospace-colors"
 author = "ricekit"
-version = "2.3.0"
+version = "2.4.0"
 description = "AeroSpace tiling with a previewed starter config and theme-matched JankyBorders window borders"
 setup_instructions = """Install AeroSpace (`brew install --cask nikitabobko/tap/aerospace`), then review and apply RiceKit's setup recipe. It creates a previewed starter `~/.aerospace.toml` only when that file is missing or empty. An existing AeroSpace config is never changed automatically.
 
@@ -26,7 +26,7 @@ colors = ["ansi", "semantic"]
 
 [setup]
 id = "aerospace-colors-setup"
-version = 3
+version = 4
 platforms = ["macos"]
 manual_fallback = "Preview and apply the starter with `ricekit config setup aerospace-colors --dry-run` / `--apply`; it is only created when `~/.aerospace.toml` is missing or empty. If you already have an AeroSpace config at `~/.aerospace.toml` or `~/.config/aerospace/aerospace.toml`, keep it and add the RiceKit startup lines yourself: `after-startup-command = ['exec-and-forget /bin/bash \"$HOME/.config/aerospace/ricekit-borders.sh\"']` (and the SketchyBar line from the starter, if you use SketchyBar). Do not create a second config file: AeroSpace refuses to start when both locations exist."
 
@@ -60,6 +60,13 @@ after-startup-command = [
   'exec-and-forget [ -f "$HOME/.config/aerospace/ricekit-borders.sh" ] && /bin/bash "$HOME/.config/aerospace/ricekit-borders.sh"',
 ]
 
+# Tell the RiceKit SketchyBar bar which workspace is focused, so its workspace
+# row follows every switch at once. Does nothing without SketchyBar.
+exec-on-workspace-change = [
+  '/bin/bash', '-c',
+  'for bin in /opt/homebrew/bin/sketchybar /usr/local/bin/sketchybar; do [ -x "$bin" ] && exec "$bin" --trigger aerospace_workspace_change FOCUSED_WORKSPACE="$AEROSPACE_FOCUSED_WORKSPACE"; done; exit 0',
+]
+
 enable-normalization-flatten-containers = true
 enable-normalization-opposite-orientation-for-nested-containers = true
 accordion-padding = 30
@@ -71,15 +78,16 @@ automatically-unhide-macos-hidden-apps = false
 [key-mapping]
 preset = 'qwerty'
 
-# outer.top leaves room for the RiceKit SketchyBar starter: its 34pt bar sits
-# just below the macOS menu bar (AeroSpace already excludes the menu bar), plus
-# the same 10pt gap used everywhere else. Set it to 10 if you remove the bar.
+# outer.top leaves room for the RiceKit SketchyBar bar: 26pt, plus the same
+# 10pt gap used everywhere else. It is measured from the bottom of a visible
+# macOS menu bar (the bar sits just below it) or from the top edge when the menu
+# bar hides automatically. Set it to 10 if you remove the bar.
 [gaps]
 inner.horizontal = 10
 inner.vertical = 10
 outer.left = 10
 outer.bottom = 10
-outer.top = 44
+outer.top = 36
 outer.right = 10
 
 [mode.main.binding]
@@ -139,7 +147,12 @@ alt-shift-l = ['join-with right', 'mode main']
 [[setup.actions]]
 type = "manual"
 id = "update-earlier-starter"
-instructions = "If an earlier RiceKit version created `~/.aerospace.toml`, setup will not overwrite it. That starter used `outer.top = 14`, sized for a bar that covered the macOS menu bar. The current SketchyBar starter sits below the menu bar, so set `outer.top = 44` under `[gaps]` and add `config-version = 2` plus `persistent-workspaces = [\"1\", \"2\", \"3\", \"4\", \"5\", \"6\", \"7\", \"8\", \"9\"]` at the top (or, while the file is unchanged, run `ricekit config setup aerospace-colors --restore` and then `--apply`)."
+instructions = "If an earlier RiceKit version created `~/.aerospace.toml`, setup will not overwrite it. While it is still unchanged, run `ricekit config setup aerospace-colors --restore` and then `--apply` to get the current starter. Otherwise update it by hand: set `outer.top = 36` under `[gaps]` (the bar is now 26pt; older starters used 14 or 44), make sure the top of the file has `config-version = 2` and `persistent-workspaces = [\"1\", \"2\", \"3\", \"4\", \"5\", \"6\", \"7\", \"8\", \"9\"]`, and add the workspace hook described in the next step. Then run `aerospace reload-config`."
+
+[[setup.actions]]
+type = "manual"
+id = "workspace-change-hook"
+instructions = "The RiceKit SketchyBar bar highlights the focused workspace as soon as AeroSpace reports a switch. The current starter already includes the hook. For any other `~/.aerospace.toml`, first check whether it already has an `exec-on-workspace-change` line: TOML allows the key only once, so if it exists, add the `sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=\"$AEROSPACE_FOCUSED_WORKSPACE\"` command to your existing script instead. If it does not, add this line above the first `[section]`: `exec-on-workspace-change = ['/bin/bash', '-c', 'for bin in /opt/homebrew/bin/sketchybar /usr/local/bin/sketchybar; do [ -x \"$bin\" ] && exec \"$bin\" --trigger aerospace_workspace_change FOCUSED_WORKSPACE=\"$AEROSPACE_FOCUSED_WORKSPACE\"; done; exit 0']`. Without the hook the bar still catches up within a few seconds."
 
 [[setup.actions]]
 type = "manual"

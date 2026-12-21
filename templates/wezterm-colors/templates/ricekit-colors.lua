@@ -3,11 +3,11 @@
 return {
   foreground = "{{foreground}}",
   background = "{{background}}",
-  cursor_bg = "{{accent}}",
+  cursor_bg = "{{bright_white}}",
   cursor_fg = "{{background}}",
-  cursor_border = "{{accent}}",
-  selection_bg = "{{blue}}",
-  selection_fg = "{{foreground}}",
+  cursor_border = "{{bright_white}}",
+  selection_bg = "{{selection}}",
+  selection_fg = "{{bright_white}}",
   scrollbar_thumb = "{{muted}}",
   split = "{{border}}",
 
