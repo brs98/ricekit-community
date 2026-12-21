@@ -1,11 +1,47 @@
-# Kanagawa wallpaper
+# Kanagawa attribution
 
-`wallpapers/1-kanagawa.jpg` is The Metropolitan Museum of Art's Open
-Access image of Katsushika Hokusai's *Under the Wave off Kanagawa*, ca.
-1830-32 (object JP1847). The Met marks the work and image Public Domain and
-permits unrestricted commercial and noncommercial use without permission or
-fee.
+The palette is Kanagawa by rebelot (https://github.com/rebelot/kanagawa.nvim). This theme follows
+Omarchy's `themes/kanagawa/colors.toml`
+(https://github.com/basecamp/omarchy), MIT License.
 
-- Object record: https://www.metmuseum.org/art/collection/search/45434
-- Open Access image: https://images.metmuseum.org/CRDImages/as/original/DP130155.jpg
-- SHA256: `cbb9988f2f18b9180a1cc0cf5dbb0e3bbf8f2e85d17930cf6ca9ab36fac36303`
+Every image in `wallpapers/` is from Omarchy
+([omacom/omarchy-themes-backgrounds](https://github.com/omacom/omarchy-themes-backgrounds),
+directory `kanagawa/`, commit `b9d9839f922ce0207eef7231b1dc9b82f80a23eb`,
+release v2026.12.21), distributed unmodified:
+
+- `wallpapers/1-kanagawa.jpg`
+  SHA256: `9b817d717688539f0db87603b661992839c3cbb5d4918a02a4efc05c9f88b27d`
+- `wallpapers/omarchy.webp`
+  SHA256: `e27fe79776337f0e80c2051d6d981c2ee4cca170584f455e27395de4bc3ff6c5`
+
+RiceKit applies the first image by name sort, which matches Omarchy's default
+background for this theme.
+
+Omarchy's notice for both the palette and the backgrounds:
+
+```
+Copyright (c) David Heinemeier Hansson
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+```
+
+Omarchy's background repository gives no per-image credits. Some images may
+be third-party works; their underlying rights belong to their creators.
+RiceKit is not affiliated with Omarchy or Basecamp.
