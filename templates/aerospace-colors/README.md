@@ -25,12 +25,18 @@ the RiceKit SketchyBar starter, starts AeroSpace at login, and on startup runs
 RiceKit's SketchyBar and border scripts when those configs are enabled.
 `--restore` removes the starter while it is still unchanged.
 
+With `--aerospace-startup`, the bar and border scripts do nothing at AeroSpace
+startup unless their RiceKit config is enabled, so a look you turned off in
+RiceKit does not come back when AeroSpace opens. RiceKit's Turn off look also
+removes the unchanged starter before AeroSpace quits; AeroSpace then reloads a
+config without `start-at-login` and takes itself out of Login Items.
+
 If you already have an AeroSpace config, RiceKit leaves it alone. Add this to
 your existing file instead:
 
 ```toml
 after-startup-command = [
-  'exec-and-forget /bin/bash "$HOME/.config/aerospace/ricekit-borders.sh"'
+  'exec-and-forget /bin/bash "$HOME/.config/aerospace/ricekit-borders.sh" --aerospace-startup'
 ]
 
 # Lets the RiceKit SketchyBar bar highlight the focused workspace at once.
