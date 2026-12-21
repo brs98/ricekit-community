@@ -1,5 +1,10 @@
 #!/bin/sh
-# Start or reload SketchyBar and prove that its IPC server responds.
+# Start, recolor or reload SketchyBar and prove that its IPC server responds.
+#
+# A theme switch on a running RiceKit bar recolors it in place
+# (ricekit-bar-recolor.sh). Everything else - SketchyBar not running, a config
+# of your own, an older bar layout, or a failed recolor - takes the full path:
+# start SketchyBar, or reload its configuration.
 
 set -u
 
@@ -23,12 +28,19 @@ resolve_sketchybar() {
 }
 
 run_bounded() {
+  run_bounded_for 0.5 "$@"
+}
+
+# Run a command, killing it after $1 seconds (exit status 124).
+run_bounded_for() {
+  limit=$1
+  shift
   timeout_file="$(mktemp "${TMPDIR:-/tmp}/ricekit-command-timeout.XXXXXX")" || return 1
   rm -f "$timeout_file"
   "$@" &
   command_pid=$!
   (
-    sleep 0.5
+    sleep "$limit"
     : >"$timeout_file"
     kill -TERM "$command_pid" 2>/dev/null || exit 0
     sleep 0.2
@@ -101,6 +113,40 @@ runtime_responds() {
   esac
 }
 
+# The exact commands of the starter RiceKit creates. Comments and blank lines
+# may change; any other line means a config of the user's own, which a reload
+# has to rebuild.
+starter_is_unchanged() {
+  expected='CONFIG_DIR="${CONFIG_DIR:-$HOME/.config/sketchybar}"
+. "$CONFIG_DIR/colors.sh"
+. "$CONFIG_DIR/ricekit-bar.sh"'
+  actual="$(grep -Ev '^[[:space:]]*(#|$)' "$HOME/.config/sketchybar/sketchybarrc" 2>/dev/null)"
+  [ "$actual" = "$expected" ]
+}
+
+# Recolor the running bar in place when it was built from the current
+# ricekit-bar.sh: ricekit-bar.sh stamps its own checksum into the hidden
+# ricekit.layout item, so a changed layout (a template update) still reloads.
+recolor_in_place() {
+  config_dir="$HOME/.config/sketchybar"
+  [ "$(ricekit_starter_kind)" = bar ] || return 1
+  starter_is_unchanged || return 1
+  [ -f "$config_dir/ricekit-bar-recolor.sh" ] || return 1
+  layout="ricekit-layout-$(cksum <"$config_dir/ricekit-bar.sh" | awk '{ print $1 "-" $2 }')" || return 1
+  case "$layout" in
+    ricekit-layout-[0-9]*-[0-9]*) ;;
+    *) return 1 ;;
+  esac
+  query_responds ricekit.layout || return 1
+  LC_ALL=C grep -Fq "\"$layout\"" "$probe_dir/query-ricekit.layout.json" || return 1
+  # Rendering a new theme's icons can take a few seconds the first time. The
+  # recolor's own SketchyBar call fails unless the server answers and every
+  # RiceKit item exists, so its success is the readiness proof; querying right
+  # after it would race the item scripts its --update starts.
+  CONFIG_DIR="$config_dir" RICEKIT_SKETCHYBAR_BIN="$SKETCHYBAR_BIN" \
+    run_bounded_for 10 bash "$config_dir/ricekit-bar-recolor.sh"
+}
+
 reload_config() {
   default_config="$HOME/.config/sketchybar/sketchybarrc"
   if ricekit_starter_kind >/dev/null; then
@@ -109,6 +155,10 @@ reload_config() {
     run_bounded "$SKETCHYBAR_BIN" --reload
   fi
 }
+
+if recolor_in_place >/dev/null 2>&1; then
+  exit 0
+fi
 
 started_pid=""
 if query_responds bar; then
@@ -127,7 +177,7 @@ else
 fi
 
 attempt=0
-while [ "$attempt" -lt 5 ]; do
+while [ "$attempt" -lt 15 ]; do
   if runtime_responds; then
     exit 0
   fi
@@ -138,8 +188,9 @@ while [ "$attempt" -lt 5 ]; do
     exit 1
   fi
   attempt=$((attempt + 1))
-  # The bar's config adds its items a moment after the daemon answers.
-  sleep 0.3
+  # The bar's config adds its items a moment after the daemon answers. Poll
+  # often: the same 1.5 second window, but no fixed wait once it is ready.
+  sleep 0.1
 done
 
 if [ -n "$started_pid" ]; then

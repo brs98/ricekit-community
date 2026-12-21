@@ -9,9 +9,15 @@
 # RiceKit mark and workspaces on the left, the clock in the center, and volume,
 # network and battery on the right. Icons are SF Symbols rendered to PNG files
 # by ricekit-bar-icons.js, so no font has to be installed.
+#
+# This file holds no colors: they all come from ricekit-bar-theme.sh, so a
+# theme switch can recolor the running bar (ricekit-bar-recolor.sh) instead of
+# rebuilding it. Changing this file changes the bar's layout id below, which
+# makes the next apply rebuild the bar.
 
 CONFIG_DIR="${CONFIG_DIR:-$HOME/.config/sketchybar}"
 . "$CONFIG_DIR/colors.sh"
+. "$CONFIG_DIR/ricekit-bar-theme.sh"
 
 [ -n "${RICEKIT_SKETCHYBAR_BIN:-}" ] && SKETCHYBAR_BIN="$RICEKIT_SKETCHYBAR_BIN"
 SKETCHYBAR_BIN="${SKETCHYBAR_BIN:-}"
@@ -33,16 +39,8 @@ fi
 sb() { "$SKETCHYBAR_BIN" "$@"; }
 
 PLUGIN="bash $CONFIG_DIR/ricekit-bar-plugin.sh"
-FOREGROUND_HEX="{{foreground}}"
-SHADOW_HEX="{{background}}"
-# Text and icons use the theme foreground with a soft shadow in the theme
-# background, so the transparent bar stays readable over any wallpaper.
-SHADOW_COLOR="{{argb(background, 0.9)}}"
 LABEL_FONT=".SF NS Mono:Medium:12.0"
-
-# Icons: one directory per color pair, rendered once and then reused.
-ICON_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/ricekit/sketchybar-icons/v1-$(printf '%s%s' "$FOREGROUND_HEX" "$SHADOW_HEX" | tr -d '#')"
-export RICEKIT_BAR_ICON_DIR="$ICON_DIR"
+ICON_DIR="$RICEKIT_BAR_ICON_DIR"
 
 # AeroSpace sends this event from its exec-on-workspace-change callback.
 sb --add event aerospace_workspace_change
@@ -67,9 +65,9 @@ sb --default \
   updates=when_shown \
   icon.drawing=off \
   label.font="$LABEL_FONT" \
-  label.color="$LABEL_COLOR" \
+  label.color="$RICEKIT_BAR_LABEL_COLOR" \
   label.shadow.drawing=on \
-  label.shadow.color="$SHADOW_COLOR" \
+  label.shadow.color="$RICEKIT_BAR_SHADOW_COLOR" \
   label.shadow.angle=270 \
   label.shadow.distance=1 \
   label.padding_left=0 \
@@ -151,15 +149,14 @@ sb --add item ricekit.volume right \
 # Readability: like Omarchy, sample the wallpaper under each group. Where the
 # theme foreground would be hard to read, that group gets a soft backdrop
 # ("mist"); elsewhere the bar stays clear. ricekit.backdrop re-checks every
-# 15 seconds, so a new wallpaper is picked up without a reload.
-BACKDROP_COLOR="{{argb(background, 0.7)}}"
+# 15 seconds, so a new wallpaper is picked up without a reload. The backdrop
+# color is set by ricekit_bar_apply_colors below.
 backdrop() {
   name=$1
   shift
   sb --add bracket "$name" "$@" \
     --set "$name" \
       background.drawing=off \
-      background.color="$BACKDROP_COLOR" \
       background.corner_radius=6 \
       background.height=22 \
       background.border_width=0
@@ -175,31 +172,14 @@ sb --add item ricekit.backdrop left \
     script="$PLUGIN" \
   --subscribe ricekit.backdrop system_woke display_change
 
-# Render any missing icons, then refresh every item so it picks them up.
-if [ ! -f "$ICON_DIR/.complete" ]; then
-  mkdir -p "$ICON_DIR"
-  if osascript -l JavaScript "$CONFIG_DIR/ricekit-bar-icons.js" "$ICON_DIR" "$FOREGROUND_HEX" "$SHADOW_HEX" 0.9 \
-    layout-tiles=square.fill@9 \
-    layout-accordion=circle.fill@9 \
-    layout-floating=triangle.fill@9 \
-    volume-0=speaker.fill@12 \
-    volume-1=speaker.wave.1.fill@12 \
-    volume-2=speaker.wave.2.fill@12 \
-    volume-3=speaker.wave.3.fill@12 \
-    volume-muted=speaker.slash.fill@12 \
-    wifi-on=wifi@12 \
-    wifi-off=wifi.slash@12 \
-    ethernet=network@12 \
-    offline=network.slash@12 \
-    battery-0=battery.0percent@13 \
-    battery-25=battery.25percent@13 \
-    battery-50=battery.50percent@13 \
-    battery-75=battery.75percent@13 \
-    battery-100=battery.100percent@13 \
-    battery-charging=battery.100percent.bolt@13 >/dev/null; then
-    : >"$ICON_DIR/.complete"
-  else
-    echo "RiceKit: could not render the bar icons with osascript." >&2
-  fi
-fi
+# The layout id tells ricekit-start.sh that the running bar was built from
+# this exact file, so a theme switch may recolor it in place.
+RICEKIT_BAR_LAYOUT="ricekit-layout-$(cksum <"$CONFIG_DIR/ricekit-bar.sh" | awk '{ print $1 "-" $2 }')"
+sb --add item ricekit.layout left \
+  --set ricekit.layout drawing=off label="$RICEKIT_BAR_LAYOUT"
+
+# Color the items, render any missing icons, then refresh every item so it
+# picks them up.
+ricekit_bar_apply_colors
+ricekit_bar_render_icons
 sb --update
