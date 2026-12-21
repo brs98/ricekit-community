@@ -137,6 +137,38 @@ class ReleaseContentTests(unittest.TestCase):
         self.assertEqual(len(errors), 1)
         self.assertIn("'macos' must be a table", errors[0].message)
 
+    def test_rice_shell_bar_needs_a_fallback_it_replaces(self) -> None:
+        self._add_tracer()
+        manifest = self.root / "rices/tracer/rice.toml"
+        original = manifest.read_text()
+
+        manifest.write_text(
+            original + "\n[shell]\nreplaces = ['terminal']\n\n[shell.bar]\nheight = 30\n"
+        )
+        self.assertEqual(release_content.validate_content(self.root), [])
+
+        manifest.write_text(original + "\n[shell.bar]\nheight = 30\n")
+        errors = release_content.validate_content(self.root)
+        self.assertEqual(len(errors), 1)
+        self.assertIn("needs content schema major 3", errors[0].message)
+
+        manifest.write_text(
+            original + "\n[shell]\nreplaces = ['sketchybar-colors']\n\n[shell.bar]\n"
+        )
+        errors = release_content.validate_content(self.root)
+        self.assertEqual(len(errors), 1)
+        self.assertIn("not in the Rice's configs", errors[0].message)
+
+        manifest.write_text(original + "\n[shell]\nreplaces = ['terminal']\n")
+        errors = release_content.validate_content(self.root)
+        self.assertEqual(len(errors), 1)
+        self.assertIn("replaces needs a [shell.bar]", errors[0].message)
+
+        manifest.write_text(original + "\nshell = 'bar'\n")
+        errors = release_content.validate_content(self.root)
+        self.assertEqual(len(errors), 1)
+        self.assertIn("'shell' must be a table", errors[0].message)
+
     def test_traversing_asset_reference_fails_validation(self) -> None:
         self._add_tracer(screenshot="../outside.png")
         errors = release_content.validate_content(self.root)
