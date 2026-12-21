@@ -138,7 +138,8 @@ while [ "$attempt" -lt 5 ]; do
     exit 1
   fi
   attempt=$((attempt + 1))
-  sleep 0.1
+  # The bar's config adds its items a moment after the daemon answers.
+  sleep 0.3
 done
 
 if [ -n "$started_pid" ]; then
