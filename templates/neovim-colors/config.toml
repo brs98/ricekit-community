@@ -5,7 +5,7 @@ version = "1.0.0"
 description = "Neovim colorscheme with full Treesitter support"
 setup_instructions = """Add to your init.lua:
 
-require('ricekit')"""
+vim.cmd.colorscheme('ricekit')"""
 app = "neovim"
 category = "editor"
 type = "colors"

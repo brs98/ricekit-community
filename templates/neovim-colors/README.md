@@ -8,5 +8,5 @@
 Add to your `init.lua`:
 
 ```lua
-require('ricekit')
+vim.cmd.colorscheme('ricekit')
 ```
