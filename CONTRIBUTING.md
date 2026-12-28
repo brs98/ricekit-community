@@ -2,6 +2,8 @@
 
 Thanks for wanting to contribute. This repo is the public submission surface for Ricekit — the main app stays closed-source, but everything here is community-owned.
 
+New to this? Start with [Make and share your own](./docs/creating.md).
+
 ## Contributing a theme
 
 1. Fork this repo and create a branch

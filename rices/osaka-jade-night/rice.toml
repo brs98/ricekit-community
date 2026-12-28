@@ -1,7 +1,0 @@
-slug = "osaka-jade-night"
-name = "Osaka Jade Night"
-description = "Deep jade greens across the macOS desktop and Terminal, paired with a generated jade ribbons wallpaper"
-theme = "osaka-jade"
-wallpaper = "wallpapers/desktop.jpg"
-configs = ["macos-appearance", "terminal-profile"]
-screenshots = ["screenshots/desktop.jpg"]

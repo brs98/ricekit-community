@@ -392,12 +392,6 @@ class ReleaseContentTests(unittest.TestCase):
         release_content.require_publication_ready(self.root)
 
 
-# First-party Rices whose acceptance evidence (screenshot, clean-account run)
-# is still pending. Each one must be named in the publication blocker so the
-# main-branch release workflow refuses to ship it early.
-PROVISIONAL_RICES = ("rose-pine-tiling",)
-
-
 class ProductionRiceTests(unittest.TestCase):
     def test_full_desktop_rice_contract(self) -> None:
         root = MODULE_PATH.parent.parent
@@ -435,9 +429,7 @@ class ProductionRiceTests(unittest.TestCase):
         # auto-hide the macOS menu bar (consented, restorable in RiceKit).
         self.assertEqual(rice["macos"], {"menu_bar": "auto_hide"})
 
-        if not rice.get("screenshots"):
-            blocker = (root / release_content.PUBLICATION_BLOCKER).read_text()
-            self.assertIn("rices/rose-pine-tiling", blocker)
+        self.assertTrue(rice["screenshots"])
 
     def test_aerospace_starter_is_valid_toml_that_starts_ricekit_tools(self) -> None:
         import tomllib
@@ -493,32 +485,6 @@ class ProductionRiceTests(unittest.TestCase):
         self.assertEqual(errors, [])
 
         expected = {
-            "flexoki-paper": {
-                "theme": "flexoki-light",
-                "wallpaper": "wallpapers/desktop.png",
-                # The Rice keeps its own copy of Euan Deas's original PNG orb;
-                # the theme now ships Omarchy's WebP backgrounds instead.
-                "wallpaper_sha256": "5fec32ec9b7270c4afe5f36ac2885a8f37bff1a5a8ae4edb3b01b7d262628456",
-                "configs": ["macos-appearance", "terminal-profile"],
-            },
-            "kanagawa-wave": {
-                "theme": "kanagawa",
-                "wallpaper": "wallpapers/desktop.jpg",
-                # The Rice keeps its own copy of The Met's Open Access image;
-                # the theme now ships Omarchy's backgrounds instead.
-                "wallpaper_sha256": "cbb9988f2f18b9180a1cc0cf5dbb0e3bbf8f2e85d17930cf6ca9ab36fac36303",
-                "configs": [
-                    "macos-appearance",
-                    "terminal-profile",
-                    "ghostty-colors",
-                ],
-            },
-            "osaka-jade-night": {
-                "theme": "osaka-jade",
-                "wallpaper": "wallpapers/desktop.jpg",
-                "theme_wallpaper": "themes/osaka-jade/wallpapers/1-osaka-jade-bg.jpg",
-                "configs": ["macos-appearance", "terminal-profile"],
-            },
             "osaka-jade-desktop": {
                 "theme": "osaka-jade",
                 "wallpaper": "wallpapers/desktop.jpg",
@@ -548,13 +514,10 @@ class ProductionRiceTests(unittest.TestCase):
             self.assertTrue(wallpaper.is_file())
             self.assertFalse(wallpaper.is_symlink())
             digest = hashlib.sha256(wallpaper.read_bytes()).hexdigest()
-            if "theme_wallpaper" in contract:
-                theme_wallpaper = root / contract["theme_wallpaper"]
-                self.assertEqual(
-                    digest, hashlib.sha256(theme_wallpaper.read_bytes()).hexdigest()
-                )
-            else:
-                self.assertEqual(digest, contract["wallpaper_sha256"])
+            theme_wallpaper = root / contract["theme_wallpaper"]
+            self.assertEqual(
+                digest, hashlib.sha256(theme_wallpaper.read_bytes()).hexdigest()
+            )
             for screenshot_path in rice["screenshots"]:
                 screenshot = rice_dir / screenshot_path
                 self.assertTrue(screenshot.is_file())
@@ -586,7 +549,7 @@ class ProductionRiceTests(unittest.TestCase):
         manifest = release_content.manifest_data(
             root, "2.19700101.1", 2, "1970-01-01T00:00:00Z"
         )
-        self.assertEqual(manifest["rices"], sorted([*expected, *PROVISIONAL_RICES]))
+        self.assertEqual(manifest["rices"], sorted([*expected, "rose-pine-tiling"]))
         self.assertIn("macos-appearance", manifest["configs"])
         self.assertIn("terminal-profile", manifest["configs"])
 
