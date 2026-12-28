@@ -1,7 +1,26 @@
 slug = "osaka-jade-desktop"
 name = "Osaka Jade Desktop"
-description = "Osaka Jade across macOS, Terminal, SketchyBar, and JankyBorders, with guided installation for the two optional desktop tools"
+description = "Osaka Jade across macOS and Terminal, with a matching top bar and window outlines drawn by RiceKit (or by SketchyBar and JankyBorders, with guided installation, where RiceKit cannot draw them)"
 theme = "osaka-jade"
 wallpaper = "wallpapers/desktop.jpg"
 configs = ["macos-appearance", "terminal-profile", "sketchybar-colors", "jankyborders-colors"]
 screenshots = ["screenshots/desktop.jpg"]
+
+# RiceKit Shell (macOS 14+) draws this Rice's bar and window borders where it is
+# available: RiceKit then skips sketchybar-colors, jankyborders-colors and
+# their installs (RiceKit ADR-0027 and ADR-0029). RiceKit versions without it
+# ignore these tables. The look matches the two templates.
+[shell]
+replaces = ["sketchybar-colors", "jankyborders-colors"]
+
+[shell.borders]
+width = 5.0
+style = "round"
+active_color = "accent"
+inactive_color = "border"
+
+[shell.bar]
+height = 26
+left = [{ widget = "logo" }, { widget = "workspaces" }]
+center = [{ widget = "clock", format = "%A %H:%M" }]
+right = [{ widget = "volume" }, { widget = "network" }, { widget = "battery" }]
