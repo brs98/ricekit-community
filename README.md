@@ -18,6 +18,10 @@ This repo is the public home for all community-contributable Ricekit content. Th
 
 The main Ricekit app fetches `themes/`, `templates/`, `integrations/`, and `rices/` at runtime from this repo's tagged release tarballs (`content-v*`), with a minimal snapshot embedded in the binary as an offline fallback. Each release produces `ricekit-content-v{N}.tar.gz`, a matching `.sha256` checksum file, and a `manifest.json` listing the included content. Installing a Rice also installs its referenced RiceKit theme and config templates from the same verified release; it never installs apps or integrations, runs setup, activates configs, or applies the look until the user explicitly chooses to do so.
 
+## Make your own
+
+[Make and share your own](./docs/creating.md) shows how to make a theme or a whole desktop (a Rice) and share it as one file. No code needed.
+
 ## Contributing
 
 See [CONTRIBUTING.md](./CONTRIBUTING.md) for how to submit a new theme, config template, or browser-extension change.
