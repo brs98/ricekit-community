@@ -19,7 +19,7 @@ when you want more control.
 2. Search for a wallpaper, or choose **From a Picture…** for one of your own.
    RiceKit takes the colors from it.
 3. Change any color you don't like, then save.
-4. On the theme's page, choose **Save as File…** (the share button).
+4. On the theme's page, choose **Share…** and pick a place for the file.
 
 Send that file to anyone. They open it, see the colors and wallpapers, and
 choose **Add**. Their desktop stays as it is until they use the theme.
@@ -27,9 +27,9 @@ choose **Add**. Their desktop stays as it is until they use the theme.
 ## Share your desktop as a Rice
 
 1. Set up your desktop the way you like it.
-2. Open **Rices** and choose **Save My Desktop…** (the **+** button).
+2. Open **Rices** and choose **Save My Desktop…**.
 3. Give it a name, a description and your name.
-4. In the **⋯** menu of your new Rice, choose **Save as File…**.
+4. In the **⋯** menu of your new Rice, choose **Save as File to Share…**.
 
 RiceKit draws the picture of your Rice itself, so none of your open windows
 end up in it.

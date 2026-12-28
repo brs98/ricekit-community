@@ -1,26 +1,54 @@
 slug = "osaka-jade-desktop"
-name = "Osaka Jade Desktop"
-description = "Osaka Jade across macOS and Terminal, with a matching top bar and window outlines drawn by RiceKit (or by SketchyBar and JankyBorders, with guided installation, where RiceKit cannot draw them)"
+name = "Osaka Jade"
+description = "A jade night over misty hills: a floating bar, soft green borders and windows that arrange themselves, matched across macOS and Terminal"
+author = "RiceKit"
 theme = "osaka-jade"
 wallpaper = "wallpapers/desktop.jpg"
 configs = ["macos-appearance", "terminal-profile", "sketchybar-colors", "jankyborders-colors"]
-screenshots = ["screenshots/desktop.jpg"]
+screenshots = ["screenshots/desktop.jpg", "screenshots/desktop-2.jpg"]
 
-# RiceKit Shell (macOS 14+) draws this Rice's bar and window borders where it is
-# available: RiceKit then skips sketchybar-colors, jankyborders-colors and
-# their installs (RiceKit ADR-0027 and ADR-0029). RiceKit versions without it
-# ignore these tables. The look matches the two templates.
+# RiceKit asks before it hides the menu bar, and puts it back when the Rice is
+# turned off.
+[macos]
+menu_bar = "auto_hide"
+
+# RiceKit draws the bar, the borders and the tiling itself. Only versions from
+# before that use the two templates.
 [shell]
 replaces = ["sketchybar-colors", "jankyborders-colors"]
 
 [shell.borders]
-width = 5.0
-style = "round"
-active_color = "accent"
-inactive_color = "border"
+width = 2.0
+active_color = "bright_green"
+inactive_color = "alpha(accent, 0.3)"
+
+[shell.tiling]
+inner_gap = 18
+outer_gap = 18
+layout = "tiles"
 
 [shell.bar]
-height = 26
-left = [{ widget = "logo" }, { widget = "workspaces" }]
-center = [{ widget = "clock", format = "%A %H:%M" }]
-right = [{ widget = "volume" }, { widget = "network" }, { widget = "battery" }]
+height = 34
+margin = { x = 18.0, y = 10.0 }
+padding = { x = 14.0, y = 0.0 }
+corner_radius = 12.0
+background = "alpha(background, 0.72)"
+blur = 24.0
+border_width = 1.0
+border_color = "alpha(bright_green, 0.3)"
+accent_color = "bright_green"
+backdrop = "never"
+font = { family = "system", size = 13.0, weight = "medium" }
+left = [
+  { widget = "logo", color = "bright_green" },
+  { widget = "workspaces", style = "pill", pitch = 24.0 },
+  { widget = "front_app" },
+]
+center = [{ widget = "clock", format = "%a %d %b  %H:%M", color = "foreground" }]
+right = [
+  { widget = "cpu", color = "cyan" },
+  { widget = "memory", color = "bright_green" },
+  { widget = "volume" },
+  { widget = "network" },
+  { widget = "battery", show_label = true },
+]
