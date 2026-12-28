@@ -1,6 +1,6 @@
 slug = "rose-pine-tiling"
 name = "Rosé Pine Tiling"
-description = "A complete tiling desktop in Rosé Pine: AeroSpace window management, an Omarchy-style top bar (workspaces, clock, volume, network, battery) drawn by the RiceKit Bar, or by SketchyBar on RiceKit versions and Macs without it, and window outlines drawn by RiceKit Shell (or JankyBorders without it), themed with macOS and Terminal. It offers to auto-hide the macOS menu bar so the bar owns the top edge. Missing AeroSpace and (without RiceKit Shell) SketchyBar and JankyBorders get guided installation, and each tool's starter config is previewed and only created when you have none"
+description = "A complete tiling desktop in Rosé Pine: window tiling by RiceKit Tiling (or AeroSpace without it), an Omarchy-style top bar (workspaces, clock, volume, network, battery) drawn by the RiceKit Bar, or by SketchyBar on RiceKit versions and Macs without it, and window outlines drawn by RiceKit Shell (or JankyBorders without it), themed with macOS and Terminal. It offers to auto-hide the macOS menu bar so the bar owns the top edge. Where RiceKit cannot do these itself, missing AeroSpace, SketchyBar and JankyBorders get guided installation, and each tool's starter config is previewed and only created when you have none"
 theme = "rose-pine"
 configs = ["macos-appearance", "terminal-profile", "aerospace-colors", "sketchybar-colors", "jankyborders-colors"]
 screenshots = ["screenshots/desktop.jpg", "screenshots/desktop-2.jpg"]
@@ -26,6 +26,11 @@ menu_bar = "auto_hide"
 # RiceKit versions ignore [shell.borders] and keep JankyBorders. The look
 # matches jankyborders-colors: 5pt round outlines, the active window in the
 # accent color and the others in the border color.
+#
+# RiceKit Tiling arranges the windows where it is available (RiceKit ADR-0031):
+# RiceKit then skips aerospace-colors and the AeroSpace install. Do not add
+# aerospace-colors to `replaces`: a RiceKit without RiceKit Tiling would then
+# drop AeroSpace and tile with nothing.
 [shell]
 replaces = ["sketchybar-colors", "jankyborders-colors"]
 
@@ -34,6 +39,8 @@ width = 5.0
 style = "round"
 active_color = "accent"
 inactive_color = "border"
+
+[shell.tiling]
 
 [shell.bar]
 height = 26
