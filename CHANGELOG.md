@@ -1,3 +1,36 @@
+## 2026-12-28 06 37
+### Added
+- Rosé Pine Tiling complete-desktop Rice + desktop-tool template fixes (#40)
+- Ship Omarchy's exact backgrounds for the Omarchy-copied themes (#43)
+- Omarchy-style SketchyBar bar, AeroSpace workspace hook, Omarchy cursor (#44)
+- List the starter's keyboard shortcuts (#49)
+- Essentials-first cheat sheet; fold service mode under advanced (#51)
+- Draw the top bar with the RiceKit Bar where available (#54)
+- Draw window borders with RiceKit Shell where available (#57)
+- Rices for RiceKit 0.3, live Ghostty colors and a guide (#59)
+
+### Changed
+- Point generated wallpapers at the upstream reproduction command (#42)
+- Recolor a running SketchyBar bar in place on theme switch (#46)
+- Real desktop screenshots for every Rice (#50)
+- Call it a Rice, not a look (#53)
+- Expect the starter's --aerospace-startup guard flag (#55)
+- Share a Rice as a .rice file (#56)
+
+### Fixed
+- Wait for jankyborders-colors before reloading (#47)
+- Even, ink-measured spacing in the Omarchy-style bar (#48)
+- A turned-off look stays off when AeroSpace starts (#52)
+- Give the Neovim setup line that works (#58)
+
+## 2026-12-20 11 01
+### Fixed
+- Replace unclear-license wallpapers with generated originals (#41)
+
+## 2026-12-20 11 00
+### Added
+- Add Claude Code, Codex CLI, and palette JSON templates (#39)
+
 ## 2026-08-13 20 59
 ### Added
 - Preserve upstream LESS with runtime themes (#36)
