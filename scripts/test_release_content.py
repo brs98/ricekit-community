@@ -488,7 +488,7 @@ class ProductionRiceTests(unittest.TestCase):
             "osaka-jade-desktop": {
                 "theme": "osaka-jade",
                 "wallpaper": "wallpapers/desktop.jpg",
-                "theme_wallpaper": "themes/osaka-jade/wallpapers/1-osaka-jade-bg.jpg",
+                "theme_wallpaper": "themes/osaka-jade/wallpapers/0-jade-night.jpg",
                 "configs": [
                     "macos-appearance",
                     "terminal-profile",
@@ -508,7 +508,11 @@ class ProductionRiceTests(unittest.TestCase):
             self.assertEqual(
                 rice["configs"][:2], ["macos-appearance", "terminal-profile"]
             )
-            self.assertGreaterEqual(len(rice["screenshots"]), 1)
+            self.assertGreaterEqual(len(rice["screenshots"]), 2)
+            self.assertLessEqual({"bar", "borders", "tiling"}, set(rice["shell"]))
+            # RiceKit's window hides texts about the apps it takes the place of.
+            for app in ("sketchybar", "jankyborders", "aerospace"):
+                self.assertNotIn(app, rice["description"].lower())
 
             wallpaper = rice_dir / rice["wallpaper"]
             self.assertTrue(wallpaper.is_file())
