@@ -392,12 +392,6 @@ class ReleaseContentTests(unittest.TestCase):
         release_content.require_publication_ready(self.root)
 
 
-# First-party Rices whose acceptance evidence (screenshot, clean-account run)
-# is still pending. Each one must be named in the publication blocker so the
-# main-branch release workflow refuses to ship it early.
-PROVISIONAL_RICES = ("rose-pine-tiling",)
-
-
 class ProductionRiceTests(unittest.TestCase):
     def test_full_desktop_rice_contract(self) -> None:
         root = MODULE_PATH.parent.parent
@@ -435,9 +429,7 @@ class ProductionRiceTests(unittest.TestCase):
         # auto-hide the macOS menu bar (consented, restorable in RiceKit).
         self.assertEqual(rice["macos"], {"menu_bar": "auto_hide"})
 
-        if not rice.get("screenshots"):
-            blocker = (root / release_content.PUBLICATION_BLOCKER).read_text()
-            self.assertIn("rices/rose-pine-tiling", blocker)
+        self.assertTrue(rice["screenshots"])
 
     def test_aerospace_starter_is_valid_toml_that_starts_ricekit_tools(self) -> None:
         import tomllib
@@ -557,7 +549,7 @@ class ProductionRiceTests(unittest.TestCase):
         manifest = release_content.manifest_data(
             root, "2.19700101.1", 2, "1970-01-01T00:00:00Z"
         )
-        self.assertEqual(manifest["rices"], sorted([*expected, *PROVISIONAL_RICES]))
+        self.assertEqual(manifest["rices"], sorted([*expected, "rose-pine-tiling"]))
         self.assertIn("macos-appearance", manifest["configs"])
         self.assertIn("terminal-profile", manifest["configs"])
 
