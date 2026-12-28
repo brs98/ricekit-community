@@ -1,3 +1,7 @@
+## 2026-12-28 19 38
+### Added
+- Osaka Jade with RiceKit's bar, borders and tiling (#60)
+
 ## 2026-12-28 06 37
 ### Added
 - Rosé Pine Tiling complete-desktop Rice + desktop-tool template fixes (#40)
