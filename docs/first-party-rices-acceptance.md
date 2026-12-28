@@ -1,5 +1,9 @@
 # First-party Rices acceptance
 
+> The Rices this gate was written for (`flexoki-paper`, `kanagawa-wave`,
+> `osaka-jade-night`) have left the catalog: RiceKit now comes with fuller ones
+> of the same themes. The steps below still show how to accept a new Rice.
+
 This gate applies to the initial first-party set: `flexoki-paper`,
 `kanagawa-wave`, and `osaka-jade-night`. Do not publish their content release
 or mark the community pull request ready until every required row has attached
