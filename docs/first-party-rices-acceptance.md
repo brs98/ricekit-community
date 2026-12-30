@@ -15,10 +15,8 @@ Run the launch matrix on the current production macOS release at the time of
 testing, using a disposable Apple Silicon VM or a snapshot-restored physical
 Mac.
 
-This launch gate does not change RiceKit's macOS 11+ or Intel support.
-Compatibility of these first-party Rices on Intel macOS 11 Big Sur is
-unverified, not known incompatible, and is tracked as deferred post-launch
-validation in [MAI-61](https://linear.app/devxperience/issue/MAI-61/validate-first-party-rices-on-intel-macos-11-big-sur).
+RiceKit needs macOS 14 or newer. These Rices have not been tested on an Intel
+Mac.
 
 Use a fresh VM snapshot or a fresh local account for each Rice. Do not reuse a
 mutated account between Rices. Do not sign the account into personal services,

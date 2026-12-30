@@ -1,15 +1,16 @@
 [metadata]
 name = "spicetify"
 author = "ricekit"
-version = "1.0.0"
+version = "1.0.1"
 description = "Spicetify color theme for Spotify with live reload"
 preview = "preview.png"
 setup_instructions = """One-time setup:
   1. Copy user.css to your spicetify theme directory:
      mkdir -p ~/.config/spicetify/Themes/ricekit
-     cp ~/.config/ricekit/custom-configs/spicetify/user.css ~/.config/spicetify/Themes/ricekit/
+     cp ~/.config/ricekit/installed-configs/spicetify/user.css ~/.config/spicetify/Themes/ricekit/
   2. Copy the live-reload extension:
-     cp ~/.config/ricekit/custom-configs/spicetify/ricekit-live-reload.js ~/.config/spicetify/Extensions/
+     mkdir -p ~/.config/spicetify/Extensions
+     cp ~/.config/ricekit/installed-configs/spicetify/ricekit-live-reload.js ~/.config/spicetify/Extensions/
   3. Configure spicetify:
      spicetify config current_theme ricekit color_scheme ricekit extensions ricekit-live-reload.js
   4. Apply:

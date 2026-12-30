@@ -10,10 +10,14 @@
    - Search for `toolkit.legacyUserProfileCustomizations.stylesheets`
    - Set it to `true`
 
-2. Link the generated CSS to your Zen profile:
+2. Link the generated CSS to your Zen profile. Open `about:support` and copy the path next to "Profile Folder", then run this with your path:
 
    ```bash
-   ricekit browser setup
+   PROFILE="<path of your profile folder>"
+   mkdir -p "$PROFILE/chrome"
+   ln -s ~/.config/ricekit/active/zen-colors/userChrome.css "$PROFILE/chrome/userChrome.css"
    ```
 
-3. Restart Zen Browser to apply the theme.
+   If you have a `userChrome.css` already, put this at its top instead: `@import url("file:///Users/<you>/.config/ricekit/active/zen-colors/userChrome.css");`
+
+3. Restart Zen Browser. It reads the file only when it starts, so restart it after each change of theme.
