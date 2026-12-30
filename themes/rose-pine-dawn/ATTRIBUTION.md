@@ -4,7 +4,7 @@ The palette is Rosé Pine Dawn by the Rosé Pine project (https://rosepinetheme.
 Omarchy's `themes/rose-pine/colors.toml`
 (https://github.com/basecamp/omarchy), MIT License.
 
-Every image in `wallpapers/` is from Omarchy
+These images in `wallpapers/` are from Omarchy
 ([omacom/omarchy-themes-backgrounds](https://github.com/omacom/omarchy-themes-backgrounds),
 directory `rose-pine/`, commit `b9d9839f922ce0207eef7231b1dc9b82f80a23eb`,
 release v2026.12.21), distributed unmodified:
@@ -13,13 +13,8 @@ release v2026.12.21), distributed unmodified:
   SHA256: `f8920bfbe3fdff6a42a9c920e87aa4b7d590d4b01862948ffbc4e484339f2b81`
 - `wallpapers/2-dot-map.webp`
   SHA256: `0353093a4aafcefd8193914e4f9c82db0c9d2867cb0e16556ff86693bd8690ab`
-- `wallpapers/3-omarchy-plants.webp`
-  SHA256: `1cf5444e546016a26c8d0335fe0743a21f0499820f41444a8d95e2fe4c65dca1`
-- `wallpapers/omarchy.webp`
-  SHA256: `16822b99638ea53c1e115a3b1ccde7e9a1d1125f9f00621afba31d8f947cff5a`
 
-RiceKit applies the first image by name sort, which matches Omarchy's default
-background for this theme.
+RiceKit applies the first image by name sort.
 
 Omarchy's notice for both the palette and the backgrounds:
 
@@ -46,6 +41,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-Omarchy's background repository gives no per-image credits. Some images may
-be third-party works; their underlying rights belong to their creators.
+Omarchy's background repository gives no per-image credits, so where these
+images come from is only recorded where a line above says it. Some may be
+third-party works; their underlying rights belong to their creators.
 RiceKit is not affiliated with Omarchy or Basecamp.
