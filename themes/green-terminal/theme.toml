@@ -1,9 +1,9 @@
 [metadata]
-name = "Hackerman"
+name = "Green Terminal"
 author = "Omarchy"
 version = "1.3.0"
 variant = "dark"
-description = "A green-tinted cyberpunk hacker theme"
+description = "Glowing greens on a near-black blue, like an old terminal"
 
 [colors.ansi]
 foreground = "#ddf7ff"

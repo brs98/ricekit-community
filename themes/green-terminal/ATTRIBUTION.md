@@ -1,4 +1,4 @@
-# Hackerman attribution
+# Green Terminal attribution
 
 The palette comes from Omarchy's `themes/hackerman/colors.toml`
 (https://github.com/basecamp/omarchy), MIT License.

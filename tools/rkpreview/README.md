@@ -4,9 +4,9 @@ Composite (or capture-and-composite) four same-size screenshots into a single
 image divided by diagonal `/` cuts — used to make hero/display images for
 ricekit configs that show off four themes in one shot.
 
-![Example output: Chrome rendered under Catppuccin Latte → Nord → Dracula → Hackerman](examples/chrome-preview.png)
+![Example output: Chrome rendered under Catppuccin Latte → Nord → Dracula → Green Terminal](examples/chrome-preview.png)
 
-*Example: Chrome rendered under the standard 4-theme lineup (Catppuccin Latte → Nord → Dracula → Hackerman), captured and composited end-to-end with `rkpreview capture --app "Google Chrome" --window-title "..." -o display.png`.*
+*Example: Chrome rendered under the standard 4-theme lineup (Catppuccin Latte → Nord → Dracula → Green Terminal), captured and composited end-to-end with `rkpreview capture --app "Google Chrome" --window-title "..." -o display.png`.*
 
 Two modes:
 
@@ -150,7 +150,7 @@ Current standard:
 | 1     | Catppuccin Latte | light   | `#eff1f5`  |
 | 2     | Nord             | dark    | `#2e3440`  |
 | 3     | Dracula          | dark    | `#282a36`  |
-| 4     | Hackerman        | dark    | `#0b0c16`  |
+| 4     | Green Terminal   | dark    | `#0b0c16`  |
 
 The lineup was chosen for perceptual smoothness in
 [OKLab](https://bottosson.github.io/posts/oklab/) — a color space where
@@ -170,7 +170,7 @@ Why this order:
   once at the first cut and dominates the image's contrast; the three darks
   then descend smoothly to give a "day-into-night" arc.
 - **Four distinct theme families.** Catppuccin, Nord, Dracula, and Omarchy's
-  Hackerman are four separately-maintained projects — the image reads as
+  Green Terminal are four separately-maintained projects — the image reads as
   "ricekit supports lots of themes" rather than "here are four shades of one
   family".
 

@@ -8,7 +8,7 @@
 
 # Theme slugs (matches ricekit theme dir names and `ricekit marketplace install`
 # arguments). Order is left-to-right in the final composite.
-themes = ["catppuccin-latte", "nord", "dracula", "hackerman"]
+themes = ["catppuccin-latte", "nord", "dracula", "green-terminal"]
 
 [capture]
 # Pixel size to enforce on the target window before each screenshot.
