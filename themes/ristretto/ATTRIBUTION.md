@@ -4,23 +4,27 @@ The palette is Monokai Pro Ristretto by Monokai (https://monokai.pro). This them
 Omarchy's `themes/ristretto/colors.toml`
 (https://github.com/basecamp/omarchy), MIT License.
 
-These images in `wallpapers/` are from Omarchy
-([omacom/omarchy-themes-backgrounds](https://github.com/omacom/omarchy-themes-backgrounds),
-directory `ristretto/`, commit `b9d9839f922ce0207eef7231b1dc9b82f80a23eb`,
-release v2026.12.21), distributed unmodified:
+These images in `wallpapers/` are old works in the public domain, from
+photographs that the museums give away. They are cropped to 16:10 and scaled,
+nothing else:
 
-- `wallpapers/0-launch.webp`
-  SHA256: `0857ba36b76266791fe80b8b9a5bd2b232922a2eadea7a4dde2d43131748c91b`
-- `wallpapers/1-color-curves.webp`
-  SHA256: `9f2c1043dc36901f2f5979ad39fdad5b111cdbd38927e8332e82f28cf7f81754`
-- `wallpapers/2-coffee-beans.jpg`
-  SHA256: `a2d67d86044009fc7c7066f4c7be55c6471ab5f2517a40b2a4a6d3ba1a0cc0cd`
-- `wallpapers/3-industrial-moon.webp`
-  SHA256: `03cd619261b3f9d563cfa230d79512c7c313004d88ec0a4c6a5428f3ada42df3`
+- `wallpapers/1-still-life-with-sweets.jpg`: "Still Life with Sweets", Juan van
+  der Hamen y Léon (Spanish, 1596–1631), 1622. The Cleveland Museum of Art,
+  1980.6, https://clevelandart.org/art/1980.6. CC0
+  SHA256: `81231783935acae0f376c4d5ee91a59860e8fd2a852b595ed6048dd4582e1349`
 
-RiceKit applies the first image by name sort.
+This image is RiceKit's own work, drawn from a fixed seed in the colors of the
+theme by `crates/ricekit-core/examples/generate_bundled_wallpapers.rs` in the
+RiceKit repository. No photograph or artwork of anybody else is in it. Under this
+repository's MIT License (`themes/LICENSE`):
 
-Omarchy's notice for both the palette and the backgrounds:
+- `wallpapers/2-ricekit-pines.jpg`: `--seed ristretto-pines --style pines --width 5120`
+  SHA256: `4c0e103612721cb0065ce86c528ef8624435e65624c6176bbcd2db03fbfe585f`
+
+The pictures are those of the theme of this name that RiceKit comes with; the old
+works are 2880x1800 here. RiceKit applies the first image by name sort.
+
+Omarchy's notice for the palette:
 
 ```
 Copyright (c) David Heinemeier Hansson
@@ -45,7 +49,4 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-Omarchy's background repository gives no per-image credits, so where these
-images come from is only recorded where a line above says it. Some may be
-third-party works; their underlying rights belong to their creators.
-RiceKit is not affiliated with Omarchy or Basecamp.
+RiceKit is not affiliated with Omarchy or Basecamp, or with the museums.

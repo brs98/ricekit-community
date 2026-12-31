@@ -100,7 +100,7 @@ mod tests {
         let cfg: Config = toml::from_str(BUILTIN_DEFAULT).expect("bundled default must parse");
         assert_eq!(
             cfg.themes,
-            vec!["catppuccin-latte", "nord", "dracula", "hackerman"]
+            vec!["catppuccin-latte", "nord", "dracula", "green-terminal"]
         );
         assert_eq!(cfg.capture.window_width, 1280);
         assert_eq!(cfg.capture.window_height, 720);

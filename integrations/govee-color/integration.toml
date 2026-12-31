@@ -45,7 +45,7 @@ colors = ["semantic"]
 #
 # Profile values are from a four-theme visual-match calibration session
 # against a Govee H6047 (the issue #113 reference device): ristretto,
-# hackerman, catppuccin-latte, and tokyo-night were each rendered through
+# green-terminal, catppuccin-latte, and tokyo-night were each rendered through
 # the integration and compared to the same hex on a calibrated monitor.
 # Three of four landed acceptable with no manual dial intervention; the
 # tokyo-night mid-tone case landed close-enough but not exact, indicating

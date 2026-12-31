@@ -4,34 +4,33 @@ The palette is Flexoki by Steph Ango (https://stephango.com/flexoki). This theme
 Omarchy's `themes/flexoki-light/colors.toml`
 (https://github.com/basecamp/omarchy), MIT License.
 
-These images in `wallpapers/` are from Omarchy
-([omacom/omarchy-themes-backgrounds](https://github.com/omacom/omarchy-themes-backgrounds),
-directory `flexoki-light/`, commit `b9d9839f922ce0207eef7231b1dc9b82f80a23eb`,
-release v2026.12.21), distributed unmodified:
+These images in `wallpapers/` are old works in the public domain, from
+photographs that the museums give away. They are cropped to 16:10 and scaled,
+nothing else:
 
-- `wallpapers/1-orb.webp`: by Euan Deas, MIT License; see below
-  SHA256: `37f8c1ff2e7a95f1a15cbb0394be5642b8e9813638866c79a10537d6553ee90f`
+- `wallpapers/1-stream-of-wuling.jpg`: "Landscape Album in Various Styles: The
+  Stream of Wuling", Zha Shibiao (Chinese, 1615–1698), 1684. The Cleveland
+  Museum of Art, 1955.37.4, https://clevelandart.org/art/1955.37.4. CC0
+  SHA256: `9dd755e96c9a1c3da1673b420ecf2f691290558c87cd3b94020cc5bd8f8ac28a`
+- `wallpapers/3-spring-plowing.jpg`: "Landscape Album in Various Styles: Spring
+  Plowing", Zha Shibiao (Chinese, 1615–1698), 1684. The Cleveland Museum of
+  Art, 1955.37.2, https://clevelandart.org/art/1955.37.2. CC0
+  SHA256: `e122ba84e6b2e0e05f980556fb56f17f01fe66ab50bb98088b6aa6a87453173d`
 
 This image is RiceKit's own work, drawn from a fixed seed in the colors of the
-theme by
-`crates/ricekit-core/examples/generate_bundled_wallpapers.rs` in the RiceKit
-repository. No photograph or artwork of anybody else is in it. It is distributed
-under this repository's MIT License (`themes/LICENSE`).
+theme by `crates/ricekit-core/examples/generate_bundled_wallpapers.rs` in the
+RiceKit repository. No photograph or artwork of anybody else is in it. Under this
+repository's MIT License (`themes/LICENSE`):
 
 - `wallpapers/2-ricekit-pines.jpg`: `--seed flexoki-light-pines --style pines --width 5120`
   SHA256: `cf64a6d536ea50dcbe2cab87496afe99afe00db9b43980fd3bde5c4a68f4b277`
 
-The colors are those of the theme of this name that RiceKit comes with.
+Flexoki is an inky color scheme by Steph Ango: https://stephango.com/flexoki
 
-RiceKit applies the first image by name sort.
+The pictures are those of the theme of this name that RiceKit comes with; the old
+works are 2880x1800 here. RiceKit applies the first image by name sort.
 
-`wallpapers/1-orb.webp` is the Flexoki Light orb wallpaper by Euan Deas,
-from https://github.com/euandeas/omarchy-flexoki-light-theme, which Omarchy
-ships encoded as WebP. Euan Deas's MIT notice is in `LICENSE-wallpaper.txt`
-(upstream source:
-https://github.com/euandeas/omarchy-flexoki-light-theme/blob/main/LICENSE).
-
-Omarchy's notice for both the palette and the backgrounds:
+Omarchy's notice for the palette:
 
 ```
 Copyright (c) David Heinemeier Hansson
@@ -56,7 +55,4 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-Omarchy's background repository gives no per-image credits, so where these
-images come from is only recorded where a line above says it. Some may be
-third-party works; their underlying rights belong to their creators.
-RiceKit is not affiliated with Omarchy or Basecamp.
+RiceKit is not affiliated with Omarchy or Basecamp, or with the museums.

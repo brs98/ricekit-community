@@ -1,21 +1,22 @@
-# Hackerman attribution
+# Green Terminal attribution
 
 The palette comes from Omarchy's `themes/hackerman/colors.toml`
 (https://github.com/basecamp/omarchy), MIT License.
 
-These images in `wallpapers/` are from Omarchy
-([omacom/omarchy-themes-backgrounds](https://github.com/omacom/omarchy-themes-backgrounds),
-directory `hackerman/`, commit `b9d9839f922ce0207eef7231b1dc9b82f80a23eb`,
-release v2026.12.21), distributed unmodified:
+These images are RiceKit's own work, drawn from a fixed seed in the colors of the
+theme by `crates/ricekit-core/examples/generate_bundled_wallpapers.rs` in the
+RiceKit repository. No photograph or artwork of anybody else is in it. Under this
+repository's MIT License (`themes/LICENSE`):
 
-- `wallpapers/1-synth-scape.jpg`
-  SHA256: `c7d2594935f204e0df1b43dfe7a12389ea1c1d3fd8e57a92a9f08497f27a377e`
-- `wallpapers/2-geometric.webp`
-  SHA256: `dd1f1e02be3b3a36be7cacee503a68d1a1ee154202307211746afafbde51481e`
+- `wallpapers/1-ricekit-planet.jpg`: `--seed hackerman-planet --style planet --width 5120`
+  SHA256: `0671c7c70e55fc1609ae428c5f5206ba3f9e1ae7cec840a075344755b63ec4e7`
+- `wallpapers/2-ricekit-contours.jpg`: `--seed hackerman-contours --style contours --width 5120`
+  SHA256: `06656b830293c26ee10101a663171c4b9af383de21c21a84a526c1d1a882fa16`
 
-RiceKit applies the first image by name sort.
+The pictures are those of the theme of this name that RiceKit comes with. RiceKit
+applies the first image by name sort.
 
-Omarchy's notice for both the palette and the backgrounds:
+Omarchy's notice for the palette:
 
 ```
 Copyright (c) David Heinemeier Hansson
@@ -40,7 +41,4 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-Omarchy's background repository gives no per-image credits, so where these
-images come from is only recorded where a line above says it. Some may be
-third-party works; their underlying rights belong to their creators.
 RiceKit is not affiliated with Omarchy or Basecamp.

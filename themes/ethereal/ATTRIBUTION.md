@@ -3,21 +3,27 @@
 The palette comes from Omarchy's `themes/ethereal/colors.toml`
 (https://github.com/basecamp/omarchy), MIT License.
 
-These images in `wallpapers/` are from Omarchy
-([omacom/omarchy-themes-backgrounds](https://github.com/omacom/omarchy-themes-backgrounds),
-directory `ethereal/`, commit `b9d9839f922ce0207eef7231b1dc9b82f80a23eb`,
-release v2026.12.21), distributed unmodified:
+These images in `wallpapers/` are old works in the public domain, from
+photographs that the museums give away. They are cropped to 16:10 and scaled,
+nothing else:
 
-- `wallpapers/1-cosmic.webp`
-  SHA256: `e3241507d4ba5cc25ae4bdf746401e4b65ce7a06cead4d83c49461587addab63`
-- `wallpapers/2-meadow.webp`
-  SHA256: `d6df7fe53f86554d11863fda9e6e11bc1f35c4ab1a5551328210a32176434982`
-- `wallpapers/3-roadster-starlight.webp`
-  SHA256: `97f82191a641e592802af707ae9c24705f821c6e5d347243be4ad8a9d5f45e34`
+- `wallpapers/1-golden-hour.jpg`: "The Golden Hour", Samuel Palmer (British,
+  1805–1881), 1865. The Cleveland Museum of Art, 2009.3,
+  https://clevelandart.org/art/2009.3. CC0
+  SHA256: `3d1d8e3a7865491abb2b9bfc0672b9ab61b55cc54e26be1469917f4008faaac3`
 
-RiceKit applies the first image by name sort.
+This image is RiceKit's own work, drawn from a fixed seed in the colors of the
+theme by `crates/ricekit-core/examples/generate_bundled_wallpapers.rs` in the
+RiceKit repository. No photograph or artwork of anybody else is in it. Under this
+repository's MIT License (`themes/LICENSE`):
 
-Omarchy's notice for both the palette and the backgrounds:
+- `wallpapers/2-ricekit-planet.jpg`: `--seed ethereal-planet --style planet --width 5120`
+  SHA256: `36489619c1c55ba8b3ad1e14f98727bdb39a983ce651fd100b5f3acb0bd3aa14`
+
+The pictures are those of the theme of this name that RiceKit comes with; the old
+works are 2880x1800 here. RiceKit applies the first image by name sort.
+
+Omarchy's notice for the palette:
 
 ```
 Copyright (c) David Heinemeier Hansson
@@ -42,7 +48,4 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-Omarchy's background repository gives no per-image credits, so where these
-images come from is only recorded where a line above says it. Some may be
-third-party works; their underlying rights belong to their creators.
-RiceKit is not affiliated with Omarchy or Basecamp.
+RiceKit is not affiliated with Omarchy or Basecamp, or with the museums.
