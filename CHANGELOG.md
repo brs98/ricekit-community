@@ -1,3 +1,7 @@
+## 2026-12-31 07 58
+### Fixed
+- Take out wallpapers that belong to somebody else (#62)
+
 ## 2026-12-28 19 38
 ### Added
 - Osaka Jade with RiceKit's bar, borders and tiling (#60)
