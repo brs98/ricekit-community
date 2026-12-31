@@ -1,3 +1,7 @@
+## 2026-12-31 19 08
+### Fixed
+- Pictures with a source for the themes that had Omarchy's (#63)
+
 ## 2026-12-31 07 58
 ### Fixed
 - Take out wallpapers that belong to somebody else (#62)
