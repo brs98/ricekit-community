@@ -4,29 +4,34 @@ The palette is Kanagawa by rebelot (https://github.com/rebelot/kanagawa.nvim). T
 Omarchy's `themes/kanagawa/colors.toml`
 (https://github.com/basecamp/omarchy), MIT License.
 
-These images in `wallpapers/` are from Omarchy
-([omacom/omarchy-themes-backgrounds](https://github.com/omacom/omarchy-themes-backgrounds),
-directory `kanagawa/`, commit `b9d9839f922ce0207eef7231b1dc9b82f80a23eb`,
-release v2026.12.21), distributed unmodified:
+These images in `wallpapers/` are old works in the public domain, from
+photographs that the museums give away. They are cropped to 16:10 and scaled,
+nothing else:
 
-- `wallpapers/1-kanagawa.jpg`: "Under the Wave off Kanagawa" by Katsushika
-  Hokusai (1760-1849); who made this copy of the print is not recorded
-  SHA256: `9b817d717688539f0db87603b661992839c3cbb5d4918a02a4efc05c9f88b27d`
+- `wallpapers/1-great-wave.jpg`: "Under the Wave off Kanagawa (The Great
+  Wave)", Katsushika Hokusai (Japanese, 1760–1849), ca. 1830–32. The
+  Metropolitan Museum of Art, JP1847,
+  https://www.metmuseum.org/art/collection/search/45434. public domain. File:
+  https://commons.wikimedia.org/wiki/File:Hokusai_-_Eljudo_-_The_Great_Wave_at_Kanagawa.tiff
+  SHA256: `4ecf689af2e5a7eadfe9ae60ed57ce352d8aaed9d94cf1aa2c945ed0734952a5`
+- `wallpapers/3-south-wind-clear-sky.jpg`: "South Wind, Clear Sky, from
+  Thirty-Six Views of Mount Fuji", Katsushika Hokusai (Japanese, 1760–1849),
+  early 1830s. The Cleveland Museum of Art, 1930.189,
+  https://clevelandart.org/art/1930.189. CC0
+  SHA256: `c5f9651ddf31223db5ead3d2bd9aed4675b60c2581ede9b9f3bf2d72020c0f7e`
 
 This image is RiceKit's own work, drawn from a fixed seed in the colors of the
-theme by
-`crates/ricekit-core/examples/generate_bundled_wallpapers.rs` in the RiceKit
-repository. No photograph or artwork of anybody else is in it. It is distributed
-under this repository's MIT License (`themes/LICENSE`).
+theme by `crates/ricekit-core/examples/generate_bundled_wallpapers.rs` in the
+RiceKit repository. No photograph or artwork of anybody else is in it. Under this
+repository's MIT License (`themes/LICENSE`):
 
 - `wallpapers/2-ricekit-lake.jpg`: `--seed kanagawa-lake --style lake --width 5120`
   SHA256: `9979dc97ce37914cbfe59edc297f660ff693e9a95cc84db737056e96009f3fd0`
 
-The colors are those of the theme of this name that RiceKit comes with.
+The pictures are those of the theme of this name that RiceKit comes with; the old
+works are 2880x1800 here. RiceKit applies the first image by name sort.
 
-RiceKit applies the first image by name sort.
-
-Omarchy's notice for both the palette and the backgrounds:
+Omarchy's notice for the palette:
 
 ```
 Copyright (c) David Heinemeier Hansson
@@ -51,7 +56,4 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-Omarchy's background repository gives no per-image credits, so where these
-images come from is only recorded where a line above says it. Some may be
-third-party works; their underlying rights belong to their creators.
-RiceKit is not affiliated with Omarchy or Basecamp.
+RiceKit is not affiliated with Omarchy or Basecamp, or with the museums.
