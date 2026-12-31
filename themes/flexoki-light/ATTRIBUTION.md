@@ -4,18 +4,26 @@ The palette is Flexoki by Steph Ango (https://stephango.com/flexoki). This theme
 Omarchy's `themes/flexoki-light/colors.toml`
 (https://github.com/basecamp/omarchy), MIT License.
 
-Every image in `wallpapers/` is from Omarchy
+These images in `wallpapers/` are from Omarchy
 ([omacom/omarchy-themes-backgrounds](https://github.com/omacom/omarchy-themes-backgrounds),
 directory `flexoki-light/`, commit `b9d9839f922ce0207eef7231b1dc9b82f80a23eb`,
 release v2026.12.21), distributed unmodified:
 
-- `wallpapers/1-orb.webp`
+- `wallpapers/1-orb.webp`: by Euan Deas, MIT License; see below
   SHA256: `37f8c1ff2e7a95f1a15cbb0394be5642b8e9813638866c79a10537d6553ee90f`
-- `wallpapers/2-omarchy.webp`
-  SHA256: `a3a3d457c6547bb8a94dd7da06b14deab572bdf78ae597bb6eb8a6a81b04f0bb`
 
-RiceKit applies the first image by name sort, which matches Omarchy's default
-background for this theme.
+This image is RiceKit's own work, drawn from a fixed seed in the colors of the
+theme by
+`crates/ricekit-core/examples/generate_bundled_wallpapers.rs` in the RiceKit
+repository. No photograph or artwork of anybody else is in it. It is distributed
+under this repository's MIT License (`themes/LICENSE`).
+
+- `wallpapers/2-ricekit-pines.jpg`: `--seed flexoki-light-pines --style pines --width 5120`
+  SHA256: `cf64a6d536ea50dcbe2cab87496afe99afe00db9b43980fd3bde5c4a68f4b277`
+
+The colors are those of the theme of this name that RiceKit comes with.
+
+RiceKit applies the first image by name sort.
 
 `wallpapers/1-orb.webp` is the Flexoki Light orb wallpaper by Euan Deas,
 from https://github.com/euandeas/omarchy-flexoki-light-theme, which Omarchy
@@ -48,6 +56,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-Omarchy's background repository gives no per-image credits. Some images may
-be third-party works; their underlying rights belong to their creators.
+Omarchy's background repository gives no per-image credits, so where these
+images come from is only recorded where a line above says it. Some may be
+third-party works; their underlying rights belong to their creators.
 RiceKit is not affiliated with Omarchy or Basecamp.

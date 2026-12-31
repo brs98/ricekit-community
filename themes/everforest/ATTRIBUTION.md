@@ -4,18 +4,26 @@ The palette is Everforest by sainnhe (https://github.com/sainnhe/everforest). Th
 Omarchy's `themes/everforest/colors.toml`
 (https://github.com/basecamp/omarchy), MIT License.
 
-Every image in `wallpapers/` is from Omarchy
+These images in `wallpapers/` are from Omarchy
 ([omacom/omarchy-themes-backgrounds](https://github.com/omacom/omarchy-themes-backgrounds),
 directory `everforest/`, commit `b9d9839f922ce0207eef7231b1dc9b82f80a23eb`,
 release v2026.12.21), distributed unmodified:
 
 - `wallpapers/1-tree-tops.webp`
   SHA256: `2360752bcfb976e65148b47f696d48cca0d94bb782ab1d7321c26c71bf2b2278`
-- `wallpapers/omarchy.webp`
-  SHA256: `5a7f4ba2911401d90595d73a93e7ed5f5c2eacfad3343eb75b2bf127547c6419`
 
-RiceKit applies the first image by name sort, which matches Omarchy's default
-background for this theme.
+This image is RiceKit's own work, drawn from a fixed seed in the colors of the
+theme by
+`crates/ricekit-core/examples/generate_bundled_wallpapers.rs` in the RiceKit
+repository. No photograph or artwork of anybody else is in it. It is distributed
+under this repository's MIT License (`themes/LICENSE`).
+
+- `wallpapers/2-ricekit-pines.jpg`: `--seed everforest-pines --style pines --width 5120`
+  SHA256: `e2bf796f2e2387b6f5482f824264d99e3b925618febbbeec4dba1d7bd9d0b623`
+
+The colors are those of the theme of this name that RiceKit comes with.
+
+RiceKit applies the first image by name sort.
 
 Omarchy's notice for both the palette and the backgrounds:
 
@@ -42,6 +50,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-Omarchy's background repository gives no per-image credits. Some images may
-be third-party works; their underlying rights belong to their creators.
+Omarchy's background repository gives no per-image credits, so where these
+images come from is only recorded where a line above says it. Some may be
+third-party works; their underlying rights belong to their creators.
 RiceKit is not affiliated with Omarchy or Basecamp.

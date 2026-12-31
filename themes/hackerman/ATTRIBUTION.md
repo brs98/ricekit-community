@@ -3,7 +3,7 @@
 The palette comes from Omarchy's `themes/hackerman/colors.toml`
 (https://github.com/basecamp/omarchy), MIT License.
 
-Every image in `wallpapers/` is from Omarchy
+These images in `wallpapers/` are from Omarchy
 ([omacom/omarchy-themes-backgrounds](https://github.com/omacom/omarchy-themes-backgrounds),
 directory `hackerman/`, commit `b9d9839f922ce0207eef7231b1dc9b82f80a23eb`,
 release v2026.12.21), distributed unmodified:
@@ -12,11 +12,8 @@ release v2026.12.21), distributed unmodified:
   SHA256: `c7d2594935f204e0df1b43dfe7a12389ea1c1d3fd8e57a92a9f08497f27a377e`
 - `wallpapers/2-geometric.webp`
   SHA256: `dd1f1e02be3b3a36be7cacee503a68d1a1ee154202307211746afafbde51481e`
-- `wallpapers/omarchy.webp`
-  SHA256: `3dd5cd56cd743e4578aa2cfd2eeb536460f14d7b034730205d02b34b8c739c7a`
 
-RiceKit applies the first image by name sort, which matches Omarchy's default
-background for this theme.
+RiceKit applies the first image by name sort.
 
 Omarchy's notice for both the palette and the backgrounds:
 
@@ -43,6 +40,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-Omarchy's background repository gives no per-image credits. Some images may
-be third-party works; their underlying rights belong to their creators.
+Omarchy's background repository gives no per-image credits, so where these
+images come from is only recorded where a line above says it. Some may be
+third-party works; their underlying rights belong to their creators.
 RiceKit is not affiliated with Omarchy or Basecamp.

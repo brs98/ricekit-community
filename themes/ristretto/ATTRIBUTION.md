@@ -4,7 +4,7 @@ The palette is Monokai Pro Ristretto by Monokai (https://monokai.pro). This them
 Omarchy's `themes/ristretto/colors.toml`
 (https://github.com/basecamp/omarchy), MIT License.
 
-Every image in `wallpapers/` is from Omarchy
+These images in `wallpapers/` are from Omarchy
 ([omacom/omarchy-themes-backgrounds](https://github.com/omacom/omarchy-themes-backgrounds),
 directory `ristretto/`, commit `b9d9839f922ce0207eef7231b1dc9b82f80a23eb`,
 release v2026.12.21), distributed unmodified:
@@ -17,11 +17,8 @@ release v2026.12.21), distributed unmodified:
   SHA256: `a2d67d86044009fc7c7066f4c7be55c6471ab5f2517a40b2a4a6d3ba1a0cc0cd`
 - `wallpapers/3-industrial-moon.webp`
   SHA256: `03cd619261b3f9d563cfa230d79512c7c313004d88ec0a4c6a5428f3ada42df3`
-- `wallpapers/omarchy.webp`
-  SHA256: `d2db907ffc0655c73bbfb29e7d17796341d8d3bdfad72d7a3c3b408b1e996582`
 
-RiceKit applies the first image by name sort, which matches Omarchy's default
-background for this theme.
+RiceKit applies the first image by name sort.
 
 Omarchy's notice for both the palette and the backgrounds:
 
@@ -48,6 +45,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-Omarchy's background repository gives no per-image credits. Some images may
-be third-party works; their underlying rights belong to their creators.
+Omarchy's background repository gives no per-image credits, so where these
+images come from is only recorded where a line above says it. Some may be
+third-party works; their underlying rights belong to their creators.
 RiceKit is not affiliated with Omarchy or Basecamp.
