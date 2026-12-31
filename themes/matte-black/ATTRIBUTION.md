@@ -12,8 +12,6 @@ release v2026.12.21), distributed unmodified:
   SHA256: `55fa691adfd3fb8a9102b826a28d8de679938f04879799da499b8ace2fe039ac`
 - `wallpapers/1-dark-waters.webp`
   SHA256: `317ef6c39eedde976c59a6eb4c782837a661a91089ab7857516368dc92d0481b`
-- `wallpapers/2-dot-hands.webp`: the picture has the name "@samdape" on it
-  SHA256: `a51e0dc5406d054ddfe16dc732ada4061c733a9e6f985a3ff773ba1e803ad3a0`
 
 RiceKit applies the first image by name sort.
 
