@@ -17,7 +17,7 @@ nothing else:
   Bridges in the Provinces", Katsushika Hokusai (Japanese, 1760–1849), early
   1830s. The Cleveland Museum of Art, 1940.1001,
   https://clevelandart.org/art/1940.1001. CC0
-  SHA256: `5439fe14fe458af365347767f2859e40fc3f4b9bd7794415e387236441a0cd21`
+  SHA256: `1a9fa577a6a03ced5c5f3b2d59eb277953b2c58f7984d09aafc46d3d130065e0`
 
 This image is RiceKit's own work, drawn from a fixed seed in the colors of the
 theme by `crates/ricekit-core/examples/generate_bundled_wallpapers.rs` in the
