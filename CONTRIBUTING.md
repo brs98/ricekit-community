@@ -14,7 +14,7 @@ New to this? Start with [Make and share your own](./docs/creating.md).
 6. A maintainer reviews, test-loads the theme locally, and merges
 7. Accepted themes ship to users in the next `content-v*` release tarball
 
-Theme schema essentials: `[metadata]` (name, author, version, variant: `dark`|`light`, description) and `[colors.ansi]` (18 required color keys). Semantic colors are optional — Ricekit derives sensible defaults. The release workflow does a basic TOML parse-check before shipping; the authoritative schema lives in the Ricekit desktop app itself (reviewers verify themes load in a running desktop build).
+Theme schema essentials: `[metadata]` (name, author, version, variant: `dark`|`light`, description) and `[colors.ansi]` (18 required color keys). Semantic colors are optional — Ricekit derives sensible defaults. Before you open the pull request, run `ricekit validate themes/<your-theme-name>`: it runs the same checks as the app and says what is wrong. ([How to get the `ricekit` command](./docs/creating.md#writing-the-files-by-hand).)
 
 ## Contributing a template
 
@@ -27,7 +27,7 @@ Theme schema essentials: `[metadata]` (name, author, version, variant: `dark`|`l
 7. A maintainer reviews, test-loads the template locally, and merges
 8. Accepted templates ship in the next `content-v*` release tarball
 
-Template syntax: `{{variable}}` substitution plus `{{function(args)}}` color operations (`darken`, `lighten`, `alpha`, `blend`, `contrast`). Ricekit provides 26 palette variables at render time. The release workflow does a basic TOML parse-check before shipping.
+Template syntax: `{{variable}}` substitution plus `{{function(args)}}` color operations (`darken`, `lighten`, `alpha`, `blend`, `contrast`). Ricekit provides 26 palette variables at render time. Before you open the pull request, run `ricekit validate templates/<app-name>`: it runs the same checks as the app and says what is wrong.
 
 ### Template previews
 
@@ -107,10 +107,10 @@ ricekit validate <slug>.rice            # the same checks as a Rice directory
 ricekit rice export <installed-slug>    # share a Rice you already have
 ```
 
-In the desktop app, open a Rice's details and choose **Share as file…**;
-opening a `.rice` file (Finder, the Dock, `open x.rice`, a drop on the window,
-or File › Install Rice from File…) shows **Install this Rice?** before
-anything changes.
+In RiceKit, open **Rices** and choose **Save as File to Share…** in the **⋯**
+menu of a Rice. Opening a `.rice` file (in Finder, with a drop on that page or
+with **Open Rice File…**) shows what is in it and asks before anything is
+added.
 
 What a `.rice` file is:
 
@@ -147,7 +147,7 @@ release out of that window. Do not bypass the guard: prune superseded releases
 or publish a separately reviewed, pre-native v1 keepalive from pinned v1
 content before continuing.
 
-The pull-request workflow also builds `.github/fixtures/rice-contract/` as a release-format tarball. That fixture is outside the top-level content roots and cannot ship in a production archive. To exercise the real application contract from a checkout of merged `brs98/ricekit` main, run:
+The pull-request workflow also builds `.github/fixtures/rice-contract/` as a release-format tarball. That fixture is outside the top-level content roots and cannot ship in a production archive. Maintainers exercise the real application contract from a checkout of RiceKit's own source, which is not public:
 
 ```bash
 VERSION=2.19700101.1
@@ -260,11 +260,11 @@ Fields:
 
 The block is optional. Without it, `rgb_int(color)` and `rgb_int_for(color, @srgb)` both emit unmodified palette bytes — fully backward-compatible.
 
-When you reference `@self` in a body template, the manifest **must** declare a `[device_profile]` or the apply will fail with a clear error before any HTTP request fires. Manifest typos (out-of-range chromaticities, collinear primaries, non-D65 white, non-positive gamma) are rejected at install time so they surface during `ricekit integration install`, not partway through a theme apply.
+When you reference `@self` in a body template, the manifest **must** declare a `[device_profile]` or the apply will fail with a clear error before any HTTP request fires. Manifest typos (out-of-range chromaticities, collinear primaries, non-D65 white, non-positive gamma) are rejected at install time so they surface during `ricekit validate` and `ricekit marketplace install`, not partway through a theme apply.
 
 #### Limits of single-profile chromaticity tuning
 
-Chromaticity-only profiles can hit a wall on mid-tone colors that mix all three channels heavily — the matrix changes all output channels in a coupled way, and some hues need *per-channel* scaling (boost red, suppress green, etc.) that no chromaticity choice can express. The bundled `govee-color` profile's calibration session passed three of four test themes no-touch but landed close-enough-not-exact on a mid-saturation cool blue. If your device exhibits the same pattern, the per-channel `compensation` block (saturation/brightness scaling) tracked in [brs98/ricekit#113](https://github.com/brs98/ricekit/issues/113) is the next-needed feature; please file follow-up issues with concrete byte data so we can size the impact.
+Chromaticity-only profiles can hit a wall on mid-tone colors that mix all three channels heavily — the matrix changes all output channels in a coupled way, and some hues need *per-channel* scaling (boost red, suppress green, etc.) that no chromaticity choice can express. The bundled `govee-color` profile's calibration session passed three of four test themes no-touch but landed close-enough-not-exact on a mid-saturation cool blue. If your device exhibits the same pattern, please open an issue here with concrete byte data. Per-channel scaling does not exist yet, and that shows us how much it is needed.
 
 ### Submission requirements
 
@@ -275,7 +275,7 @@ Chromaticity-only profiles can hit a wall on mid-tone colors that mix all three 
 
 ### Testing your integration locally
 
-The community-repo release workflow only runs a TOML parse-check, so the schema authority is the desktop app itself. To round-trip an integration end-to-end before opening the PR:
+`ricekit validate integrations/<your-integration>` runs the same checks as the app. To round-trip an integration end-to-end before opening the PR:
 
 1. Copy your integration directory into `~/.config/ricekit/custom-integrations/<your-integration>/`
 2. Confirm it's discovered:
@@ -299,15 +299,13 @@ The community-repo release workflow only runs a TOML parse-check, so the schema 
    - `✗ <name> [HTTP 503] → ... (after 2 attempts)` — request actually failed, full retry budget exhausted.
 6. Try a dry run: `RICEKIT_DRY_RUN=1 ricekit apply tokyo-night`. The integration should show as `dry-run` and no real HTTP call should fire.
 
-The desktop app (`npx --prefix ui tauri dev` from a clone of [brs98/ricekit](https://github.com/brs98/ricekit)) reads from the same `custom-integrations/` directory, so you can sanity-check that the metadata renders cleanly in the UI's integration manager (when that surface lands — Phase 2).
-
 ## Contributing a Firefox extension change
 
 1. Fork this repo and create a branch
 2. Make your change inside `extensions/firefox/`
 3. Open a pull request against `main`
-4. A maintainer reviews, tests against a recent Firefox + Zen Browser build, and merges
-5. Accepted changes ship in the next AMO (addons.mozilla.org) submission
+4. A maintainer reviews, tests against a recent Firefox Developer Edition, and merges
+5. Accepted changes ship as `ricekit-firefox.xpi` in the next `content-v*` release. The extension is not on addons.mozilla.org
 
 ## Contributing a userstyle or a change to the userstyles system
 
@@ -331,10 +329,6 @@ The `userstyles/` tree has two distinct surfaces — pick the right one:
 
 **Do not commit changes under `userstyles/upstream/catppuccin/`.** That directory is a git submodule tracking [catppuccin/userstyles](https://github.com/catppuccin/userstyles); upstream patches belong there, and a daily GitHub Action bumps the pin automatically.
 
-## Contributing to the playground (coming soon)
-
-The `playground/` directory will contain a standalone Vite-built WASM demo app. Contribution flow TBD — tracked in issue [brs98/ricekit#95](https://github.com/brs98/ricekit/issues/95).
-
 ## Questions
 
-Open an issue here or cross-reference [brs98/ricekit#78](https://github.com/brs98/ricekit/issues/78).
+[Open an issue here](https://github.com/brs98/ricekit-community/issues).
