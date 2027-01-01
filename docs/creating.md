@@ -59,8 +59,9 @@ anywhere people can download it.
 
 ## Writing the files by hand
 
-Everything below is optional. You need a text editor and the `ricekit` command,
-which RiceKit sets up for you.
+Everything below is optional. You need a text editor and the `ricekit` command.
+To get the command, open **Settings** in RiceKit and choose **Install…** next to
+Command for Terminal.
 
 ### A theme
 
