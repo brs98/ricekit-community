@@ -13,13 +13,14 @@ One-time setup:
 
    ```bash
    mkdir -p ~/.config/spicetify/Themes/ricekit
-   cp ~/.config/ricekit/custom-configs/spicetify/user.css ~/.config/spicetify/Themes/ricekit/
+   cp ~/.config/ricekit/installed-configs/spicetify/user.css ~/.config/spicetify/Themes/ricekit/
    ```
 
 2. Copy the live-reload extension:
 
    ```bash
-   cp ~/.config/ricekit/custom-configs/spicetify/ricekit-live-reload.js ~/.config/spicetify/Extensions/
+   mkdir -p ~/.config/spicetify/Extensions
+   cp ~/.config/ricekit/installed-configs/spicetify/ricekit-live-reload.js ~/.config/spicetify/Extensions/
    ```
 
 3. Configure spicetify:

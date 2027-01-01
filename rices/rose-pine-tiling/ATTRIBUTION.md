@@ -9,21 +9,23 @@ generator. Their generator, seeds and digests are recorded in
 
 Both screenshots are original captures made for RiceKit on December 21, 2026
 in a Tart macOS 26.6.2 VM (1680×1050 HiDPI display, 3360×2100 capture scaled
-to 2560×1600 JPEG) after this Rice was applied. The macOS menu bar is
-auto-hidden, so the RiceKit SketchyBar bar (RiceKit mark, workspaces, clock,
-volume, network) owns the top edge.
+to 2560×1600 JPEG) after this Rice was applied. They are from before RiceKit
+drew the bar and the borders and arranged the windows itself: separate apps,
+SketchyBar, AeroSpace and JankyBorders, do that in them. RiceKit now does all
+three itself, so the desktop you get can look a little different. The menu bar
+of macOS is hidden.
 
 - `screenshots/desktop.jpg` (SHA256
   `717f6c884174bfe43abfed4e434986730a0ffdcaa75c8b061011e6f06a8203e4`):
-  AeroSpace tiling three Terminal windows on workspace 1 with the
-  JankyBorders focus outline.
+  three tiled Terminal windows on workspace 1, with an outline around the one
+  in use.
 - `screenshots/desktop-2.jpg` (SHA256
   `fd39d0ccb4d9426f42fcee8b5e087f3038a12175e8c2eb734e2d5e11d999c5e3`): a
   single floating Terminal on workspace 2, leaving the wallpaper visible.
 
 The Terminal windows show a short `fetch`-style summary script, an `ls` of
 the RiceKit data directory, a small Rust file in Vim, and/or
-[btop](https://github.com/aristocratu0/btop) with its `TTY` theme, all drawn
+[btop](https://github.com/aristocratos/btop) with its `TTY` theme, all drawn
 in the Rice's Terminal palette; no personal data appears. The bar's icons
 are SF Symbols drawn by macOS. The only wallpaper visible is the generated
 `themes/rose-pine/wallpapers/1-rose-pine.jpg` (SHA256

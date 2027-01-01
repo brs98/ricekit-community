@@ -18,6 +18,8 @@ More integrations land via PR — see the "Contributing an integration" section 
 
 ## How integrations work (in 30 seconds)
 
+Integrations need a RiceKit license or the trial.
+
 1. The Ricekit core fetches `integrations/` from the latest community release tarball (or you copy them into `~/.config/ricekit/custom-integrations/`).
 2. You **enable** an integration with `ricekit integration enable <name>`. This flips a flag in `state.toml`.
 3. You **store the integration's secrets** (API keys, device IDs) in your macOS Keychain via `ricekit secrets set <integration> <key>`. Values never touch disk — the integration's body template is rendered in memory and secrets are substituted only at HTTP request time. (Unlike config templates, integration request bodies are never persisted to `~/.config/ricekit/rendered/`.)
@@ -68,6 +70,7 @@ In the response, locate the device you want to control:
 ### 3. Enable the integration and store the secrets
 
 ```bash
+ricekit marketplace install govee-color   # not needed after the quick install
 ricekit integration enable govee-color
 
 ricekit secrets set govee-color api_key   # paste the key from step 1
@@ -134,7 +137,7 @@ Run `ricekit secrets list govee-color` to see which keys are missing, then `rice
 
 Two things to check:
 
-1. **State file inspection**: there's no `ricekit state` subcommand yet (tracked in [brs98/ricekit#112](https://github.com/brs98/ricekit/issues/112)). For now, peek at the file directly:
+1. **State file inspection**: look at what RiceKit saved:
 
    ```bash
    cat ~/.config/ricekit/state.toml | grep -A1 govee-color
@@ -155,7 +158,7 @@ Two things to check:
    ricekit integration enable govee-color
    ```
 
-2. **Stale binary**: if you have multiple Ricekit installs (a `~/.cargo/bin/ricekit` from `cargo install` *and* the binary inside the desktop app), make sure the one on your `$PATH` is recent enough to know about integrations. `ricekit --version` and a recent `git log` in the source repo will confirm.
+2. **Stale binary**: if you have multiple Ricekit installs (a `~/.cargo/bin/ricekit` from `cargo install` *and* the binary inside the desktop app), make sure the one on your `$PATH` is recent enough to know about integrations. `ricekit doctor` compares their versions.
 
 ### Daemon-triggered theme switches don't fire the integration
 
@@ -167,13 +170,13 @@ INFO ricekit_core::apply: skipping integration phase under daemon (keychain acce
 
 Each skipped integration also lands in the apply result's `integrations_skipped` list with `reason = "skipped under daemon (keychain access deferred)"`.
 
-Configs still apply normally — your terminal, editor, status bar, etc. all retheme on schedule. Only the HTTP integrations are skipped. A future daemon-IPC channel will route secret access through the desktop app and re-enable scheduled integration runs (see the closed-repo roadmap for status).
+Configs still apply normally — your terminal, editor, status bar, etc. all retheme on schedule. Only the HTTP integrations are skipped. A future daemon-IPC channel will route secret access through the desktop app and re-enable scheduled integration runs.
 
 If you want a scheduled apply to fire integrations too, schedule a `ricekit apply <theme>` cron / launchd job from your user agent context instead of relying on the bundled daemon.
 
 ### Light is on but color "looks wrong" compared to the screen
 
-The `govee-color` integration uses Ricekit's CIE-aware color pipeline (introduced in [brs98/ricekit#113](https://github.com/brs98/ricekit/issues/113)) to translate palette colors through CIE 1931 XYZ before emission. The bundled profile assumes Govee RGBIC strips drive PWM linearly — sending sRGB-encoded bytes (the legacy behavior) caused most of the visible mismatch on those devices.
+The `govee-color` integration uses Ricekit's CIE-aware color pipeline to translate palette colors through CIE 1931 XYZ before emission. The bundled profile assumes Govee RGBIC strips drive PWM linearly — sending sRGB-encoded bytes (the legacy behavior) caused most of the visible mismatch on those devices.
 
 If colors still look off:
 
