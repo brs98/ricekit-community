@@ -5,9 +5,13 @@
 
 ### Usage
 
+The template gives your browser the colors of your theme. The styles for websites that use them are a separate download, so you need both: the colors (option A or B), then the styles.
+
 This config renders `~/.config/ricekit/active/userstyles/rk-vars.css` containing the 22 ricekit ANSI+semantic tokens and 13 OKLCH-derived Catppuccin slots as CSS custom properties.
 
-#### Option A — live reload via Ricekit Firefox addon
+#### Colors, option A — live reload via Ricekit Firefox addon
+
+Experimental: the addon works only in Firefox Developer Edition and Nightly. In any other browser, use option B.
 
 1. Run the native-messaging host setup:
 
@@ -15,19 +19,25 @@ This config renders `~/.config/ricekit/active/userstyles/rk-vars.css` containing
    ricekit browser setup
    ```
 
-2. Install the Ricekit addon from this repo:
-   - XPI: `extensions/firefox/dist/ricekit-theme-<version>.xpi`
-   - Or for dev: `about:debugging#/runtime/this-firefox` → Load Temporary Add-on → `extensions/firefox/manifest.json`
+2. Download `ricekit-firefox.xpi` from the [latest release](https://github.com/brs98/ricekit-community/releases/latest) and load it: `about:debugging#/runtime/this-firefox` → Load Temporary Add-on. Firefox removes it when it quits, so load it again after each restart.
 
-3. Install the Stylus userstyles bundle: `build/import.json` → Stylus → Manage → Import. Stylus auto-updates each style via `@updateURL` on its 24h poll.
+#### Colors, option B — static fallback (no addon)
 
-#### Option B — static fallback (no addon)
+In Firefox, put this at the top of `chrome/userContent.css` in your profile folder, and set `toolkit.legacyUserProfileCustomizations.stylesheets` to `true` in `about:config`:
 
 ```css
 @import url("file:///Users/<you>/.config/ricekit/active/userstyles/rk-vars.css");
 ```
 
-in your `userContent.css`, or paste the file contents into a Stylus userstyle with "Applies to: All URLs".
+Firefox reads the file only when it starts, so restart it after each change of theme.
+
+In any other browser, or if you prefer, paste the contents of `rk-vars.css` into a new Stylus style that applies to every website. That is a copy: paste it again after each change of theme.
+
+#### The styles, for both options
+
+1. Install [Stylus](https://github.com/openstyles/stylus) in your browser.
+
+2. Download [`userstyles/build/import.json`](../../userstyles/build/import.json) and import it in Stylus → Manage → Import. Without this step no website changes. Stylus auto-updates each style via `@updateURL` on its 24h poll.
 
 ### Userstyles ecosystem
 

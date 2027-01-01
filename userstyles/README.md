@@ -61,7 +61,7 @@ deno task build
 # Stylus → Manage → Backup (↕) → Import → build/import.json
 ```
 
-Runtime live-reload (pushing fresh `:root` values on every `ricekit apply`) is owned by ricekit main: run `ricekit browser setup` to install the addon + native-messaging host. The addon ships the `userstyles` config that renders `~/.config/ricekit/active/userstyles/rk-vars.css`, which the host hot-reloads into every document.
+Runtime live-reload (pushing fresh `:root` values on every `ricekit apply`) is owned by ricekit main: run `ricekit browser setup` to register the native-messaging host, and load the addon by hand as described in [`templates/userstyles`](../templates/userstyles/README.md). The `userstyles` template renders `~/.config/ricekit/active/userstyles/rk-vars.css`, which the host hot-reloads into every document.
 
 ## Auto-update
 
@@ -94,4 +94,4 @@ Drop `styles/<site-slug>/ricekit.user.less` (or `.user.css`). The build loop pic
 
 Compile and custom-userstyle counts are surfaced by the badges at the top of this README. The `userstyles-stats` workflow refreshes them on every push to main that touches `userstyles/`.
 
-**Platform**: Firefox (tested) and Zen Browser (manifest registered, untested). Chromium has no equivalent to `nsIStyleSheetService`; support would need a different architecture.
+**Platform**: Firefox Developer Edition and Nightly; the usual Firefox does not let add-ons use the APIs this needs. Zen Browser is untested. Chromium has no equivalent to `nsIStyleSheetService`; support would need a different architecture.
