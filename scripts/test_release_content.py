@@ -334,52 +334,6 @@ class ReleaseContentTests(unittest.TestCase):
         with self.assertRaises(release_content.ContentError):
             release_content.validate_version("2.20260714.42", 1)
 
-    def test_v1_release_window_ignores_drafts(self) -> None:
-        releases = [
-            {"tag_name": "draft-v9.0.0", "draft": True},
-            {"tag_name": "content-v2.0.0", "draft": False},
-            {"tag_name": "content-v1.9.9", "draft": False},
-        ]
-        self.assertEqual(release_content.check_v1_release_window(releases), 1)
-
-    def test_v1_release_window_ignores_malformed_v1_tags(self) -> None:
-        releases = [
-            {"tag_name": "content-v1.backup", "draft": False},
-            {"tag_name": "content-v1.2.3.4", "draft": False},
-            {"tag_name": "content-v1.9.9", "draft": False},
-        ]
-        self.assertEqual(release_content.check_v1_release_window(releases), 2)
-
-        with self.assertRaises(release_content.ContentError):
-            release_content.check_v1_release_window(releases[:2])
-
-    def test_v1_release_window_accepts_public_index_28(self) -> None:
-        releases = [
-            {"tag_name": f"content-v2.0.{index}", "draft": False}
-            for index in range(28)
-        ]
-        releases.append({"tag_name": "content-v1.9.9", "draft": False})
-        self.assertEqual(release_content.check_v1_release_window(releases), 28)
-
-    def test_v1_release_window_rejects_public_index_29(self) -> None:
-        releases = [
-            {"tag_name": f"content-v2.0.{index}", "draft": False}
-            for index in range(29)
-        ]
-        releases.append({"tag_name": "content-v1.9.9", "draft": False})
-        with self.assertRaises(release_content.ContentError) as error:
-            release_content.check_v1_release_window(releases)
-        self.assertIn("would strand schema-v1 clients", error.exception.message)
-
-    def test_v1_release_window_rejects_missing_v1(self) -> None:
-        releases = [
-            {"tag_name": f"content-v2.0.{index}", "draft": False}
-            for index in range(30)
-        ]
-        with self.assertRaises(release_content.ContentError) as error:
-            release_content.check_v1_release_window(releases)
-        self.assertIn("no schema-v1 content release", error.exception.message)
-
     def test_publication_marker_blocks_release(self) -> None:
         marker = self.root / "rices/.publication-blocked"
         marker.parent.mkdir()

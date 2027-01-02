@@ -139,13 +139,7 @@ the file; older RiceKit versions ignore it.
 
 ### Release contract
 
-Content tags and manifest versions must contain exactly three numeric segments because RiceKit clients select releases with `content-vX.Y.Z`. Native Rice config backends require schema major 2, so current releases use `2.YYYYMMDD.GITHUB_RUN_NUMBER`. Schema-major-1 clients remain pinned to the last compatible v1 release and never download native Rice packages they cannot install safely. A four-part calendar version is not compatible. `scripts/release_content.py build-release` is the only release packager: it validates references, emits the sorted manifest, packs the optional `rices/` root with the existing content roots, writes the checksum, and verifies the resulting archive. Repositories without `rices/` still produce a manifest with `"rices": []`.
-
-Already-shipped v1 clients inspect only GitHub's first 30 releases. The release
-workflow therefore fails before a new v2 release would push the newest v1
-release out of that window. Do not bypass the guard: prune superseded releases
-or publish a separately reviewed, pre-native v1 keepalive from pinned v1
-content before continuing.
+Content tags and manifest versions must contain exactly three numeric segments because RiceKit clients select releases with `content-vX.Y.Z`. Native Rice config backends require schema major 2, so current releases use `2.YYYYMMDD.GITHUB_RUN_NUMBER`. RiceKit 0.2 reads only schema major 1, which is no longer published: it gets no content from here until it is updated. A four-part calendar version is not compatible. `scripts/release_content.py build-release` is the only release packager: it validates references, emits the sorted manifest, packs the optional `rices/` root with the existing content roots, writes the checksum, and verifies the resulting archive. Repositories without `rices/` still produce a manifest with `"rices": []`.
 
 The pull-request workflow also builds `.github/fixtures/rice-contract/` as a release-format tarball. That fixture is outside the top-level content roots and cannot ship in a production archive. Maintainers exercise the real application contract from a checkout of RiceKit's own source, which is not public:
 
