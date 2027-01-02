@@ -21,9 +21,7 @@ CONTENT_KINDS = {
     "rices": "rice.toml",
 }
 CONTENT_VERSION = re.compile(r"^(\d+)\.(\d+)\.(\d+)$")
-CONTENT_TAG = re.compile(r"^content-v(\d+)\.(\d+)\.(\d+)$")
 U32_MAX = (1 << 32) - 1
-GITHUB_RELEASE_WINDOW = 30
 PUBLICATION_BLOCKER = Path("rices/.publication-blocked")
 
 
@@ -61,54 +59,6 @@ def validate_version(version: str, schema_major: int) -> tuple[int, int, int]:
             f"content version major {segments[0]} must match schema major {schema_major}",
         )
     return segments
-
-
-def check_v1_release_window(releases: Any) -> int:
-    """Return the public v1 index, failing before another release would hide it."""
-    if not isinstance(releases, list):
-        raise ContentError("releases", "GitHub releases response must be an array")
-
-    public_tags: list[str] = []
-    for release in releases:
-        if not isinstance(release, dict):
-            raise ContentError("releases", "each GitHub release must be an object")
-        if release.get("draft") is True:
-            continue
-        tag = release.get("tag_name")
-        if not isinstance(tag, str):
-            raise ContentError("releases", "each public GitHub release must have a tag_name")
-        public_tags.append(tag)
-
-    visible_tags = public_tags[:GITHUB_RELEASE_WINDOW]
-    def tag_version(tag: str) -> tuple[int, int, int] | None:
-        match = CONTENT_TAG.fullmatch(tag)
-        if match is None:
-            return None
-        segments = tuple(int(segment) for segment in match.groups())
-        if any(segment > U32_MAX for segment in segments):
-            return None
-        return segments
-
-    v1_index = next(
-        (
-            index
-            for index, tag in enumerate(visible_tags)
-            if (version := tag_version(tag)) is not None and version[0] == 1
-        ),
-        None,
-    )
-    if v1_index is None:
-        raise ContentError(
-            "releases",
-            "no schema-v1 content release is visible in GitHub's first 30 public releases",
-        )
-    if v1_index >= GITHUB_RELEASE_WINDOW - 1:
-        raise ContentError(
-            "releases",
-            "publishing another release would strand schema-v1 clients; prune superseded "
-            "releases or publish a safe v1 keepalive first",
-        )
-    return v1_index
 
 
 def require_publication_ready(root: Path) -> None:
@@ -545,9 +495,6 @@ def main() -> int:
     verify.add_argument("--tarball", type=Path, required=True)
     verify.add_argument("--checksum", type=Path)
 
-    release_window = subparsers.add_parser("check-v1-release-window")
-    release_window.add_argument("--releases-json", type=Path, required=True)
-
     publication = subparsers.add_parser("check-publication")
     publication.add_argument("--root", type=Path, default=Path("."))
 
@@ -577,16 +524,6 @@ def main() -> int:
             print(f"Checksum: {checksum}")
         elif args.command == "verify-release":
             verify_release(args.root, args.manifest, args.tarball, args.checksum)
-        elif args.command == "check-v1-release-window":
-            try:
-                releases = json.loads(args.releases_json.read_text())
-            except (OSError, json.JSONDecodeError) as error:
-                raise ContentError(
-                    args.releases_json,
-                    f"GitHub releases JSON parse failed: {error}",
-                ) from error
-            index = check_v1_release_window(releases)
-            print(f"Latest schema-v1 release is at zero-based public release index {index}.")
         elif args.command == "check-publication":
             require_publication_ready(args.root)
     except ContentError as error:

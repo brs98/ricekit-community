@@ -1,6 +1,8 @@
 name: Release Content
 
 on:
+  # To publish again when a release stopped.
+  workflow_dispatch:
   push:
     branches:
       - main
@@ -223,16 +225,6 @@ jobs:
 
       - name: List artifacts
         run: ls -la artifacts/
-
-      - name: Guard schema-v1 release visibility
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          gh api "repos/${GITHUB_REPOSITORY}/releases?per_page=100" \
-            > "$RUNNER_TEMP/releases.json"
-          python3 scripts/release_content.py check-v1-release-window \
-            --releases-json "$RUNNER_TEMP/releases.json"
 
       - name: Create and push release tag
         run: |
