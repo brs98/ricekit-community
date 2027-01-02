@@ -1,3 +1,11 @@
+## 2027-01-02 04 26
+### Changed
+- A front page for RiceKit, and setup steps that work (#64)
+- Content for RiceKit 0.2 is no longer published (#66)
+
+### Fixed
+- Setup steps that work for Firefox, Zen, Spicetify and userstyles (#65)
+
 ## 2026-12-31 19 08
 ### Fixed
 - Pictures with a source for the themes that had Omarchy's (#63)
